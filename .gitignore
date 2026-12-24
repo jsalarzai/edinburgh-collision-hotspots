@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local environment and secrets
+.env
+.env.*
+
+# Data files - keep datasets out of Git
+01_data/raw/*
+01_data/interim/*
+01_data/processed/*
+01_data/external/*
+
+# Allow folder placeholders
+!01_data/raw/.gitkeep
+!01_data/interim/.gitkeep
+!01_data/processed/.gitkeep
+!01_data/external/.gitkeep
+
+# Model files
+*.pkl
+*.joblib
+*.h5
+*.parquet
+*.csv
+
+# Small results tables are part of the project
+!05_results/tables/*.csv
+
+# OS and editor
+.DS_Store
+.vscode/
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Private working notes
+*.rtf
