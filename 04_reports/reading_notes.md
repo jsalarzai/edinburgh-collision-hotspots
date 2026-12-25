@@ -19,8 +19,8 @@ Ten sources for Phase 2, in reading order. The first five matter most, so start 
 | 4 | Fawcett and others (2017) | Predicting hotspots, chance | First | Done |
 | 5 | Ensign and others (2017) | Feedback loops in policing | First | Done |
 | 6 | Boulieri and others (2017) | Traffic exposure | Second | Done |
-| 7 | Jaroszweski and McNamara (2014) | Weather | Second | To do |
-| 8 | Ahmad, Wali and Khattak (2022) | Machine learning against count models | Second | To do |
+| 7 | Jaroszweski and McNamara (2014) | Weather | Second | Done |
+| 8 | Ahmad, Wali and Khattak (2022) | Machine learning against count models | Second | Done |
 | 9 | Roberts and others (2017) | Fair testing | Second | To do |
 | 10 | Police Scotland (2022) | Police data ethics | Second | To do |
 
@@ -503,17 +503,71 @@ Source: [DfT road traffic statistics for Edinburgh](https://roadtraffic.dft.gov.
 
 **Questions to answer**
 
-- Why compare each wet period with a dry one a week apart?
-- Manchester and London gave different results. What reasons do the authors give?
-- How far should we trust results from so few pairs?
+**1. Why compare each wet period with a dry one a week apart?**
+
+It keeps the weekday, time of day, traffic levels, daylight and travel patterns as similar as possible, so that the main difference is the rain. For example, a rainy Tuesday morning is compared with a dry Tuesday morning one week before or after. However, the authors assume that traffic was similar. They did not measure it.
+
+**2. Manchester and London gave different results. What reasons do the authors give?**
+
+Using radar data, accidents were 82% higher in the rain in Manchester, but about the same in London (3% lower). The authors suggest these reasons:
+
+* London's traffic is slower and more congested, so there may be fewer high-speed accidents in the rain.
+* London has more public transport, so people may switch to it when it rains.
+* London had only a small number of matched pairs, so the result may be less reliable.
+* Manchester is wet, with 141 rain days a year. We might expect its drivers to be used to rain, but the authors suggest that rain is so common that drivers may not see it as a hazard.
+
+These are possible explanations. The authors did not test them.
+
+**3. How far should we trust results from so few pairs?**
+
+We should treat them cautiously, not as definite evidence. With so few pairs, a few unusual days could change the result. The London radar result is based on only 15 pairs. The paper gives no confidence intervals or significance tests, so it does not show how uncertain the results are. The authors themselves say the samples are relatively small.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* Manchester (the Greater Manchester urban area) and Greater London, 2008–2011.
+* STATS19 police accident records.
+* Hourly rainfall from weather radar (5 km squares) and from one rain station in each city.
+* Weekdays only, 07:00–20:00, without public holidays.
+
+**Method**
+
+* Matched pairs: each rainy 3-hour period is compared with a dry one exactly one week before or after.
+* The relative accident rate (RAR) is accidents in the rain divided by accidents in the dry.
+* The results from radar and from single rain stations are compared.
+
+**Main result**
+
+| City and rain data | Pairs (Table 2) | Accidents, rain / dry | RAR | 95% range (our calculation) |
+|---|---|---|---|---|
+| Manchester, station | 45 | 111 / 74 | 1.50 | 1.12 to 2.01 |
+| Manchester, radar | 26 | 80 / 44 | 1.82 | 1.26 to 2.63 |
+| London, station | 32 | 393 / 334 | 1.18 | 1.02 to 1.36 |
+| London, radar | 15 | 176 / 181 | 0.97 | 0.79 to 1.20 |
+
+* Rain was linked to more accidents in Manchester, but the London result was unclear.
+* The way rain is measured changes the result.
+* The ranges are not in the paper. We worked them out from the accident counts, using a simple method that assumes accidents happen independently, so the true uncertainty is probably larger. Only the London radar range includes 1, which means no clear effect.
+
+**Limits**
+
+* There are few matched pairs, and no confidence intervals.
+* The number of pairs does not match. For Manchester radar, the text says 32 and Table 2 says 26. For the London station, the text says 26 and Table 2 says 32. The numbers may have been swapped.
+* Traffic was assumed to be similar, not measured.
+* All levels of severity were combined, and different amounts of rain were not compared.
+* Ice and other weather were not removed.
+* Only two English cities were studied, so the results may not apply to Edinburgh.
+
+**What this project will do because of it**
+
+* Compare wet and dry periods on the same weekday and at the same time of day.
+* Leave out public holidays.
+* Report the number of pairs and a confidence interval with every result.
+* Use as many years as possible, to get more pairs.
+* Not assume that Manchester's or London's result applies to Edinburgh.
+* Say clearly where our rain data comes from, because one station may not show the rain across the whole city.
+* Use a count model of every hour, wet and dry, as the main method, and matched pairs only as a check. Edinburgh averages about 0.3 recorded collisions in a 3-hour weekday daytime period, so 100 pairs would give only about 28 collisions on each side. That is too few to detect a moderate effect.
 
 ### 8. Ahmad, Wali and Khattak (2022)
 
@@ -524,17 +578,80 @@ Source: [DfT road traffic statistics for Edinburgh](https://roadtraffic.dft.gov.
 
 **Questions to answer**
 
-- Did every machine learning model beat the count models?
-- Why do the authors split the data by year?
-- What would you compare that they did not?
+**1. Did every machine learning model beat the count models?**
+
+No. Random forest, gradient boosting and the combined models all beat both Poisson and negative binomial regression on the 2017 test data. The single decision tree did not. It was worse than Poisson on both error measures, and it beat negative binomial on only one of them (RMSE).
+
+**2. Why do the authors split the data by year?**
+
+They want to use past data to predict future crashes, as we would in real life, and to reuse the model when new data arrives. They train the models on 2013–2015, use 2016 to train the final combined model, and test on 2017. A further benefit, which the authors do not mention, is that this avoids testing on the same years used for training, which would make the results look better than they really are. The same road segments are used every year, so the test shows how well the models predict a later year, not new places.
+
+**3. What would you compare that they did not?**
+
+I would compare the models with a simple baseline that uses only past crash counts, such as last year's count or the average of earlier years. This would show whether the more complex models are really better than a simple guess. The authors did not test this, and they did not use past crashes as a predictor.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* Tennessee, USA, 2013–2017.
+* 304 segments of five-lane urban and suburban main roads, taken from a random sample.
+* An average of about 11 crashes per segment per year, including crashes where nobody was hurt. British collision data covers injury collisions only.
+* Predictors include traffic, segment length, driveways and distance to roadside objects.
+
+**Method**
+
+* Count models: Poisson and negative binomial regression.
+* Machine learning models: single decision tree, random forest and gradient boosting.
+* Stacking: the predictions from all five models are combined by a final model.
+* The models are compared by their errors on 2017 data (RMSE and MAE).
+
+**Main result**
+
+| Model | RMSE | MAE |
+|---|---|---|
+| Poisson | 10.123 | 6.315 |
+| Negative binomial | 11.118 | 6.589 |
+| Single decision tree | 10.251 | 6.757 |
+| Random forest | 9.023 | 5.951 |
+| Gradient boosting | 8.894 | 5.863 |
+| Best combined model (random forest) | 8.312 | 5.383 |
+
+* Lower numbers are better.
+* Most machine learning models beat the count models, but not all.
+* The best combined model had errors 6.54% (RMSE) and 8.19% (MAE) lower than gradient boosting, the best single model.
+
+**Limits**
+
+* There is no comparison with past crash counts.
+* Only one test year was used.
+* There are no confidence intervals or tests to show whether the differences are reliable.
+* The authors assume that patterns stay the same from year to year.
+* It covers one type of road in one US state, so the results may not apply to Edinburgh.
+
+**Checked on Edinburgh's collision data**
+
+We predicted 2024 from 2021–2023 for the 419 squares (500 m) that had at least one collision in those three years. We did not use 2025, because it is kept for the final test.
+
+| Simple prediction for 2024 | RMSE | MAE |
+|---|---|---|
+| Last year's count (2023) | 1.47 | 0.97 |
+| Average of 2021–2023 | 1.18 | 0.85 |
+| No collisions anywhere | 1.84 | 1.01 |
+
+* These squares had about 1 collision each in 2024, and half had none. The errors cannot be compared with Tennessee's, where segments had about 11 crashes a year.
+* The three-year average beat last year's count on both measures. Its top 42 squares (10%) also held more of the city's 2024 collisions: 30%, against 24% for last year's count.
+* On MAE, predicting no collisions anywhere looks almost as good as using last year's count. MAE can therefore reward a useless model when most counts are 0 or 1.
+
+**What this project will do because of it**
+
+* Train on earlier years and test on 2025.
+* Compare every model with simple baselines: last year's count and the average of earlier years. The average is the harder one to beat.
+* Use past collision counts as a predictor.
+* Include a count model as well as machine learning, and not assume that machine learning will win.
+* Report both RMSE and MAE, and show how uncertain the differences are.
+* Never choose a model on MAE alone. The main measure stays the share of next year's collisions found in the top 10% of squares.
+* Use a complex model only if it clearly beats the simple baseline.
 
 ### 9. Roberts and others (2017)
 
