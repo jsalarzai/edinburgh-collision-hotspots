@@ -64,8 +64,8 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 ### Phase 2: Literature and ethics, first version
 
 - [x] Choose and check ten sources, and set up the notes and outlines
-- [ ] Read the ten sources, starting with the first five
-- [ ] Record each source's data, method, result, limits and use to this project
+- [x] Read the ten sources, starting with the first five
+- [x] Record each source's data, method, result, limits and use to this project
 - [ ] Write a two-page review that justifies the square size, baselines and measures
 - [ ] Write a one-page ethics note covering who could be harmed, how, and what the project will do about it
 

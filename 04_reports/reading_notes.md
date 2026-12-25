@@ -21,8 +21,8 @@ Ten sources for Phase 2, in reading order. The first five matter most, so start 
 | 6 | Boulieri and others (2017) | Traffic exposure | Second | Done |
 | 7 | Jaroszweski and McNamara (2014) | Weather | Second | Done |
 | 8 | Ahmad, Wali and Khattak (2022) | Machine learning against count models | Second | Done |
-| 9 | Roberts and others (2017) | Fair testing | Second | To do |
-| 10 | Police Scotland (2022) | Police data ethics | Second | To do |
+| 9 | Roberts and others (2017) | Fair testing | Second | Done |
+| 10 | Police Scotland (2022) | Police data ethics | Second | Done |
 
 ## Notes
 
@@ -662,17 +662,70 @@ We predicted 2024 from 2021–2023 for the 419 squares (500 m) that had at least
 
 **Questions to answer**
 
-- Why are neighbouring squares a problem in a random split?
-- How large should a block be?
-- What does this mean for our test on 2025 and on unseen parts of the city?
+**1. Why are neighbouring squares a problem in a random split?**
+
+Neighbouring squares share spatial patterns, such as the same main road or similar traffic. In a random split, a test square often has neighbours in the training data, so the training data can be very similar to the test data. The model can do well by copying nearby squares, which makes its accuracy look better than it really is.
+
+**2. How large should a block be?**
+
+Blocks should be at least as large as the distance over which the model's errors are still similar (the spatial autocorrelation range). The authors advise measuring this distance on the raw data first, because a model that has learned the local pattern too closely can hide it. In the paper's own simulation, blocks had to be much larger than this. However, blocks should not be larger than needed. Very large blocks leave less training data and force the model to predict for conditions it has not seen, which can make the error look too high. There is no single correct size, so it should be measured from the data and checked with several block sizes.
+
+**3. What does this mean for our test on 2025 and on unseen parts of the city?**
+
+Testing on 2025 assesses prediction into a future year, for squares the model already knows. Spatially blocked testing assesses prediction in areas the model has not seen. Both are needed, because they evaluate different types of generalisation. A good result on 2025 does not prove that the model works in new areas.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* This is a methods paper, not a road safety study.
+* It uses computer simulations and ecology examples, including elk in Alberta, Canada, and Douglas-fir trees in western North America.
+
+**Method**
+
+* It compares random cross-validation with block cross-validation, where groups of related data are kept together.
+* Box 1 uses 100 simulated landscapes, so the authors can compare each method with the true error.
+* It also tests leaving a gap (buffer) around each test point.
+
+**Main result**
+
+* Random splits gave errors that were too low.
+* Blocks and buffers gave errors much closer to the true error.
+* In Box 1, blocks had to be much larger than the autocorrelation range.
+* The authors recommend blocking wherever the data has this kind of structure, even when the model's errors show no visible pattern.
+
+**Limits**
+
+* Blocking can make the error look too high if the model has to predict for unfamiliar conditions.
+* There is no fixed rule for block size.
+* Blocking cannot give independent tests if nearby places stay similar across more than half of the study area.
+* The examples are from ecology, not road collisions.
+
+**Checked on Edinburgh's collision data**
+
+We used the 464 squares (500 m) with at least one collision in 2021–2024. We did not use 2025, because it is kept for the final test.
+
+* Nearby squares do have similar counts. The similarity (Moran's I) is 0.55 for squares that touch, 0.16 at about 2 km, and close to 0 at about 4 km.
+* We then predicted each hidden square's four-year count from its five nearest training squares, and compared this with simply using the city average.
+
+| How the hidden squares were chosen | Error (RMSE), five nearest squares | Error (RMSE), city average | Improvement |
+|---|---|---|---|
+| At random | 3.56 | 4.47 | 20% |
+| In 2 km blocks | 4.03 | 4.51 | 11% |
+| In 4 km blocks | 4.47 | 4.56 | 2% |
+
+* With a random split, copying the neighbours looks 20% better than the city average. With 4 km blocks, almost all of that disappears.
+* The city's collision squares cover about 24 km by 15 km, so 4 km is well under half of the area. However, it gives only about 22 blocks, so results will vary with how the blocks are drawn.
+
+**What this project will do because of it**
+
+* Not use a random split of squares as the main test.
+* Test on 2025 to check prediction into a future year.
+* Hide whole blocks of neighbouring squares to check prediction in unseen areas.
+* Measure how far similarity between squares extends in Edinburgh, then choose the block size. Our first estimate is 4 km, to be measured again on the errors of the real models.
+* Try several block sizes (such as 2, 4 and 6 km) and report how the results change.
+* Repeat the block test with the blocks drawn in different positions, because there are only a few of them.
+* Report the two tests separately, and say what each one shows.
 
 ### 10. Police Scotland (2022)
 
@@ -683,17 +736,76 @@ We predicted 2024 from 2021–2023 for the 419 squares (500 m) that had at least
 
 **Questions to answer**
 
-- Which triage questions would score highest for a collision hotspot tool?
-- Who has to agree before a project moves forward?
-- Is there a newer version? Search before you cite this one as current.
+**1. Which triage questions would score highest for a collision hotspot tool?**
+
+It depends on how the tool is used. For road safety work, data quality would score highest. The framework gives High to incomplete data, and many cyclist injuries never reach the police records. The effect on different groups would be Medium, because some people and areas may be missing from the data. If the tool were used to send patrols, novelty and public concern would probably be High too. Intrusiveness, civil liberties and the effect on different groups would also score higher, because some communities could be watched and stopped more than others.
+
+**2. Who has to agree before a project moves forward?**
+
+The Senior Responsible Owner (SRO) decides whether a project moves past problem identification, based on a business case. The Ethics Advisory Panels and the Data-driven Technology Oversight Group give advice, but they do not make the decision. From the design stage, an Independent Data Ethics Group also gives advice. Later, before a tool is used for real, the Chief Constable or senior leaders must also approve it, depending on its scale, and the details must be made public.
+
+**3. Is there a newer version?**
+
+I could not find a newer published version of the full framework. The 2022 document is a draft, but the triage is in use. A [December 2022 report to the Scottish Police Authority](https://spa.police.uk/publication-library/policing-in-a-digital-world-programme-update-7-december-2022/data-ethics) says the triage process has been implemented, and a [July 2026 article](https://emergencyservicestimes.com/2026/07/03/moving-data-ethics-into-the-mainstream-of-policing/) says Police Scotland still uses an 11-question triage. Scottish Government reports from 2023 also discuss the framework. An [October 2024 reply from Police Scotland](https://www.scotland.police.uk/access-to-information/freedom-of-information/disclosure-log/disclosure-log-2024/october/24-2299-data-governance-framework/) says it has a data ethics framework with an oversight group (then in a trial phase) and an independent ethics group, but gives no version number. There may be a newer version that is not public, so I cite this one as "version 1.2, draft, 2022" and not as the current version.
+
+**Our triage scores**
+
+| # | Question | Road safety use | If used for patrols | Reason |
+|---|---|---|---|---|
+| 1 | Scale | Medium | Medium | Covers one city |
+| 2 | Step-change | Low | Medium | Uses existing data, but patrols would change practice |
+| 3 | Human decision-making | Medium | Medium, or High if automatic | Informs people's decisions |
+| 4 | Novelty | Medium | High | Predictive policing has had problems elsewhere |
+| 5 | Data type and purpose | Medium, or Low once we only use counts per square | Medium | Public data with no names, but the exact place, time, age and sex could point to a real person |
+| 6 | Data quality | High | High | Many cyclist injuries are never reported, and the framework scores incomplete data as High |
+| 7 | Data sharing | Low | Medium, or High if personal records are combined | We only use open data, so nobody shares records with us |
+| 8 | Intrusiveness | Low | Medium, or High if people are stopped | The framework lists in-person police interventions as High |
+| 9 | Civil liberties and privacy | Low | Medium | Same reason as question 8, with a person always deciding |
+| 10 | Public concern | Low | High | Several sources raise concerns about predictive policing |
+| 11 | Effect on different groups | Medium | Medium to High | Some groups protected by equality law (such as age, sex, race or disability) could be affected more |
+
+These are our own scores, not an official assessment.
+
+* **Question 6:** the severity recording change in 2019 does not affect our data, because all of Edinburgh's 2021–2025 collisions use the same system. Missing reports are the real problem.
+* **Question 11:** the framework means groups protected by the Equality Act. Cyclists and poorer areas are not on that list, so we will report on them separately.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* A governance document for policing in Scotland. It does not analyse any data.
+* Version 1.2, dated 13 April 2022.
+
+**Method**
+
+* Five themes: value and impact; effectiveness and accuracy; necessity and proportionality; transparency and explainability; reliability and security.
+* 11 triage questions, each scored Low, Medium or High.
+* Five stages: problem identification, design, development, testing and deployment.
+
+**Main result**
+
+* There is no total score. People must use their judgement, and a project with few High scores can still be high-risk.
+* Good data, a clear benefit and a plan to reduce risks are needed before a project moves past the first stage.
+* Impact assessments are needed for data protection, equality and human rights, and communities.
+
+**Limits**
+
+* It is a draft from 2022, and there may be a newer version that is not public.
+* The scores depend on judgement, so different people could score the same tool differently.
+* It covers data tools in general, not collision hotspot maps.
+
+**Checked on Edinburgh's collision data**
+
+* Each of the 2,389 collisions has its own combination of date, time and location, and the casualty file adds age and sex. Someone who knows about a collision could recognise the person in it, even without a name.
+
+**What this project will do because of it**
+
+* State that the tool is for road safety, not for deciding patrols.
+* Include the triage table in our ethics note.
+* Score the tool again if its purpose or data changes.
+* Make sure a person checks the results before any decision is made.
+* Explain clearly what the data cannot show.
+* Show only counts per square on any public map, never single collisions with a date, age or sex.
 
 ## Already checked against our data
 
