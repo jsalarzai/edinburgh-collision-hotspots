@@ -14,7 +14,7 @@ Ten sources for Phase 2, in reading order. The first five matter most, so start 
 | # | Source | Topic | Priority | Status |
 |---|---|---|---|---|
 | 1 | Kokka and others (2024) | Edinburgh context | First | Done |
-| 2 | Department for Transport (2026) | Missing data | First | To do |
+| 2 | Department for Transport (2026) | Missing data | First | Done |
 | 3 | Thakali, Kwon and Fu (2015) | Mapping and scoring hotspots | First | To do |
 | 4 | Fawcett and others (2017) | Predicting hotspots, chance | First | To do |
 | 5 | Ensign and others (2017) | Feedback loops in policing | First | To do |
@@ -109,17 +109,98 @@ The authors compared streets where the speed limit changed with streets that rem
 
 **Questions to answer**
 
-- Which road users are most likely to be missing, and what would that do to a hotspot map?
-- Why is a record that does not link not always an unreported collision?
-- The study covers England. What can we fairly say about Edinburgh?
+**1. Which road users are most likely to be missing, and what would that do to a hotspot map?**
+
+Pedal cyclists were the least likely road user group to have hospital admission records linked to police data. Only 23% of cyclist hospital records linked to STATS19, compared with 61% for pedestrians, 55% for car occupants and 52% for motorcyclists.
+
+The linkage rate depended strongly on the type of collision: 64% for cyclists in collisions with a motor vehicle, but only 4% where nothing else was hit.
+
+If a hotspot map is based only on STATS19, some locations may appear safer for cyclists than they really are. This could mean:
+
+* Cyclist injury hotspots are underrepresented.
+* Areas with many single-cyclist collisions appear to have fewer casualties.
+* Hotspots dominated by pedestrians or car occupants are more completely represented.
+
+The map would lean towards places where cyclists are hit by motor vehicles, and miss places where they fall, for example because of a poor surface.
+
+**2. Why is a record that does not link not always an unreported collision?**
+
+The study matched records using characteristics such as age, sex, date of collision and admission, road user type and postcode information. It used probabilistic matching because the police and hospital datasets do not share a unique identifier.
+
+A hospital record that does not link to STATS19 could mean several things:
+
+* The collision was never reported to the police.
+* The hospital record relates to an incident outside the scope of STATS19, such as one that did not happen on a public highway.
+* Information such as age, date, postcode or road user type was incomplete or inconsistent.
+* The matching process failed to identify a genuine link.
+* The hospital record was incorrectly coded as a road traffic injury.
+
+An unmatched hospital record is therefore not proof of an unreported collision. Linkage rates give an indication of how complete police data is, not an exact measure.
+
+**3. The study covers England. What can we fairly say about Edinburgh?**
+
+The study provides useful evidence that STATS19 may underrepresent some road casualties, particularly pedal cyclists and people in collisions where no other vehicle was involved. However, the data cover England, not Edinburgh or Scotland.
+
+We can reasonably use the findings to:
+
+* Recognise that Edinburgh's police collision data may be incomplete.
+* Be particularly cautious when interpreting cyclist collision hotspots.
+* Identify potential limitations in police-only collision analysis.
+
+Older Transport Scotland analysis points the same way: from 1997 to 2005, police counts of killed or seriously injured pedal cyclists were only about 30% of hospital admissions ([Reported Road Casualties Scotland 2010, Article 2](https://www.transport.gov.scot/publication/reported-road-casualties-scotland-2010/j199237-07)). This compares totals rather than linked records, so it is not directly comparable with the 23%.
+
+Our own data fits this pattern. Of 562 cyclist casualties recorded in Edinburgh from 2021 to 2025, only 14 (2.5%) were in collisions that involved a single bicycle and no other vehicle. This is consistent with missing falls, but it does not prove them.
+
+We cannot assume that Edinburgh has the same linkage or reporting rates as England. The study identifies a likely limitation of the data, rather than measuring Edinburgh's own level of under-reporting.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* **Geography:** England.
+* **Data sources:** STATS19 police-recorded road casualty data and Hospital Episode Statistics (HES) admitted patient care records.
+* **Time period:** 2000–2024.
+* **Population:** Hospital inpatients with road traffic injuries, compared with police-recorded casualties.
+* **Purpose:** Assess the completeness of police collision data and investigate which casualty groups are less likely to be recorded.
+
+**Method**
+
+* Probabilistic record linkage, because the datasets do not share a unique person-level identifier.
+* Records matched using variables such as age, sex, collision and admission date, road user type and postcode information.
+* Linkage rates used as an indicator of police reporting completeness for hospitalised casualties.
+* Results examined by road user type, collision type and injury characteristics.
+
+**Main result**
+
+* Around 48% of HES road traffic inpatient records linked to STATS19, after the weakest matches were removed.
+* Pedestrians had the highest linkage rate, at 61%.
+* Pedal cyclists had the lowest linkage rate, at 23%, suggesting greater underrepresentation in police data.
+* Cyclist linkage was 64% in collisions with a motor vehicle, but 4% where nothing else was hit.
+* A higher number of injuries and longer hospital stays were associated with a greater likelihood of linkage.
+* **Severity:** Police recorded 35% of the linked hospital inpatients as only slightly injured, or 28% where forces used injury-based recording.
+* **Over time:** Linkage fell from 49% in 2000 to 42% in 2024. After allowing for other factors, such as short hospital stays, the authors found no clear change in how complete police data is.
+* Police data alone may not fully represent road casualty patterns.
+
+**Limits**
+
+* This is a feasibility study, and the linkage method is still being developed.
+* Probabilistic linkage can produce false matches and miss genuine matches.
+* A record that does not link is not necessarily an unreported collision.
+* HES records may include incidents outside the scope of STATS19 or records with incorrect cause-of-injury coding.
+* HES does not record collision location.
+* Hospital admissions do not capture all road injuries, particularly less serious injuries that do not require admission.
+* The study covers England, so its linkage rates cannot be assumed to apply to Edinburgh.
+
+**What this project will do because of it**
+
+* Map cyclist collisions separately, with a note that single-bicycle falls are probably missing.
+* Treat "slight" as the police record, not proof of a minor injury, and avoid ranking places by severity alone.
+* Acknowledge that police-only hotspot maps may reflect reporting patterns as well as actual injury patterns.
+* Recognise that STATS19 may underrepresent some road users, particularly pedal cyclists.
+* Interpret cyclist hotspots cautiously, especially where single-cyclist collisions may be common.
+* Avoid treating police collision counts as a complete measure of road injury risk.
+* Use hospital data to understand which road users are missing, not where, because HES does not record collision location.
+* Clearly distinguish evidence from England from conclusions about Edinburgh.
 
 ### 3. Thakali, Kwon and Fu (2015)
 
