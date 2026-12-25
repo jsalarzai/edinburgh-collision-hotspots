@@ -1,6 +1,6 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 1, reset the foundations
+**Current phase:** Phase 2, literature and ethics
 **Last updated:** 24 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
@@ -35,8 +35,8 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 | Phase | Focus | Status |
 |---|---|---|
 | 0 | Environment, raw data and first inspection | Done |
-| 1 | Reset the foundations | **Current** |
-| 2 | Literature and ethics, first version | To do |
+| 1 | Reset the foundations | Done |
+| 2 | Literature and ethics, first version | **Current** |
 | 3 | Finish the exploratory analysis | Started |
 | 4 | Clean and join the data | To do |
 | 5 | Hotspot maps, time patterns and baselines | To do |
@@ -52,8 +52,8 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 
 - [x] Agree a draft problem statement and scope
 - [x] Rewrite the README and project plan
-- [ ] Make the first Git commit. The repository currently has none.
-- [ ] Remove the placeholder `main.py`
+- [x] Make the first Git commit
+- [x] Remove the placeholder `main.py`
 - [x] Replace the placeholder description in `pyproject.toml`
 - [x] Allow small results tables in `05_results/tables/` into Git, and keep private `.rtf` notes out
 - [x] Correct `inspect_raw_data.py`: use the right ID columns, and check every row instead of the first 10,000
@@ -63,7 +63,8 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 
 ### Phase 2: Literature and ethics, first version
 
-- [ ] Read 8 to 10 sources on hotspot methods, regression to the mean, exposure and place-based policing
+- [x] Choose and check ten sources, and set up the notes and outlines
+- [ ] Read the ten sources, starting with the first five
 - [ ] Record each source's data, method, result, limits and use to this project
 - [ ] Write a two-page review that justifies the square size, baselines and measures
 - [ ] Write a one-page ethics note covering who could be harmed, how, and what the project will do about it
@@ -189,7 +190,7 @@ Stop here and make the work presentable before starting machine learning.
 - **File order:** the rows are not in random order, so never judge missing values from the first rows. `junction_detail_historic` looks 100% missing in the first 10,000 rows but is 28.7% missing overall.
 - **Blank for Scotland:** `lsoa_of_accident_location` and `trunk_road_flag` have no Scottish values. Use Scottish data zones for area comparisons.
 - **Missing values:** `-1` means missing, but some columns also use `9` or `99` for unknown. Counting only `-1` understates the gaps.
-- **Severity:** changes in how police record injuries affect trends. Use the adjusted severity columns when comparing years or areas.
+- **Severity:** changes in how police record injuries affect national trends. All Edinburgh collisions from 2021 to 2025 use the injury-based system, so they can be compared with each other. Use the adjusted columns for Great Britain, and check again if earlier years are added.
 - **Weather:** the weather column only describes times when a collision happened. To study whether rain matters, the hours without collisions are needed too, which is why hourly weather is added.
 - **Weather by place:** weather records are too coarse to separate one Edinburgh street from another. They help explain when collisions happen, not where.
 - **Traffic:** many flows are estimated, not counted. Keep the `estimation_method` column and prefer counted values.
@@ -214,10 +215,6 @@ Stop here and make the work presentable before starting machine learning.
 | Start with 500 m squares | Balance between detail and enough collisions per square | Test in Phase 5 |
 | Keep personal characteristics out of predictions | The project is about places, not people | Agreed |
 
-## 9. Starting points for reading
+## 9. Reading
 
-- [Matthews, Newcastle University PhD thesis on the statistical analysis of road safety data](https://dspace.ncl.ac.uk/jspui/bitstream/10443/5506/1/Matthews%20J%20T%202021.pdf). Chapter 5 covers hotspot prediction.
-- [Martins de Oliveira and others, 2023, on citywide short-term crash risk prediction](https://link.springer.com/article/10.1007/s44212-023-00032-6). It compares grid squares with other area shapes.
-- [Police Scotland Data Ethics Governance Framework, 2022](https://spa.police.uk/publication-library/data-ethics-governance-framework-4-may-2022)
-- [UK Government Data and AI Ethics Framework](https://www.gov.uk/government/publications/data-ethics-framework/data-and-ai-ethics-framework)
-- [ICO guidance on AI and data protection](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/about-this-guidance/)
+The ten sources for Phase 2, with questions and space for notes, are in [`04_reports/reading_notes.md`](../04_reports/reading_notes.md).
