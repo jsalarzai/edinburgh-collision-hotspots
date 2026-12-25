@@ -13,7 +13,7 @@ Ten sources for Phase 2, in reading order. The first five matter most, so start 
 
 | # | Source | Topic | Priority | Status |
 |---|---|---|---|---|
-| 1 | Kokka and others (2024) | Edinburgh context | First | To do |
+| 1 | Kokka and others (2024) | Edinburgh context | First | Done |
 | 2 | Department for Transport (2026) | Missing data | First | To do |
 | 3 | Thakali, Kwon and Fu (2015) | Mapping and scoring hotspots | First | To do |
 | 4 | Fawcett and others (2017) | Predicting hotspots, chance | First | To do |
@@ -35,17 +35,70 @@ Ten sources for Phase 2, in reading order. The first five matter most, so start 
 
 **Questions to answer**
 
-- Which local changes could make Edinburgh's collision numbers rise or fall?
-- How did the authors separate the effect of 20 mph limits from the general trend?
-- If we add data from before 2021, which two changes would we have to handle?
+**1. Which local changes could make Edinburgh's collision numbers rise or fall?**
 
+Changes in speed limits, traffic enforcement, traffic volume, walking and cycling levels, and other local road safety policies could all affect collision and casualty numbers. For example, lower speeds or stronger enforcement would be expected to reduce collisions, while increased traffic could increase them. Wider changes, such as Scotland's drink-driving law, could also influence the trend. The 2019 police reporting change is different because it affects how injuries are classified as slight or serious, rather than necessarily reflecting a real change in road safety.
+
+**2. How did the authors separate the effect of 20 mph limits from the general trend?**
+
+The authors compared streets where the speed limit changed with streets that remained at 30 mph, and Edinburgh implementation zones with matched zones elsewhere in Scotland. Both comparisons used a difference-in-differences approach, comparing the change in the intervention group with the change in the comparison group. They also modelled the earlier citywide casualty trend and projected it forward to estimate what might have happened without the intervention. The simulation model serves a different purpose: it estimates how much of the injury reduction could be explained by changes in speed and traffic volume alone.
+
+**3. If we add data from before 2021, which two changes would we have to handle?**
+
+* **The phased 20 mph rollout (2016–2018):** Account for the different implementation dates rather than treating the intervention as a single event.
+* **The 2019 injury severity reporting change:** Consider its effect on the classification of slight and serious injuries. Total casualty numbers are unaffected by this reclassification ([Transport Scotland, 2023](https://www.transport.gov.scot/publication/reported-road-casualties-scotland-2023/supporting-information/)), but severity-specific figures need careful handling across the reporting change.
+    
 **My notes**
+**Data and place**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+* **Location:** Edinburgh, Scotland, UK.
+* **Intervention:** Phased introduction of 20 mph speed limits across seven implementation zones, 31 July 2016 to 5 March 2018.
+* **Data source:** STATS19 police-recorded collision and casualty data, linked to road segments and zones using GIS.
+* **Study period:** Three years before the rollout began. The abstract describes about three years of follow-up, but the paper reports 1.83 years for road segments and 2.42 years for the citywide trend.
+* **Comparisons:**
+   1. Roads changing from 30 to 20 mph vs roads remaining at 30 mph.
+   2. Edinburgh implementation zones vs matched control zones elsewhere in Scotland.
+   3. Observed citywide casualties vs casualties predicted from the earlier trend.
+
+**Method**
+
+* Natural experiment evaluating a citywide speed limit change.
+* Difference-in-differences comparisons at road and zone level.
+* Generalised additive model (GAM) to account for the existing trend and seasonality.
+* Simulation model to predict injury reductions from changes in speed and traffic volume.
+* Several methods used together to check whether the findings agree.
+
+**Main result**
+
+* **Roads:** Casualties fell 10 percentage points more on roads changed to 20 mph than on 30 mph roads (95% CI 0 to 19). The interval reaches 0, so this evidence is weaker.
+* **Zones:** Casualties fell 20 percentage points more in implementation zones than in control zones (95% CI printed as 8 to 22, possibly a misprint: recalculating from the paper's table gives about 8 to 32).
+* **Collisions on roads:** Collisions fell 8 percentage points more on roads changed to 20 mph than on 30 mph roads (95% CI -2 to 18). The interval includes 0, so this is not clear evidence.
+* **Collisions in zones:** Collisions fell 22 percentage points more in implementation zones than in control zones (95% CI 2 to 40).
+* **Citywide:** Casualties were 17% lower than predicted from the earlier trend (95% CI 13% to 22%).
+* **Simulation:** Speed and volume changes predicted a casualty reduction of about 10% (95% CI 2% to 18%).
+* The observed reduction exceeded the modelled one. Possible explanations include a wider network effect, more careful driving or other city-specific changes.
+
+**Limits**
+
+* STATS19 under-records collisions and, to a lesser extent, injuries.
+* No walking and cycling data were available, so changes in active travel may confound the results.
+* Scotland's drink-driving law change may have influenced the citywide trend.
+* Police severity recording changed in 2019, affecting slight and serious classifications.
+* Other Edinburgh-specific policies may have contributed to the reduction.
+* The follow-up period is reported inconsistently.
+* As a natural experiment, the study cannot rule out all alternative explanations.
+
+**What this project will do because of it**
+
+* Use 2021 to 2025 data, which starts after the 2016–2018 rollout and the 2019 recording change, so neither splits our study period.
+* Use speed limit to help predict collisions, not to claim that it causes them.
+* If we add pre-2021 data, mark the periods before, during and after the 2016–2018 rollout.
+* Avoid comparing unadjusted slight and serious counts across the 2019 recording change.
+* Keep collisions, casualties and injury severity separate.
+* Account for existing trends rather than relying on a simple before-and-after comparison.
+* Consider traffic volume, active travel, other local policies and, if the data goes back far enough, the drink-driving law change.
+* Interpret any estimated effect cautiously because of possible confounding.
+
 
 ### 2. Department for Transport (2026)
 
