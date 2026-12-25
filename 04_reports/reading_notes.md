@@ -17,7 +17,7 @@ Ten sources for Phase 2, in reading order. The first five matter most, so start 
 | 2 | Department for Transport (2026) | Missing data | First | Done |
 | 3 | Thakali, Kwon and Fu (2015) | Mapping and scoring hotspots | First | Drafted, to read |
 | 4 | Fawcett and others (2017) | Predicting hotspots, chance | First | Done |
-| 5 | Ensign and others (2017) | Feedback loops in policing | First | To do |
+| 5 | Ensign and others (2017) | Feedback loops in policing | First | Done |
 | 6 | Boulieri and others (2017) | Traffic exposure | Second | To do |
 | 7 | Jaroszweski and McNamara (2014) | Weather | Second | To do |
 | 8 | Ahmad, Wali and Khattak (2022) | Machine learning against count models | Second | To do |
@@ -365,17 +365,64 @@ They also checked the ranges: the real count fell inside the 95% prediction inte
 
 **Questions to answer**
 
-- What is the difference between a discovered incident and a reported one?
-- Which type is a road collision? Could it be both?
-- What could go wrong if a hotspot map decided where officers patrol?
+**1. What is the difference between a discovered incident and a reported one?**
+
+A discovered incident is found by the police because an officer is there. A reported incident is brought to their attention by the public, for example by phone. The difference matters because discovered incidents depend on where officers are sent, while reported incidents mostly do not.
+
+**2. Which type is a road collision? Could it be both?**
+
+A road collision can be either, and a dataset can contain both. The paper does not discuss collisions, so this is our own reasoning. Most serious collisions are probably reported, because someone calls for help. A minor collision may only be recorded if an officer is nearby. Some collisions, such as a cyclist falling alone, may never be recorded at all.
+
+Our own data gives a clue. In Edinburgh from 2021 to 2025, no officer attended the scene in 542 of 2,389 recorded collisions (23%). A patrol cannot have discovered those, so they must have been reported. The other 77% are unclear, because an officer who attended may have been called there.
+
+| Recorded severity | Collisions | Officer attended |
+|---|---|---|
+| Fatal | 28 | 96% |
+| Serious | 721 | 85% |
+| Slight | 1,640 | 74% |
+
+**3. What could go wrong if a hotspot map decided where officers patrol?**
+
+It could create a feedback loop. More patrols in a hotspot could lead to more recorded minor collisions, which would make the same place look even worse on the next map. Places with fewer patrols could look safer than they really are. The map would then partly show where police looked, not only where collisions happen. The risk is probably smaller for serious collisions, because most are likely to be reported anyway.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* Oakland, California, USA.
+* Police incident data, with estimates of drug use based on national surveys.
+* The tests are computer simulations, not a real police trial.
+
+**Method**
+
+* A simple "urn" model with two areas, and one officer sent to one area each day.
+* What the officer finds changes where police are sent next.
+* The authors tested discovered incidents alone, then discovered and reported incidents together.
+* They also tested a fix on PredPol, a real prediction program.
+
+**Main result**
+
+* With discovered incidents only, the model sent all police to one area, although its fair share was about 57%.
+* A small difference is enough to cause this. In the model, an area with an 11% crime rate ends up with all the police, and one with a 10% rate gets none.
+* Adding reported incidents made the problem smaller, but did not remove it.
+* The fix is to count fewer of the discovered incidents from areas that are patrolled often. With this fix, the urn model reached the correct split.
+* With the fix, PredPol's results moved around the correct split, but still varied a lot. Without it, PredPol could still go wrong even with many reported incidents.
+
+**Limits**
+
+* The model is very simple: two areas and one officer.
+* It assumes that recorded incidents follow the true crime rate, which may not be true in real life.
+* Different types of crime may be reported differently, and this was not tested.
+* It keeps the true crime rate fixed. For roads, patrols might also prevent some collisions, which would work against the loop. This is our own reasoning, not the paper's.
+* It is about crime in one US city, not road collisions in Edinburgh.
+
+**What this project will do because of it**
+
+* State clearly that our map shows recorded collisions, not all collisions.
+* Not recommend using the map alone to decide where officers patrol.
+* Suggest using the map to check road design and safety instead.
+* Compare the map for serious collisions with the map for all collisions, because minor ones may depend more on police presence.
+* Look for signs that recording differs between areas, by comparing how often an officer attended (`did_police_officer_attend_scene_of_accident`) across the city.
 
 ### 6. Boulieri and others (2017)
 
