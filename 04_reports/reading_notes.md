@@ -277,8 +277,8 @@ The authors did not test different square sizes, so this paper cannot tell us wh
 **What this project will do because of it**
 
 * Find hotspots with earlier years and score them on 2025, not on the same collisions.
-* Fix the hotspot size at the top 10% of squares before comparing methods.
-* Report the index by number of squares and by road length.
+* Fix the hotspot size before comparing methods: the highest-ranked squares that together hold 10% of road length.
+* Report the index at 5%, 10% and 20% of road length.
 * Test 250 m, 500 m and 1 km squares, because this paper does not answer that question.
 * Use a density map to show patterns, but do not treat one method's map as the truth.
 * Show traffic beside the score, so that busy roads are not simply labelled dangerous.
@@ -650,7 +650,7 @@ We predicted 2024 from 2021–2023 for the 419 squares (500 m) that had at least
 * Use past collision counts as a predictor.
 * Include a count model as well as machine learning, and not assume that machine learning will win.
 * Report both RMSE and MAE, and show how uncertain the differences are.
-* Never choose a model on MAE alone. The main measure stays the share of next year's collisions found in the top 10% of squares.
+* Never choose a model on MAE alone. The main measure stays the share of next year's collisions found in the hotspots.
 * Use a complex model only if it clearly beats the simple baseline.
 
 ### 9. Roberts and others (2017)

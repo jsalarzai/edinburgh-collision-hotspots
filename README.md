@@ -55,7 +55,7 @@ Raw data is not stored in this repository.
 7. **Explain:** show what drives predictions, how uncertain they are and where they fail.
 8. **Communicate:** present the findings in a dashboard and a short research report.
 
-The main measure is the share of next year's collisions that fall in the 10% of squares ranked highest.
+The main measure is the share of next year's collisions that fall in the highest-ranked squares that together hold 10% of the road length.
 
 ## Responsible use
 

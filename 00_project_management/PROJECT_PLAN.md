@@ -1,7 +1,7 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 2, literature and ethics
-**Last updated:** 24 December 2026
+**Current phase:** Phase 3, exploratory analysis
+**Last updated:** 25 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
 
@@ -36,8 +36,8 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 |---|---|---|
 | 0 | Environment, raw data and first inspection | Done |
 | 1 | Reset the foundations | Done |
-| 2 | Literature and ethics, first version | **Current** |
-| 3 | Finish the exploratory analysis | Started |
+| 2 | Literature and ethics, first version | Done |
+| 3 | Finish the exploratory analysis | **Current** |
 | 4 | Clean and join the data | To do |
 | 5 | Hotspot maps, time patterns and baselines | To do |
 | | **Checkpoint: first complete version** | |
@@ -66,7 +66,7 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 - [x] Choose and check ten sources, and set up the notes and outlines
 - [x] Read the ten sources, starting with the first five
 - [x] Record each source's data, method, result, limits and use to this project
-- [ ] Write a two-page review that justifies the square size, baselines and measures
+- [x] Write a two-page review that justifies the square size, baselines and measures
 - [x] Write a one-page ethics note covering who could be harmed, how, and what the project will do about it
 
 **Skills:** literature searching, critical reading, responsible AI
@@ -213,6 +213,7 @@ Stop here and make the work presentable before starting machine learning.
 | Focus on Edinburgh | Enough data, and small enough to do well | Agreed |
 | Predict collision counts, not severity | Matches the hotspot question | Agreed |
 | Start with 500 m squares | Balance between detail and enough collisions per square | Test in Phase 5 |
+| Main measure: share of 2025 collisions in the highest-ranked squares that together hold 10% of road length | The top 10% of squares can cover different amounts of road | Agreed after the reading |
 | Keep personal characteristics out of predictions | The project is about places, not people | Agreed |
 
 ## 9. Reading
