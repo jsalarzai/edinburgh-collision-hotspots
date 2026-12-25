@@ -15,8 +15,8 @@ Ten sources for Phase 2, in reading order. The first five matter most, so start 
 |---|---|---|---|---|
 | 1 | Kokka and others (2024) | Edinburgh context | First | Done |
 | 2 | Department for Transport (2026) | Missing data | First | Done |
-| 3 | Thakali, Kwon and Fu (2015) | Mapping and scoring hotspots | First | To do |
-| 4 | Fawcett and others (2017) | Predicting hotspots, chance | First | To do |
+| 3 | Thakali, Kwon and Fu (2015) | Mapping and scoring hotspots | First | Drafted, to read |
+| 4 | Fawcett and others (2017) | Predicting hotspots, chance | First | Done |
 | 5 | Ensign and others (2017) | Feedback loops in policing | First | To do |
 | 6 | Boulieri and others (2017) | Traffic exposure | Second | To do |
 | 7 | Jaroszweski and McNamara (2014) | Weather | Second | To do |
@@ -211,38 +211,150 @@ We cannot assume that Edinburgh has the same linkage or reporting rates as Engla
 
 **Questions to answer**
 
-- What does the prediction accuracy index measure, and how can it mislead?
-- Why did the authors use road length instead of area?
-- How does the choice of square size and smoothing distance change a map?
+**1. What does the prediction accuracy index measure, and how can it mislead?**
+
+The index compares two shares: the share of crashes inside the hotspots, and the share of the road network those hotspots cover.
+
+Example from the paper, for all crashes with 400 m smoothing:
+
+* Hotspots held 14,239 of 38,748 crashes, which is 36.7%.
+* They covered 107.04 of 799.67 km of road, which is 13.4%.
+* The index is 36.7 divided by 13.4, or about 2.75. The hotspots held 2.75 times more crashes than their share of road would suggest.
+
+A score of 1 is no better than choosing roads at random. The score can mislead in several ways:
+
+* **Same data used twice:** the paper found and scored its hotspots with the same 2003 to 2007 crashes. This shows how concentrated past crashes were, not how well the method predicts future ones.
+* **Hotspot size matters:** choosing fewer, busier places can raise the score, so methods should be compared at the same size.
+* **Traffic is ignored:** a busy road can score highly without being more dangerous per vehicle.
+* **The unit changes the score:** the same hotspots score 2.75 by road length and 3.69 by area.
+
+**2. Why did the authors use road length instead of area?**
+
+Crashes happen on roads, and the authors argue that a road network is better described as lines than as an area. Area also includes places where a crash cannot happen, such as parks and buildings.
+
+The numbers show why this matters. The hotspots covered 10.0% of the area but 13.4% of the road length, because they were in places with many roads. Scoring by area makes them look better than scoring by length.
+
+**3. How does the choice of square size and smoothing distance change a map?**
+
+* **Square size:** larger squares lose detail. Smaller squares show more detail but hold fewer crashes, so the results are less reliable. The authors chose 400 m to balance detail, sample size and computing time, and to allow for errors in crash locations.
+* **Smoothing distance:** a short distance gives a map with more peaks and dips. A longer distance gives a smoother map.
+* **A limit:** the authors say a smoothing distance smaller than the square is not useful, because each square is averaged anyway.
+* **Their test:** 400 m and 800 m gave similar maps. The index for all crashes was 2.75 and 2.72. The gap was larger in the morning peak, at 2.74 and 2.13.
+
+The authors did not test different square sizes, so this paper cannot tell us which size is best for Edinburgh.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* **Location:** major highways in Hennepin County, Minnesota, USA, which includes Minneapolis.
+* **Data:** 38,748 crashes from 2003 to 2007, on about 800 km of road.
+* **Groups:** all crashes, morning peak (5,331), evening peak (7,712) and off-peak (25,705).
+
+**Method**
+
+* Kernel density estimation (KDE): spreads each crash over the area around it to make a smooth density map.
+* Kriging: estimates values between known points, using how similar nearby places are.
+* Both methods used 400 m squares. Hotspots were the top 10% of squares.
+* The two methods were compared with the prediction accuracy index and by how far their hotspot lists agreed.
+
+**Main result**
+
+* Average index by road length: 3.07 for kriging, 2.93 for KDE at 400 m and 2.70 for KDE at 800 m.
+* The authors say kriging scored higher in every case. Their own table shows one exception: in the morning peak, KDE at 400 m scored 2.74 by road length and kriging scored 2.68.
+* The two methods agreed on only about 65% of hotspots on average, so the choice of method changes which places are flagged.
+* Most hotspots were near intersections and interchanges.
+
+**Limits**
+
+* One county in the USA, and major highways only, so the results may not suit Edinburgh's city streets.
+* No later period was used to test prediction.
+* Every crash counts the same, whatever its severity.
+* Traffic volume is not included.
+* The methods were not compared with standard crash prediction models.
+* The authors themselves question how reliable the index is.
+
+**What this project will do because of it**
+
+* Find hotspots with earlier years and score them on 2025, not on the same collisions.
+* Fix the hotspot size at the top 10% of squares before comparing methods.
+* Report the index by number of squares and by road length.
+* Test 250 m, 500 m and 1 km squares, because this paper does not answer that question.
+* Use a density map to show patterns, but do not treat one method's map as the truth.
+* Show traffic beside the score, so that busy roads are not simply labelled dangerous.
 
 ### 4. Fawcett and others (2017)
 
 [A novel Bayesian hierarchical model for road safety hotspot prediction](https://doi.org/10.1016/j.aap.2016.11.021). Accident Analysis & Prevention, 99, 262-271.
 
 **Why it matters:** It is the closest match to our main question: predicting future counts at possible hotspots.  
-**Read:** Introduction, model idea, results and discussion. You can skip the detailed mathematics the first time. If the link asks for payment, read chapter 5 of [the thesis by Matthews](https://dspace.ncl.ac.uk/jspui/bitstream/10443/5506/1/Matthews%20J%20T%202021.pdf), one of the authors.
+**Read:** Introduction, model idea, results and discussion. You can skip the detailed mathematics the first time. Newcastle University has a [free copy](https://outputs.ncl.ac.uk/articles/journal_contribution/A_novel_Bayesian_hierarchical_model_for_road_safety_hotspot_prediction/34309467). There is also chapter 5 of [the thesis by Matthews](https://dspace.ncl.ac.uk/jspui/bitstream/10443/5506/1/Matthews%20J%20T%202021.pdf), one of the authors.
 
 **Questions to answer**
 
-- What is regression to the mean, in your own words?
-- Why does the model give recent years more weight?
-- How did the authors check their predictions against real counts?
+**1. What is regression to the mean, in your own words?**
+
+Accident counts go up and down by chance. A site with an unusually bad year will probably have a more normal year next, even if nobody changes anything. For example, site 163 had 15 accidents in 2008 and about 6 in 2009. It works the other way too: site 677 had 0 accidents in 2008 but about 10 in 2009. If we choose hotspots from one bad year, we may spend money on sites that were just unlucky, and then wrongly credit the scheme when numbers fall.
+
+**2. Why does the model give recent years more weight?**
+
+Older counts tell us less about a site today, because its road layout may have changed since. The model treats older counts as more uncertain, so they influence the prediction less. They are not thrown away.
+
+**3. How did the authors check their predictions against real counts?**
+
+They built the model with 2004–2011 data, kept 2012 hidden, then predicted 2012 for all 734 sites and compared the predictions with the real counts. They also repeated the test with less data:
+
+| Data used | Correlation (higher is better) | Mean squared error (lower is better) |
+|---|---|---|
+| 8 years (2004–2011) | 0.858 | 5.980 |
+| 5 years (2007–2011) | 0.834 | 6.398 |
+| 1 year (2011) | 0.795 | 8.757 |
+
+The one-year version is essentially the standard empirical Bayes method. Using eight years cut the mean squared error by about 32% compared with it.
+
+They also checked the ranges: the real count fell inside the 95% prediction interval 97.89% of the time. That is slightly more often than 95%, so the ranges may be a little wider than they need to be.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* 734 sites in Halle, Germany, most of them (86%) at intersections.
+* Yearly accident counts, 2004–2012, with 2012 kept for testing.
+* An average of 3.1 to 3.7 accidents per site each year from 2004 to 2011.
+* Site details such as traffic volume, speed limit and junction type.
+
+**Method**
+
+* An accident prediction model estimates the normal count for each type of site, including the citywide trend.
+* A Bayesian hierarchical model adjusts this for each site's own level and trend.
+* Older years are given more uncertainty.
+* Sites can be ranked by their chance of passing a set number of accidents.
+
+**Main result**
+
+* Predictions matched the real 2012 counts well (correlation 0.858).
+* More years of data gave better predictions.
+* The chance of more than ten accidents in 2012 was 0.435 at site 309, but below 0.04 at the other three example sites.
+
+**Limits**
+
+* One city and one test year.
+* Ranges for single sites can be wide: site 163's was 1 to 11.
+* The model for similar sites is simple, as the authors say.
+* It does not account for nearby sites affecting each other.
+* It assumes none of the sites had been treated.
+* Rankings can change with the threshold chosen.
+* It is not compared with a simple guess, such as last year's count.
+* Its sites have more accidents than our squares. Edinburgh's 500 m squares with at least one collision average only about 1 a year, so our predictions will probably be less certain.
+
+**What this project will do because of it**
+
+* Hide 2025, predict it from earlier years, then compare with the real counts.
+* Use several years, not one, to find hotspots.
+* Compare our predictions with simple guesses, such as last year's count and the average of past years.
+* Include an empirical Bayes baseline, which pulls each square's count towards what is normal for the city.
+* Give a range with each prediction, and check how often the real count falls inside it.
+* Check whether we have traffic and road details for each square, because this model depends on them.
 
 ### 5. Ensign and others (2017)
 
