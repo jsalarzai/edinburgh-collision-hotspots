@@ -15,10 +15,10 @@ Ten sources for Phase 2, in reading order. The first five matter most, so start 
 |---|---|---|---|---|
 | 1 | Kokka and others (2024) | Edinburgh context | First | Done |
 | 2 | Department for Transport (2026) | Missing data | First | Done |
-| 3 | Thakali, Kwon and Fu (2015) | Mapping and scoring hotspots | First | Drafted, to read |
+| 3 | Thakali, Kwon and Fu (2015) | Mapping and scoring hotspots | First | Done |
 | 4 | Fawcett and others (2017) | Predicting hotspots, chance | First | Done |
 | 5 | Ensign and others (2017) | Feedback loops in policing | First | Done |
-| 6 | Boulieri and others (2017) | Traffic exposure | Second | To do |
+| 6 | Boulieri and others (2017) | Traffic exposure | Second | Done |
 | 7 | Jaroszweski and McNamara (2014) | Weather | Second | To do |
 | 8 | Ahmad, Wali and Khattak (2022) | Machine learning against count models | Second | To do |
 | 9 | Roberts and others (2017) | Fair testing | Second | To do |
@@ -433,17 +433,66 @@ It could create a feedback loop. More patrols in a hotspot could lead to more re
 
 **Questions to answer**
 
-- How is traffic volume calculated for each area?
-- What do the authors do about roads with no traffic count?
-- How does taking traffic into account change what a high count means?
+**1. How is traffic volume calculated for each area?**
+
+Traffic volume for each area is calculated by multiplying each road segment's length by its average daily traffic flow, then adding up the results for all the segments in that area. The areas are electoral wards. The authors used traffic counts from 2009 for every year, because they found that traffic was very stable over the period.
+
+The formula printed in the paper seems to show a division, but the text says to multiply. Multiplying makes sense, because it gives the distance driven in the area.
+
+**2. What do the authors do about roads with no traffic count?**
+
+Road segments without a traffic count are given an estimated flow, based on the average of the neighbouring segments. However, the counts only cover motorways and A-roads. The paper does not clearly explain how small local roads were handled, so their traffic may be missing.
+
+**3. How does taking traffic into account change what a high count means?**
+
+Taking traffic into account helps to separate areas that have many collisions because of heavy traffic from areas with a genuinely higher risk for the amount of traffic. A high count alone may only mean that a road is busy. A quiet area with fewer collisions could have a higher rate. For example, wards with motorways had lower rates than the areas around them.
 
 **My notes**
 
-- Data and place:
-- Method:
-- Main result:
-- Limits:
-- What this project will do because of it:
+**Data and place**
+
+* England, 7,932 electoral wards, 2005–2013.
+* STATS19 police records of injury accidents, in two groups: slight, and serious or fatal.
+* Traffic counts for motorways and A-roads from 2009.
+
+**Method**
+
+* Traffic volume is used as the measure of exposure, which turns accident counts into rates.
+* A Bayesian model smooths the results, so areas with few accidents borrow information from their neighbours.
+* Slight and serious accidents are modelled together, because they are related.
+
+**Main result**
+
+* Accidents fell from about 199,000 in 2005 to 139,000 in 2013.
+* Areas with a high rate of slight accidents often had a high rate of serious ones too (correlation about 0.74).
+* Slight accident rates were highest in big cities, especially central London.
+* Serious accident rates were high in some northern cities, along the south coast and in some national parks.
+
+**Limits**
+
+* Traffic counts cover main roads only.
+* One year of traffic data is used for all nine years.
+* Walking and cycling levels are not included. This is our point: the paper only suggests that pedestrians and cyclists may help to explain high rates in cities.
+* Some minor accidents are never reported to the police.
+* The paper does not compare results with and without traffic, so it does not measure how much difference traffic makes.
+* It covers England, not Edinburgh.
+
+**What this project will do because of it**
+
+* Estimate traffic for each square by multiplying road length by daily traffic, then adding up the segments.
+* Show both the number of collisions and the rate for the amount of traffic.
+* Mark squares where traffic is estimated or missing, especially those with mostly small roads.
+* Use traffic data for each year where possible, because traffic changed during Covid.
+* Not treat the rate as the risk for cyclists or pedestrians, because it is based on vehicle traffic.
+
+**Checked on Edinburgh's traffic data**
+
+Source: [DfT road traffic statistics for Edinburgh](https://roadtraffic.dft.gov.uk/local-authorities/29), checked on 25 December 2026.
+
+* **Covid:** daily traffic on major roads fell from about 5.1 million vehicle-km in 2019 to 3.7 million in 2020. It rose by about 16% from 2021 to 2025, so using one year for all five would be misleading.
+* **Few counts:** about 100 locations have a figure each year, and only about 10 of them are on minor roads. In 2025, 34 of 97 figures were counted and the rest were estimated.
+* **Gaps:** only 81 of the 491 squares with a collision (16%) contain one of these locations.
+* **Why it matters:** about 54% of Edinburgh's collisions were on B, C or unclassified roads, where traffic is mostly unknown.
 
 ### 7. Jaroszweski and McNamara (2014)
 
