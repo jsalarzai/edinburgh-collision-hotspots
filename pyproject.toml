@@ -22,3 +22,7 @@ dependencies = [
     "statsmodels>=0.15.0",
     "streamlit>=1.69.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src/data"]
+testpaths = ["tests"]
