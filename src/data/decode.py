@@ -49,6 +49,60 @@ COLLISION_CODES = {
     },
 }
 
+VEHICLE_CODES = {
+    "vehicle_type": {
+        1: "Bicycle",
+        2: "Motorcycle",
+        3: "Motorcycle",
+        4: "Motorcycle",
+        5: "Motorcycle",
+        23: "Motorcycle",
+        97: "Motorcycle",
+        8: "Car or taxi",
+        9: "Car or taxi",
+        11: "Bus or coach",
+        19: "Van or lorry",
+        20: "Van or lorry",
+        21: "Van or lorry",
+        98: "Van or lorry",
+        10: "Other",
+        16: "Other",
+        17: "Other",
+        18: "Other",
+        22: "Other",
+        33: "Other",
+        90: "Other",
+    },
+}
+
+CASUALTY_CODES = {
+    "casualty_severity": {1: "Fatal", 2: "Serious", 3: "Slight"},
+    "casualty_class": {1: "Driver or rider", 2: "Passenger", 3: "Pedestrian"},
+    "casualty_type": {
+        0: "Pedestrian",
+        1: "Cyclist",
+        2: "Motorcyclist",
+        3: "Motorcyclist",
+        4: "Motorcyclist",
+        5: "Motorcyclist",
+        23: "Motorcyclist",
+        97: "Motorcyclist",
+        8: "Car or taxi",
+        9: "Car or taxi",
+        11: "Bus or coach",
+        19: "Van or lorry",
+        20: "Van or lorry",
+        21: "Van or lorry",
+        98: "Van or lorry",
+        10: "Other",
+        16: "Other",
+        17: "Other",
+        18: "Other",
+        22: "Other",
+        33: "Other",
+        90: "Other",
+    },
+}
 
 def decode(table, codes):
     """Return a copy of the table with code numbers replaced by words."""
@@ -61,7 +115,9 @@ def decode(table, codes):
 if __name__ == "__main__":
     collisions, vehicles, casualties = load_edinburgh()
     collisions = decode(collisions, COLLISION_CODES)
+    vehicles = decode(vehicles, VEHICLE_CODES)
+    casualties = decode(casualties, CASUALTY_CODES)
 
-    for column in COLLISION_CODES:
-        print(collisions[column].value_counts(dropna=False))
+    for column in CASUALTY_CODES:
+        print(casualties[column].value_counts(dropna=False))
         print()
