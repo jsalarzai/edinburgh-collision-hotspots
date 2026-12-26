@@ -2,7 +2,7 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The environment and raw data are ready, and exploratory analysis is under way. There are no model results yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). Cleaning and joining the data is next. There are no model results yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
 
 ## The problem
 
