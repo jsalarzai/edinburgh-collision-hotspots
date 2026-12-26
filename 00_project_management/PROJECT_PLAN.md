@@ -1,7 +1,7 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 3, exploratory analysis
-**Last updated:** 25 December 2026
+**Current phase:** Phase 4, clean and join the data
+**Last updated:** 26 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
 
@@ -37,8 +37,8 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 | 0 | Environment, raw data and first inspection | Done |
 | 1 | Reset the foundations | Done |
 | 2 | Literature and ethics, first version | Done |
-| 3 | Finish the exploratory analysis | **Current** |
-| 4 | Clean and join the data | To do |
+| 3 | Finish the exploratory analysis | Done |
+| 4 | Clean and join the data | **Current** |
 | 5 | Hotspot maps, time patterns and baselines | To do |
 | | **Checkpoint: first complete version** | |
 | 6 | Machine learning | To do |
@@ -77,11 +77,11 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 
 Already done: size and column checks, duplicate check, missing values, yearly counts, severity by speed limit, and collisions by hour.
 
-- [ ] Filter to Edinburgh and compare it with Scotland and Great Britain
-- [ ] Analyse month, weekday and hour, including weekday by hour
-- [ ] Compare road type, junctions, lighting and road user type
-- [ ] Use percentages as well as counts, and state the total behind each percentage
-- [ ] Write one sentence under each chart saying what it shows and what it cannot show
+- [x] Filter to Edinburgh and compare it with Scotland and Great Britain
+- [x] Analyse month, weekday and hour, including weekday by hour
+- [x] Compare road type, junctions, lighting and road user type
+- [x] Use percentages as well as counts, and state the total behind each percentage
+- [x] Write one sentence under each chart saying what it shows and what it cannot show
 
 **Skills:** Pandas grouping, cross-tabulation, charts, descriptive statistics
 **Output:** a clean notebook and a one-page summary of five findings
