@@ -60,6 +60,7 @@ The last step works like an exam with new questions. A method that is tested on 
 - **Some collisions are missing.** Only injury collisions known to the police are included.
 - **The numbers are small.** There were 469 collisions in 2025. The average found 160 of them and last year's count found 145, so the difference is only 15 collisions.
 - **Most collisions are somewhere else.** Even the best simple method missed about two thirds of them.
+- **A simpler rule finds more.** Motorways and A roads are also 10% of the road length, and they had 42% of the 2025 collisions. Each square mixes main roads with quiet streets, so ranking pieces of road could work better.
 - **The size of the square matters.** With 250 m or 1 km squares, only 51% to 59% of the hotspot area stayed the same.
 - **The weather data is one estimate for the whole city.** It could hide a small effect of rain.
 

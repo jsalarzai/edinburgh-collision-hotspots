@@ -1,4 +1,4 @@
-# SAFER-Research UK: Edinburgh Collision Hotspot Explorer
+# Edinburgh Collision Hotspot Explorer
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
@@ -31,6 +31,7 @@ A result where the simple baseline wins is still a useful answer and will be rep
 - **We found no clear effect of rain.** Wet hours had 9% more collisions than dry hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
 - **The score to beat was 34.1%.** Ranking squares by their average from 2021 to 2024 finds 34.1% of the 2025 collisions in 10% of the road length. Last year's count finds 30.9%, and choosing roads by chance would find about 10%.
 - **The model did not beat it.** A count regression with road, traffic and past collision data also finds 34.1%. The difference is 0 points, with a 95% range from -4.1 to 3.7. We therefore recommend the simple average, which is easier to explain.
+- **Main roads alone find more than both.** Motorways and A roads are also 10% of the road length, and they had 42% of the 2025 collisions. Each square mixes main roads with quiet streets, so ranking pieces of road is a possible next step.
 - **The average is also fairer across areas.** It is close to the real number in every type of area, from the most to the least deprived. The model is 16% too low in the three more deprived groups together.
 - **The top squares are not the whole picture.** They find 53% of the collisions in the middle group of areas, but only 16% in the most deprived areas and 17% in the least deprived.
 
@@ -150,6 +151,7 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
    uv run python src/models/train_models.py
    uv run python src/models/check_places.py
    uv run python src/models/final_test.py
+   uv run python src/models/check_main_roads.py
    uv run python src/models/explain_model.py
    uv run python src/models/explain_square.py
    uv run python src/models/study_errors.py

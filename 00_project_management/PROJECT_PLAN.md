@@ -131,12 +131,13 @@ Stop here and make the work presentable before starting machine learning.
 - [x] Tune on 2023 and 2024, each predicted from earlier years only, and use 2025 once for the final test
 - [x] Also test on parts of the city left out of training
 - [x] Compare every model with the Phase 5 baselines, with an uncertainty range for the final test
+- [x] Added after the final test: compare the top squares with a very simple rule, only the main roads
 - [ ] Optional, left for later: add earlier years from the full DfT file, because the final range is wide
 
 **Skills:** feature engineering, leakage, validation by time and place, model selection
 **Output:** model comparison table and a record of each experiment
 **Done when:** the main question has an evidence-based answer, including "no" if that is the result.
-**Result:** no clear improvement. On 2025, the count regression and the average of past years each found 160 of 469 collisions (34.1%). See [model results](../04_reports/model_results.md).
+**Result:** no clear improvement. On 2025, the count regression and the average of past years each found 160 of 469 collisions (34.1%). Main roads alone, with the same length of road, had 42.1%. See [model results](../04_reports/model_results.md).
 
 ### Phase 7: Explanations, uncertainty and fairness
 
@@ -222,6 +223,7 @@ Stop here and make the work presentable before starting machine learning.
 | Pull the average towards the level expected for the road length, not one city mean | Pulling every square towards the same number does not change their order | Can be changed |
 | Main measure: share of 2025 collisions in the highest-ranked squares that together hold 10% of road length | The top 10% of squares can cover different amounts of road | Agreed after the reading |
 | Use the count regression as the final model | As good as the tree models on new years, better in hidden places, and the easiest to explain. Chosen before opening 2025 | Agreed |
+| Report that main roads alone find more than the top squares | Motorways and A roads are 9.9% of the road length and had 42.1% of the 2025 collisions. We found this after the final test. Leaving it out would be selective reporting | Agreed |
 | Explain the model with its own multipliers, not the SHAP package | For this type of model the result is the same, checked once with SHAP, and it needs no extra package | Agreed |
 | Use deprivation data only to check errors | The project is about places, not people, and a rank describes an area and not a person | Agreed |
 | Show "fewer than 3" for very small numbers in the dashboard | A single crash on a small street could point to one person | Agreed |

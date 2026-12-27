@@ -4,7 +4,7 @@
 
 ## Answer
 
-**No clear improvement was found.** On 2025, the final model and the average of past years each found 160 of 469 collisions (34.1%) in 10% of the road length. The average is easier to explain, so it is the method we recommend. The [model card](model_card.md) explains what the model relies on and where it is wrong.
+**No clear improvement was found.** On 2025, the final model and the average of past years each found 160 of 469 collisions (34.1%) in 10% of the road length. The average is easier to explain, so it is the method we recommend. But a simpler rule, [looking only at the main roads](#a-simpler-rule-only-the-main-roads), found more collisions than both. The [model card](model_card.md) explains what the model relies on and where it is wrong.
 
 ## What was compared
 
@@ -74,6 +74,18 @@ We set the rule before the test: if the range of the difference includes 0, the 
 **This shows** that road and traffic data added no clear value to past collisions here.
 **This cannot show** that machine learning never helps. The range is wide, because there were only 469 collisions. A model could be up to about 4 points better or worse, and this test could not prove it.
 
+## A simpler rule: only the main roads
+
+This check was added after the final test. Motorways and A roads are 9.9% of the road length, so they are a fair comparison with the top squares. The rule uses no collision data to choose the roads. A collision counts when it is closer to a main road than to any other road.
+
+| Rule | 2023 | 2024 | 2025 |
+|---|---|---|---|
+| Top squares, ranked by the average | 28.3% | 33.5% | 34.1% |
+| **All motorways and A roads** | **44.0%** | **42.8%** | **42.1%** |
+
+**This shows** that whole squares are not the best way to use 10% of the road length, because each square mixes main roads with quiet streets. It does not change the comparison between the model and the average, because both used the same squares.
+**This cannot show** that a journey on a main road is more dangerous, because main roads carry much more traffic. It also does not say which main road to visit first.
+
 ## Record of the settings tried
 
 All settings were tried on 2023 and 2024 only. These trial scores were not saved as a table in the repository.
@@ -88,6 +100,7 @@ All settings were tried on 2023 and 2024 only. These trial scores were not saved
 
 - **2025 was not completely new.** The simple average had already been scored on 2025 before the models were built. The models' own 2025 results were not looked at until the final test.
 - **Counts are not risk.** The score rewards finding places with many collisions, not places where each journey is dangerous.
+- **Squares mix main roads and quiet streets.** Ranking pieces of road, and not squares, is a possible next step.
 - **Traffic covers main roads only.** People walking are not counted at all.
 - **The road map is from October 2026,** so it is slightly newer than the collisions.
 - **There are only five years of data.** Adding earlier years is a possible next step.
