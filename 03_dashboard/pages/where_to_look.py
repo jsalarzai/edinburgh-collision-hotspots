@@ -40,7 +40,10 @@ def load_squares():
     small, *others = COLOURS
     count = pd.to_numeric(squares["crashes"], errors="coerce")
     group = pd.cut(count, EDGES, labels=others).astype(object).fillna(small)
-    squares["colour"] = [list(bytes.fromhex(COLOURS[g][1:])) for g in group]
+    # The last number is how solid the colour is, so grey hides less of the map
+    squares["colour"] = [
+        [*bytes.fromhex(COLOURS[g][1:]), 90 if g == small else 160] for g in group
+    ]
     return squares
 
 
@@ -54,12 +57,13 @@ def draw_map(squares):
         get_fill_color="colour",
         get_line_color=[255, 255, 255],
         line_width_min_pixels=1,
-        opacity=0.6,
         pickable=True,
     )
     return pdk.Deck(
         layers=[layer],
-        initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.25, zoom=10.2),
+        # Scrolling the page must not zoom the map. The + and - buttons still work
+        views=[pdk.View("MapView", controller={"scrollZoom": False})],
+        initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.25, zoom=10.3),
         map_style="light",
         tooltip={
             "text": "{streets}\nCrashes in 5 years: {crashes}",
@@ -78,19 +82,44 @@ def show_legend():
     st.markdown(text, unsafe_allow_html=True)
 
 
+def traffic_text(vehicles):
+    """Write the traffic as text, and say when it is not known."""
+    return "not known" if pd.isna(vehicles) else f"{vehicles:,.0f}"
+
+
+def show_details(place):
+    """Show everything we know about one place, and one reason to be careful."""
+    st.subheader(place["streets"])
+    if place["look_first"]:
+        st.write("**On the list** of places to look at first.")
+    else:
+        st.write("**Not on the list** of places to look at first.")
+
+    left, right = st.columns(2)
+    left.metric("Recorded crashes, 2021 to 2025", place["crashes"])
+    right.metric("Fatal or serious", place["fatal_or_serious"])
+    left.metric("Likely crashes in 2026", place["likely_next_year"])
+    right.metric("Main road vehicles per day", traffic_text(place["vehicles_per_day"]))
+
+    if place["crashes"] == "fewer than 3":
+        st.info("Few recorded crashes does not mean that this place is safe.")
+    elif pd.isna(place["vehicles_per_day"]):
+        st.info("We do not know the traffic here. This place may just be busy.")
+    else:
+        st.info("Compare the crashes with the traffic. Busy roads often have more.")
+
+
 def show_list(squares):
     """Show the places to look at first, with the most crashes at the top."""
     first = squares[squares["look_first"]]
     first = first.sort_values("past_average", ascending=False)
-    traffic = first["vehicles_per_day"].map("{:,.0f}".format)
-    traffic = traffic.where(first["vehicles_per_day"].notna(), "not known")
     st.dataframe(
         {
             "Place": first["streets"],
             "Crashes in 5 years": first["crashes"],
             "Fatal or serious": first["fatal_or_serious"],
             "Likely crashes in 2026": first["likely_next_year"],
-            "Main road vehicles per day": traffic,
+            "Main road vehicles per day": first["vehicles_per_day"].map(traffic_text),
         },
         hide_index=True,
     )
@@ -101,10 +130,19 @@ squares = load_squares()
 st.title("Where should we look first?")
 st.write(
     "Each square is 500 m wide. Darker squares had more recorded crashes. "
-    "Move the mouse over a square to see its streets."
+    "Click on a square to see its details."
 )
 show_legend()
-st.pydeck_chart(draw_map(squares), height=480)
+
+map_side, details_side = st.columns([3, 2], gap="large")
+with map_side:
+    click = st.pydeck_chart(draw_map(squares), height=480, on_select="rerun")
+with details_side:
+    chosen = click.selection.objects.get("squares")
+    if chosen:
+        show_details(squares.set_index("square_id").loc[chosen[0]["square_id"]])
+    else:
+        st.info("Click on a square to see its details here.")
 
 st.subheader(f"The {squares['look_first'].sum()} places to look at first")
 st.write(
