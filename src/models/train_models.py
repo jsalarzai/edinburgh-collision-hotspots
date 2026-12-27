@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import PoissonRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
@@ -36,9 +37,15 @@ def make_models():
         "count regression": make_pipeline(
             FunctionTransformer(np.log1p),  # Make very large numbers less extreme
             StandardScaler(),  # Put all the features on the same scale
-            PoissonRegressor(alpha=0.01, max_iter=1000),
+            PoissonRegressor(alpha=1, max_iter=1000),
         ),
-    }
+        "random forest": RandomForestRegressor(
+            n_estimators=300, min_samples_leaf=5, random_state=0
+        ),
+        "gradient boosting": HistGradientBoostingRegressor(
+            loss="poisson", max_iter=200, max_leaf_nodes=4, random_state=0
+        ),
+}
 
 
 def predict_year(table, year):

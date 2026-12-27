@@ -1,5 +1,9 @@
 year,model,found_5,found_10,found_20
 2023,average (baseline),15.6,28.3,46.7
-2023,count regression,16.7,26.1,42.9
+2023,count regression,16.5,28.3,44.2
+2023,random forest,16.7,27.9,44.9
+2023,gradient boosting,16.3,28.8,43.1
 2024,average (baseline),19.3,33.5,47.8
-2024,count regression,19.8,30.4,47.6
+2024,count regression,19.3,32.4,48.2
+2024,random forest,18.7,32.4,48.9
+2024,gradient boosting,18.3,32.4,48.2
