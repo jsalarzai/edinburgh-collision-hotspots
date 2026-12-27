@@ -1,0 +1,5 @@
+year,model,found_5,found_10,found_20
+2023,average (baseline),15.6,28.3,46.7
+2023,count regression,16.7,26.1,42.9
+2024,average (baseline),19.3,33.5,47.8
+2024,count regression,19.8,30.4,47.6
