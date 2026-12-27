@@ -1,6 +1,6 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 6, machine learning
+**Current phase:** Phase 7, explanations, uncertainty and fairness
 **Last updated:** 27 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
@@ -41,8 +41,8 @@ Phase 5 repeated this check with all 975 squares that contain a road, and also g
 | 4 | Clean and join the data | Done |
 | 5 | Hotspot maps, time patterns and baselines | Done |
 | | **Checkpoint: first complete version** | Done |
-| 6 | Machine learning | **Current** |
-| 7 | Explanations, uncertainty and fairness | To do |
+| 6 | Machine learning | Done |
+| 7 | Explanations, uncertainty and fairness | **Current** |
 | 8 | Decision-support dashboard | To do |
 | 9 | Final report and presentation | To do |
 
@@ -126,16 +126,17 @@ Stop here and make the work presentable before starting machine learning.
 
 ### Phase 6: Machine learning
 
-- [ ] Predict next year's collisions per square using only information available before that year
-- [ ] Start with Poisson or negative binomial regression, then try random forest and gradient boosting
-- [ ] Train to predict 2023, tune on 2024, and use 2025 once for the final test
-- [ ] Also test on parts of the city left out of training
-- [ ] Compare every model with the Phase 5 baselines, with uncertainty ranges
-- [ ] If there is too little data, add earlier years from the full DfT file
+- [x] Predict next year's collisions per square using only information available before that year
+- [x] Start with Poisson or negative binomial regression, then try random forest and gradient boosting
+- [x] Tune on 2023 and 2024, each predicted from earlier years only, and use 2025 once for the final test
+- [x] Also test on parts of the city left out of training
+- [x] Compare every model with the Phase 5 baselines, with an uncertainty range for the final test
+- [ ] Optional, left for later: add earlier years from the full DfT file, because the final range is wide
 
 **Skills:** feature engineering, leakage, validation by time and place, model selection
 **Output:** model comparison table and a record of each experiment
 **Done when:** the main question has an evidence-based answer, including "no" if that is the result.
+**Result:** no clear improvement. On 2025, the count regression and the average of past years each found 160 of 469 collisions (34.1%). See [model results](../04_reports/model_results.md).
 
 ### Phase 7: Explanations, uncertainty and fairness
 
@@ -177,7 +178,7 @@ Stop here and make the work presentable before starting machine learning.
 |---|---|---|
 | Collect and prepare traffic, weather and incident data | Phases 3 and 4 | Collision, weather, traffic and road data cleaned and joined, with 12 tests and a data dictionary |
 | Find patterns by place and time | Phases 3 and 5 | Patterns by month, weekday, hour, road type and road user, with five findings. Hotspot maps, a density map, a check of three square sizes, and a model of rain and time |
-| Build and evaluate hotspot models | Phases 5 and 6 | Three baselines scored on 2023, 2024 and 2025. No machine learning yet |
+| Build and evaluate hotspot models | Phases 5 and 6 | Three baselines and three models compared, tested on new years and hidden places, with one final test on 2025 |
 | Predict risky driving behaviour | Discussed as a limit | Not covered: open data does not measure it |
 | Design and test a dashboard | Phase 8 | None yet |
 | Search literature and write reports | Phases 2 and 9 | Literature review of ten sources |
@@ -219,6 +220,7 @@ Stop here and make the work presentable before starting machine learning.
 | Keep restricted local access roads in the road length | They are 17% of the road length. Without them, the average finds 31% of the 2025 collisions instead of 34%, and it still beats last year's count | Can be changed |
 | Pull the average towards the level expected for the road length, not one city mean | Pulling every square towards the same number does not change their order | Can be changed |
 | Main measure: share of 2025 collisions in the highest-ranked squares that together hold 10% of road length | The top 10% of squares can cover different amounts of road | Agreed after the reading |
+| Use the count regression as the final model | As good as the tree models on new years, better in hidden places, and the easiest to explain. Chosen before opening 2025 | Agreed |
 | Keep personal characteristics out of predictions | The project is about places, not people | Agreed |
 
 ## 9. Reading

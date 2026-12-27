@@ -112,6 +112,23 @@ The same 975 squares, with crash counts added. 10 columns. Nothing is missing. 4
 | `crashes` | Crashes in all five years |
 | `fatal_or_serious` | Fatal or serious crashes in all five years |
 
+## 7. Features: `edinburgh_features.csv`
+
+The table that the models use. One row is one square in one target year. 3,900 rows (975 squares and 4 target years, 2022 to 2025) and 10 columns. Nothing is missing. Everything about crashes and traffic comes from years before the target year.
+
+| Column | Meaning |
+|---|---|
+| `square_id` | ID of the square |
+| `target_year` | The year to predict |
+| `road_m` | Length of road, in metres |
+| `main_road_m` | Length of motorways and A roads, in metres |
+| `junctions` | Places where three or more pieces of road meet |
+| `main_traffic` | Traffic on motorways and A roads in the year before, in thousands of vehicle kilometres per day. Each piece of road takes the figure from the nearest count place on the same road. 0 means that there is no main road |
+| `last_year` | Crashes in the year before |
+| `past_average` | Average crashes per year in all the years before, from 2021 |
+| `nearby_average` | Average of `past_average` in the squares that touch this one |
+| `crashes` | Crashes in the target year. This is what the models try to predict |
+
 ## Known problems
 
 **1. Crash records:** The data has only injury crashes that the police know about. Some crashes are never reported, so the real number is higher.
@@ -123,3 +140,5 @@ The same 975 squares, with crash counts added. 10 columns. Nothing is missing. 4
 **4. Traffic:** Most small streets have no traffic count. If a street has many crashes, we cannot say if it is dangerous or just busy.
 
 **5. Locations:** Five crashes are just outside the city boundary. Our road map is cut at the boundary, so the roads for these crashes are missing. Four of them are on the roads to and over the Forth bridges. Three of the five are in squares with no road in our map, so the squares have 2,386 crashes and not 2,389. Five other crashes are inside the city but 57 to 116 metres from a road, and we do not know why.
+
+**6. Road map date:** The road map is from October 2026, so it is a little newer than the crashes. A road built or changed after a crash could be wrong for that year.

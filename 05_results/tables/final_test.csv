@@ -1,0 +1,5 @@
+method,crashes,found_10,low,high
+last_year,145,30.9,22.1,40.3
+past_average,160,34.1,24.9,43.2
+model,160,34.1,25.3,43.0
+model minus average,0,0.0,-4.1,3.7

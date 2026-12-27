@@ -1,10 +1,10 @@
 # Where will Edinburgh's road collisions concentrate next year?
 
-**A two-page summary of the first complete version, December 2026**
+**A two-page summary, December 2026. Updated after the machine learning test**
 
 ## In short
 
-Road collisions in Edinburgh are concentrated in a small part of the city. A simple method, ranking places by their average number of past collisions, found 34% of the 2025 collisions by looking at only 10% of the road length. This is the score that a machine learning model must beat. If it cannot, the simple method is the better choice.
+Road collisions in Edinburgh are concentrated in a small part of the city. A simple method, ranking places by their average number of past collisions, found 34% of the 2025 collisions by looking at only 10% of the road length. A machine learning model with road and traffic data found exactly the same share. So the simple method is the better choice, because it is easier to explain.
 
 ## The question
 
@@ -12,7 +12,7 @@ Road safety teams cannot visit every street, so they must choose where to look f
 
 **Can road, traffic and past collision data predict where collisions will concentrate next year better than ranking places by past counts?**
 
-This summary covers the first half of the answer: how good is the simple ranking?
+The answer is no: we found no clear improvement.
 
 ## The data
 
@@ -22,7 +22,7 @@ This summary covers the first half of the answer: how good is the simple ranking
 | 2,000 km of roads | OS Open Roads | Length of road in each place |
 | 43,823 hours of weather | Open-Meteo (ERA5) | Rain in every hour, with and without collisions |
 
-Traffic counts are also ready, but they cover only some roads. They have not been used in these results.
+Traffic counts from the Department for Transport were also used, but only in the machine learning models and only for motorways and A roads, because small roads have almost no counts.
 
 ## The method
 
@@ -40,7 +40,7 @@ The last step works like an exam with new questions. A method that is tested on 
 
 **2. Hotspots are partly real and partly chance.** About 40% of one year's hotspots were still hotspots the next year. If it were only chance, this would be about 5%. But the same places also had fewer collisions the next year: 213 in 2021, then 150 in 2022. This is called regression to the mean, and it can make a road safety measure look better than it is.
 
-**3. The average of past years is the score to beat.**
+**3. The average of past years is a strong simple method.**
 
 | How squares were ranked | 2023 | 2024 | 2025 |
 |---|---|---|---|
@@ -50,7 +50,9 @@ The last step works like an exam with new questions. A method that is tested on 
 
 *Share of each year's collisions found in 10% of the road length. Choosing roads by chance would find about 10%.*
 
-**4. No clear effect of rain was found.** Wet hours had about 9% more collisions than dry hours. But afternoons have more collisions and also more wet hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
+**4. Machine learning did not beat the average.** Three models were compared on 2023 and 2024. The best one, a count regression, was chosen before the 2025 result was opened. In the final test, the model and the average each found 160 of 469 collisions. The difference was 0 points, with a 95% range from -4.1 to 3.7.
+
+**5. No clear effect of rain was found.** Wet hours had about 9% more collisions than dry hours. But afternoons have more collisions and also more wet hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
 
 ## The limits
 
@@ -63,7 +65,7 @@ The last step works like an exam with new questions. A method that is tested on 
 
 ## What comes next
 
-Machine learning models will use road and traffic information as well as past collisions. They will be trained on earlier years, tested on 2025 and on parts of the city they have not seen, and compared with the 34.1% above. A result where the simple method wins will also be reported.
+The next steps are to explain what the model learned, study the squares it gets most wrong, and build a dashboard that shows counts, traffic and uncertainty together. The details of the test are in the [model results](model_results.md).
 
 This work is about places, not people. It should help a person decide where to look first. It must not be used to decide where police patrol, or to say that a place is safe.
 

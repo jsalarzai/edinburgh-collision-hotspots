@@ -2,7 +2,7 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Machine learning has not started yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Three machine learning models have been tested, and the [model results](04_reports/model_results.md) are written up. Explaining the model and the dashboard come next. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
 
 ## The problem
 
@@ -22,12 +22,15 @@ A result where the simple baseline wins is still a useful answer and will be rep
 
 ## Results so far
 
+**The answer to the main question is: no clear improvement.** In one final test on 2025, our best model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length.
+
 ![Map of recorded injury collisions in Edinburgh by 500 m square](05_results/figures/hotspot_map_500m.png)
 
 - **Collisions are concentrated.** The 46 highest squares hold 10% of the road length and 36% of the collisions. Ten of the 13 highest squares are in or near the city centre.
 - **Hotspots are partly real and partly chance.** About 40% of one year's hotspots are still hotspots the next year. If it were only chance, this would be about 5%.
 - **We found no clear effect of rain.** Wet hours had 9% more collisions than dry hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
-- **The score to beat is 34.1%.** Ranking squares by their average from 2021 to 2024 finds 34.1% of the 2025 collisions in 10% of the road length. Last year's count finds 30.9%, and choosing roads by chance would find about 10%.
+- **The score to beat was 34.1%.** Ranking squares by their average from 2021 to 2024 finds 34.1% of the 2025 collisions in 10% of the road length. Last year's count finds 30.9%, and choosing roads by chance would find about 10%.
+- **The model did not beat it.** A count regression with road, traffic and past collision data also finds 34.1%. The difference is 0 points, with a 95% range from -4.1 to 3.7. We therefore recommend the simple average, which is easier to explain.
 
 These are counts of recorded collisions, not adjusted for traffic. They do not show which roads are most dangerous.
 
@@ -86,7 +89,7 @@ The main measure is the share of next year's collisions that fall in the highest
 03_dashboard/            Streamlit dashboard (planned)
 04_reports/              Literature review, ethics note, findings, data dictionary and final report (planned)
 05_results/              Figures and results tables
-src/                     Python code: data pipeline (data/), maps and checks (visualization/), baselines and weather (models/)
+src/                     Python code: data pipeline (data/), model inputs (features/), maps and checks (visualization/), baselines, weather and models (models/)
 tests/                   Automated checks
 ```
 
@@ -129,6 +132,9 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
    uv run python src/visualization/check_next_year.py
    uv run python src/models/weather_model.py
    uv run python src/models/baselines.py
+   uv run python src/models/train_models.py
+   uv run python src/models/check_places.py
+   uv run python src/models/final_test.py
    ```
 
 7. Open `02_notebooks/01_understanding_collision_data.ipynb` to see the first analysis of when collisions happen and who is hurt.

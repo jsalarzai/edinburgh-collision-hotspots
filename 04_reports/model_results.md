@@ -1,0 +1,82 @@
+# Model results: can machine learning beat a simple average?
+
+**Status:** December 2026. The final test on 2025 was run once.
+
+## Answer
+
+**No clear improvement was found.** On 2025, the final model and the average of past years each found 160 of 469 collisions (34.1%) in 10% of the road length. The average is easier to explain, so it is the method we recommend.
+
+## What was compared
+
+Each method ranks the 975 squares. The highest squares are chosen until they hold 10% of the road length. The score is the share of that year's collisions inside them.
+
+| Method | What it uses |
+|---|---|
+| Average (baseline) | Past collisions in the square |
+| Count regression (Poisson) | All seven features |
+| Random forest | All seven features |
+| Gradient boosting | All seven features |
+
+The seven features are road length, main road length, junctions, main road traffic, last year's collisions, the past average, and the past average of nearby squares. The [data dictionary](data_dictionary.md) explains each one.
+
+## Check 1: a new year
+
+Each year was predicted using earlier years only.
+
+| Method | 2023 | 2024 |
+|---|---|---|
+| **Average (baseline)** | 28.3% | **33.5%** |
+| Count regression | 28.3% | 32.4% |
+| Random forest | 27.9% | 32.4% |
+| Gradient boosting | **28.8%** | 32.4% |
+
+**This shows** that the models are close to the average, but do not clearly beat it.
+**This cannot show** exactly how good the models are, because their settings were chosen using these same two years.
+
+## Check 2: hidden parts of the city
+
+The city was cut into 4 km blocks. Each block was predicted by a model that had never seen it.
+
+| Method | 2023 | 2024 |
+|---|---|---|
+| **Average (baseline)** | **28.3%** | **33.5%** |
+| Count regression | 27.2% | 32.4% |
+| Random forest | 21.9% | 24.7% |
+| Gradient boosting | 23.7% | 25.4% |
+
+**This shows** that the tree models lost much of their score in places they had not seen, and the count regression did not. Without past collisions, no model found more than 21.2%.
+**This cannot show** the exact size of the loss, because it depends on where the blocks are drawn.
+
+## Final test: 2025
+
+The count regression was chosen before the 2025 result was opened. It was as good as the other models on new years, better in hidden places, and the easiest to explain.
+
+| Method | Collisions found | Share | 95% range |
+|---|---|---|---|
+| Last year's count | 145 of 469 | 30.9% | 22.1% to 40.3% |
+| **Average of past years** | 160 of 469 | 34.1% | 24.9% to 43.2% |
+| **Count regression** | 160 of 469 | 34.1% | 25.3% to 43.0% |
+| Model minus average | 0 | 0.0 points | -4.1 to 3.7 points |
+
+We set the rule before the test: if the range of the difference includes 0, the model is not clearly better, and we recommend the average.
+
+**This shows** that road and traffic data added no clear value to past collisions here.
+**This cannot show** that machine learning never helps. The range is wide, because there were only 469 collisions. A model could be up to about 4 points better or worse, and this test could not prove it.
+
+## Record of the settings tried
+
+All settings were tried on 2023 and 2024 only. These trial scores were not saved as a table in the repository.
+
+| Model | Settings tried | Score range, 2023 | Score range, 2024 | Kept |
+|---|---|---|---|---|
+| Count regression | 3 values of `alpha` (0.01, 0.1, 1) | 26.1% to 28.3% | 30.4% to 32.4% | `alpha=1` |
+| Random forest | 12 combinations of leaf size, features per split and loss | 23.9% to 28.5% | 28.2% to 32.5% | 300 trees, leaf size 5 |
+| Gradient boosting | 12 combinations of learning rate, number of trees and tree size | 25.4% to 28.8% | 29.7% to 33.3% | 200 trees, 4 leaves |
+
+## Limits
+
+- **2025 was not completely new.** The simple average had already been scored on 2025 before the models were built. The models' own 2025 results were not looked at until the final test.
+- **Counts are not risk.** The score rewards finding places with many collisions, not places where each journey is dangerous.
+- **Traffic covers main roads only.** People walking are not counted at all.
+- **The road map is from October 2026,** so it is slightly newer than the collisions.
+- **There are only five years of data.** Adding earlier years is a possible next step.
