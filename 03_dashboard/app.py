@@ -8,6 +8,7 @@ page = st.navigation(
     [
         st.Page("views/where_to_look.py", title="Where to look first"),
         st.Page("views/when_crashes_happen.py", title="When crashes happen"),
+        st.Page("views/how_to_read.py", title="How to read this"),
     ]
 )
 page.run()
