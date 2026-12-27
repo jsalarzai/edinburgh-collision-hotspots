@@ -6,7 +6,8 @@ st.set_page_config(page_title="Edinburgh crash hotspots", layout="wide")
 
 page = st.navigation(
     [
-        st.Page("pages/where_to_look.py", title="Where to look first"),
+        st.Page("views/where_to_look.py", title="Where to look first"),
+        st.Page("views/when_crashes_happen.py", title="When crashes happen"),
     ]
 )
 page.run()

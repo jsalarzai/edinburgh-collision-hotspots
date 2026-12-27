@@ -1,0 +1,93 @@
+view,day,time,crashes
+day and time,Friday,0,6
+day and time,Friday,3,6
+day and time,Friday,6,39
+day and time,Friday,9,47
+day and time,Friday,12,104
+day and time,Friday,15,110
+day and time,Friday,18,54
+day and time,Friday,21,38
+day and time,Monday,0,4
+day and time,Monday,3,
+day and time,Monday,6,44
+day and time,Monday,9,50
+day and time,Monday,12,67
+day and time,Monday,15,97
+day and time,Monday,18,50
+day and time,Monday,21,20
+day and time,Saturday,0,10
+day and time,Saturday,3,6
+day and time,Saturday,6,11
+day and time,Saturday,9,53
+day and time,Saturday,12,77
+day and time,Saturday,15,65
+day and time,Saturday,18,58
+day and time,Saturday,21,33
+day and time,Sunday,0,16
+day and time,Sunday,3,8
+day and time,Sunday,6,11
+day and time,Sunday,9,33
+day and time,Sunday,12,54
+day and time,Sunday,15,52
+day and time,Sunday,18,45
+day and time,Sunday,21,17
+day and time,Thursday,0,8
+day and time,Thursday,3,
+day and time,Thursday,6,56
+day and time,Thursday,9,44
+day and time,Thursday,12,59
+day and time,Thursday,15,98
+day and time,Thursday,18,65
+day and time,Thursday,21,26
+day and time,Tuesday,0,6
+day and time,Tuesday,3,
+day and time,Tuesday,6,57
+day and time,Tuesday,9,50
+day and time,Tuesday,12,63
+day and time,Tuesday,15,103
+day and time,Tuesday,18,57
+day and time,Tuesday,21,19
+day and time,Wednesday,0,9
+day and time,Wednesday,3,
+day and time,Wednesday,6,49
+day and time,Wednesday,9,49
+day and time,Wednesday,12,65
+day and time,Wednesday,15,105
+day and time,Wednesday,18,82
+day and time,Wednesday,21,27
+hour,all days,0,26
+hour,all days,1,17
+hour,all days,2,16
+hour,all days,3,12
+hour,all days,4,8
+hour,all days,5,7
+hour,all days,6,29
+hour,all days,7,97
+hour,all days,8,141
+hour,all days,9,96
+hour,all days,10,106
+hour,all days,11,124
+hour,all days,12,170
+hour,all days,13,156
+hour,all days,14,163
+hour,all days,15,188
+hour,all days,16,205
+hour,all days,17,237
+hour,all days,18,205
+hour,all days,19,122
+hour,all days,20,84
+hour,all days,21,69
+hour,all days,22,62
+hour,all days,23,49
+month,all days,1,169
+month,all days,2,171
+month,all days,3,193
+month,all days,4,177
+month,all days,5,204
+month,all days,6,226
+month,all days,7,184
+month,all days,8,246
+month,all days,9,220
+month,all days,10,198
+month,all days,11,221
+month,all days,12,180
