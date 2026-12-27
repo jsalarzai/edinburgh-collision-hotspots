@@ -1,0 +1,104 @@
+# Data dictionary
+
+This file explains the data tables used in this project. One command builds them all:
+
+```bash
+uv run python src/data/build_all.py
+```
+
+The tables are saved in `01_data/processed/`. They are not stored in Git.
+
+## Sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Crashes, vehicles and casualties | [DfT road safety data (STATS19)](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data) | Open Government Licence v3.0 |
+| Traffic counts | [DfT road traffic statistics](https://roadtraffic.dft.gov.uk/local-authorities/29) | Open Government Licence v3.0 |
+| Hourly weather | [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), using the ERA5 weather model | CC BY 4.0 |
+| Council boundary | [ONS local authority districts, December 2025](https://ckan.publishing.service.gov.uk/dataset/aa5a9ccf-fbea-43cb-81cc-fdc04d89f128) | Open Government Licence v3.0 |
+| Roads | [OS Open Roads](https://www.ordnancesurvey.co.uk/products/os-open-roads), October 2026 | Open Government Licence v3.0 |
+
+**Credits**
+
+- Contains public sector information licensed under the Open Government Licence v3.0.
+- Source: Office for National Statistics licensed under the Open Government Licence v.3.0.
+- Contains OS data © Crown copyright and database right 2026.
+- [Weather data by Open-Meteo.com](https://open-meteo.com/). Contains Copernicus Climate Change Service information.
+
+## 1. Crashes: `edinburgh_crashes.csv`
+
+One row is one crash. 2,389 rows and 28 columns, from January 2021 to December 2025.
+
+| Column | Meaning | Missing |
+|---|---|---|
+| `collision_index` | ID of the crash. Different for every row | 0 |
+| `date_time` | Date and time of the crash, in UK clock time | 0 |
+| `location_easting_osgr`, `location_northing_osgr` | Position in metres (British National Grid) | 0 |
+| `longitude`, `latitude` | Position in degrees | 0 |
+| `collision_severity` | The most serious injury in the crash: Fatal, Serious or Slight | 0 |
+| `road_type` | Type of road, such as Single carriageway or Roundabout | 17 |
+| `speed_limit` | Speed limit in miles per hour | 0 |
+| `junction_detail` | Type of junction | 45 |
+| `light_conditions` | Daylight, or dark with or without street lights | 0 |
+| `weather_conditions` | Weather recorded by the police | 60 |
+| `road_surface_conditions` | Road surface, such as Dry or Wet or damp | 1 |
+| `number_of_vehicles` | All vehicles in the crash, including bicycles | 0 |
+| `number_of_casualties` | People hurt or killed in the crash | 0 |
+| `hurt_...` (7 columns) | People hurt or killed, by type, such as `hurt_pedestrian` | 0 |
+| `vehicles_...` (6 columns) | Vehicles in the crash, by type, such as `vehicles_bicycle` | 0 |
+
+## 2. Hours: `edinburgh_hours.csv`
+
+One row is one hour, including hours with no crash. 43,823 rows and 7 columns. Nothing is missing.
+
+| Column | Meaning |
+|---|---|
+| `hour_gmt` | Start of the hour, in GMT |
+| `temperature_2m` | Air temperature at the end of the hour, in °C |
+| `precipitation` | Rain and snow that fell during the hour, in mm |
+| `snowfall` | Snow that fell during the hour, in cm |
+| `wind_speed_10m` | Wind speed at the end of the hour, in km/h |
+| `wind_gusts_10m` | Wind gust speed at the end of the hour, in km/h |
+| `crashes` | Number of crashes in the hour |
+
+## 3. Traffic: `edinburgh_traffic.csv`
+
+One row is one place on a road in one year. 493 rows and 10 columns, from 106 places.
+
+| Column | Meaning | Missing |
+|---|---|---|
+| `count_point_id` | ID of the place | 0 |
+| `year` | 2021 to 2025 | 0 |
+| `road_name` | Road number, such as A1. Minor roads have only the letter C or U | 0 |
+| `road_type` | Major or Minor | 0 |
+| `easting`, `northing` | Position in metres (British National Grid) | 0 |
+| `link_length_km` | Length of road that the figure covers. Not given for minor roads | 50 |
+| `estimation_method` | Counted in that year, or Estimated | 0 |
+| `pedal_cycles` | Average bicycles per day | 0 |
+| `all_motor_vehicles` | Average motor vehicles per day | 0 |
+
+## 4. Roads: `edinburgh_roads.gpkg`
+
+One row is one piece of road, cut at the council boundary. 19,622 pieces, about 2,000 km in total.
+
+| Column | Meaning | Missing |
+|---|---|---|
+| `road_id` | ID of the road piece. Different for every row | 0 |
+| `road_name` | Street name | 3,595 |
+| `road_number` | Road number, such as A1. Most streets do not have one | 17,615 |
+| `road_function` | Role of the road, such as A Road or Local Road | 0 |
+| `road_form` | Shape of the road, such as Single Carriageway or Roundabout | 0 |
+| `length_m` | Length in metres | 0 |
+| `geometry` | The line on the map (British National Grid) | 0 |
+
+## Known problems
+
+**1. Crash records:** The data has only injury crashes that the police know about. Some crashes are never reported, so the real number is higher.
+
+**2. Roundabouts:** In `junction_detail`, most roundabouts are mixed with places that are not junctions. To count crashes at roundabouts, use `road_type`.
+
+**3. Weather:** The weather data gives one figure for the whole city each hour. It can show when it was wet, but not which streets were wet. It is also an estimate: when the police recorded rain, it agreed 71% of the time (184 of 260 crashes).
+
+**4. Traffic:** Most small streets have no traffic count. If a street has many crashes, we cannot say if it is dangerous or just busy.
+
+**5. Locations:** Five crashes are just outside the city boundary. Our road map is cut at the boundary, so the roads for these crashes are missing. Four of them are on the roads to and over the Forth bridges. Five other crashes are inside the city but 57 to 116 metres from a road, and we do not know why.
