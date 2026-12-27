@@ -1,7 +1,7 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 4, clean and join the data
-**Last updated:** 26 December 2026
+**Current phase:** Phase 5, hotspot maps, time patterns and baselines
+**Last updated:** 27 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
 
@@ -38,8 +38,8 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 | 1 | Reset the foundations | Done |
 | 2 | Literature and ethics, first version | Done |
 | 3 | Finish the exploratory analysis | Done |
-| 4 | Clean and join the data | **Current** |
-| 5 | Hotspot maps, time patterns and baselines | To do |
+| 4 | Clean and join the data | Done |
+| 5 | Hotspot maps, time patterns and baselines | **Current** |
 | | **Checkpoint: first complete version** | |
 | 6 | Machine learning | To do |
 | 7 | Explanations, uncertainty and fairness | To do |
@@ -89,12 +89,12 @@ Already done: size and column checks, duplicate check, missing values, yearly co
 
 ### Phase 4: Clean and join the data
 
-- [ ] Decode values using the data guide, and treat "unknown" codes as missing
-- [ ] Join collisions, vehicles and casualties without double counting
-- [ ] Add traffic counts, the road network and hourly weather
-- [ ] Move the steps from notebooks into `src/data/`
-- [ ] Test unique IDs, row counts after joins, valid dates and locations inside Edinburgh
-- [ ] Write a data dictionary with source, licence, meaning and known problems
+- [x] Decode values using the data guide, and treat "unknown" codes as missing
+- [x] Join collisions, vehicles and casualties without double counting
+- [x] Add traffic counts, the road network and hourly weather
+- [x] Move the steps from notebooks into `src/data/`
+- [x] Test unique IDs, row counts after joins, valid dates and locations inside Edinburgh
+- [x] Write a data dictionary with source, licence, meaning and known problems
 
 **Skills:** joins, data quality, reusable code, testing with pytest
 **Output:** processed Edinburgh tables, tests and a data dictionary
@@ -174,14 +174,14 @@ Stop here and make the work presentable before starting machine learning.
 
 | Task area | Where it is shown | Evidence today |
 |---|---|---|
-| Collect and prepare traffic, weather and incident data | Phases 3 and 4 | Collision data downloaded and inspected |
-| Find patterns by place and time | Phases 3 and 5 | Yearly and hourly counts only |
+| Collect and prepare traffic, weather and incident data | Phases 3 and 4 | Collision, weather, traffic and road data cleaned and joined, with 12 tests and a data dictionary |
+| Find patterns by place and time | Phases 3 and 5 | Patterns by month, weekday, hour, road type and road user, with five findings. No maps yet |
 | Build and evaluate hotspot models | Phases 5 and 6 | None yet |
 | Predict risky driving behaviour | Discussed as a limit | Not covered: open data does not measure it |
 | Design and test a dashboard | Phase 8 | None yet |
-| Search literature and write reports | Phases 2 and 9 | None yet |
-| Use AI ethically and transparently | Phases 2 and 7 | Principles in the README |
-| Present to non-technical people | Checkpoint, Phases 8 and 9 | None yet |
+| Search literature and write reports | Phases 2 and 9 | Literature review of ten sources |
+| Use AI ethically and transparently | Phases 2 and 7 | Ethics note |
+| Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page findings summary |
 
 ## 6. Data notes
 
@@ -194,6 +194,7 @@ Stop here and make the work presentable before starting machine learning.
 - **Weather:** the weather column only describes times when a collision happened. To study whether rain matters, the hours without collisions are needed too, which is why hourly weather is added.
 - **Weather by place:** weather records are too coarse to separate one Edinburgh street from another. They help explain when collisions happen, not where.
 - **Traffic:** many flows are estimated, not counted. Keep the `estimation_method` column and prefer counted values.
+- **Road map edge:** roads are cut at the council boundary, so five collisions just outside it, four of them on the roads to and over the Forth bridges, are far from any road in our map. Decide in Phase 5 how to treat them.
 
 ## 7. Risks
 

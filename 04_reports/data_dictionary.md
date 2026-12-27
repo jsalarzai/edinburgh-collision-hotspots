@@ -6,7 +6,7 @@ This file explains the data tables used in this project. One command builds them
 uv run python src/data/build_all.py
 ```
 
-The tables are saved in `01_data/processed/`. They are not stored in Git.
+The tables are saved in `01_data/processed/`. They are not stored in Git. In this file, "crash" means the same as "collision" in the other documents.
 
 ## Sources and licences
 

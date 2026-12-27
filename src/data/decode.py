@@ -104,6 +104,7 @@ CASUALTY_CODES = {
     },
 }
 
+
 def decode(table, codes):
     """Return a copy of the table with code numbers replaced by words."""
     table = table.copy()

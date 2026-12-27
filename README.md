@@ -2,7 +2,7 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). Cleaning and joining the data is next. There are no model results yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is now cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). Hotspot maps and baselines are next. There are no model results yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
 
 ## The problem
 
@@ -36,13 +36,14 @@ Risky driving behaviour is part of the wider research area, but the open data do
 | Source | Used for | Status |
 |---|---|---|
 | [DfT road safety data (STATS19)](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data) | Collisions, vehicles and casualties | Downloaded |
-| [DfT road traffic statistics, Edinburgh](https://roadtraffic.dft.gov.uk/local-authorities/29) | Traffic flow, as a measure of exposure | Planned |
-| [OS Open Roads](https://www.ordnancesurvey.co.uk/products/os-open-roads) | Road network and junctions | Planned |
-| [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api) | Hourly rain, temperature and wind | Planned |
+| [DfT road traffic statistics, Edinburgh](https://roadtraffic.dft.gov.uk/local-authorities/29) | Traffic flow, as a measure of exposure | Downloaded |
+| [OS Open Roads](https://www.ordnancesurvey.co.uk/products/os-open-roads) | Road network | Downloaded |
+| [ONS council boundary, December 2025](https://ckan.publishing.service.gov.uk/dataset/aa5a9ccf-fbea-43cb-81cc-fdc04d89f128) | Cutting the road map to Edinburgh | Downloaded |
+| [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api) | Hourly rain, temperature and wind | Downloaded |
 
 The five-year file holds 513,801 collisions in Great Britain, of which 2,389 are in Edinburgh: 28 fatal, 721 serious and 1,640 slight, as recorded.
 
-Raw data is not stored in this repository.
+The data files are not stored in this repository. The [data dictionary](04_reports/data_dictionary.md) explains each table, its licence and its known problems.
 
 ## Method
 
@@ -72,10 +73,10 @@ The main measure is the share of next year's collisions that fall in the highest
 01_data/                 Raw, interim, processed and external data (not in Git)
 02_notebooks/            Exploratory analysis
 03_dashboard/            Streamlit dashboard (planned)
-04_reports/              Literature review, ethics note and final report (planned)
+04_reports/              Literature review, ethics note, findings, data dictionary and final report (planned)
 05_results/              Figures, tables and model metrics (planned)
-src/                     Reusable Python code
-tests/                   Automated checks (planned)
+src/                     Reusable Python code (the data pipeline is in src/data/)
+tests/                   Automated checks
 ```
 
 ## Getting started
@@ -96,7 +97,19 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
    uv run python src/data/inspect_raw_data.py
    ```
 
-4. Open `02_notebooks/01_understanding_collision_data.ipynb` to see the analysis so far.
+4. Build all the clean data. This needs the internet, and downloads a 586 MB road file the first time:
+
+   ```bash
+   uv run python src/data/build_all.py
+   ```
+
+5. Check the data with the automatic tests. Run step 4 first, because the tests use its files:
+
+   ```bash
+   uv run pytest
+   ```
+
+6. Open `02_notebooks/01_understanding_collision_data.ipynb` to see the analysis so far.
 
 **Tools:** Pandas, GeoPandas, Scikit-learn, Statsmodels, Matplotlib, Folium, Plotly and Streamlit.
 
@@ -105,3 +118,7 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
 This is an independent educational project inspired by road safety AI research. It is not affiliated with the SAFER-AI project, Edinburgh Napier University or Police Scotland, and it does not provide official risk assessments.
 
 Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2026.
+
+[Weather data by Open-Meteo.com](https://open-meteo.com/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains Copernicus Climate Change Service information.

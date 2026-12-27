@@ -20,7 +20,7 @@ Collision numbers change by chance, so some predictions will be wrong. In our fi
 
 ## 4. Necessity and proportionality
 
-We need only location, date, time, severity and type of road user, plus road, traffic and weather data. We will leave out details such as age and sex, because the predictions do not need them. We will use area deprivation only to check whether errors are worse in some areas.
+We need only location, date, time, severity and type of road user, plus road, traffic and weather data. We will leave out details such as age and sex, because the predictions do not need them. Age was used only once, to describe child casualties in the [findings summary](findings_summary.md). We will use area deprivation only to check whether errors are worse in some areas.
 
 ## 5. Transparency and explainability
 

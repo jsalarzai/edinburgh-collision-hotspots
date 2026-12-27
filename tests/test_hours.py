@@ -30,4 +30,3 @@ def test_summer_time_becomes_gmt():
     )
     counts = count_crashes_per_hour(crashes)
     assert counts["hour_gmt"].dt.hour.tolist() == [17, 16]
-    

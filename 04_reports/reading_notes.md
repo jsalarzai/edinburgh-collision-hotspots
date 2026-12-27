@@ -491,7 +491,7 @@ Source: [DfT road traffic statistics for Edinburgh](https://roadtraffic.dft.gov.
 
 * **Covid:** daily traffic on major roads fell from about 5.1 million vehicle-km in 2019 to 3.7 million in 2020. It rose by about 16% from 2021 to 2025, so using one year for all five would be misleading.
 * **Few counts:** about 100 locations have a figure each year, and only about 10 of them are on minor roads. In 2025, 34 of 97 figures were counted and the rest were estimated.
-* **Gaps:** only 81 of the 491 squares with a collision (16%) contain one of these locations.
+* **Gaps:** only 84 of the 491 squares with a collision (17%) contain one of these locations in any of the five years.
 * **Why it matters:** about 54% of Edinburgh's collisions were on B, C or unclassified roads, where traffic is mostly unknown.
 
 ### 7. Jaroszweski and McNamara (2014)

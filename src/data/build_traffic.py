@@ -46,4 +46,3 @@ if __name__ == "__main__":
     print(pd.crosstab(traffic["year"], traffic["estimation_method"]))
     print()
     print(pd.crosstab(traffic["year"], traffic["road_type"]))
-    
