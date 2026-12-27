@@ -45,7 +45,7 @@ def make_models():
         "gradient boosting": HistGradientBoostingRegressor(
             loss="poisson", max_iter=200, max_leaf_nodes=4, random_state=0
         ),
-}
+    }
 
 
 def predict_year(table, year):
