@@ -39,6 +39,9 @@ with st.container(width=800):
         """
 - We tested the method on 2025. The places it chose held **34 of every 100 crashes**.
   The other 66 happened somewhere else.
+- **Main roads alone did better.** Motorways and A roads are also 10% of the city's
+  roads, and they had **42 of every 100 crashes** in 2025. So if a square has a main
+  road, start there. 
 - We tested the likely range on 2023, 2024 and 2025. The real number was inside it
   for **98 of every 100 squares**, and for about 95 of every 100 of the busiest ones.
 - The list finds few crashes in the most deprived areas (16 of every 100), and also in
