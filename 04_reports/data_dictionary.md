@@ -6,7 +6,7 @@ This file explains the data tables used in this project. One command builds them
 uv run python src/data/build_all.py
 ```
 
-The tables are saved in `01_data/processed/`. They are not stored in Git. In this file, "crash" means the same as "collision" in the other documents.
+The tables are saved in `01_data/processed/`, except the deprivation table, which is in `01_data/external/`. They are not stored in Git. In this file, "crash" means the same as "collision" in the other documents.
 
 ## Sources and licences
 
@@ -17,12 +17,14 @@ The tables are saved in `01_data/processed/`. They are not stored in Git. In thi
 | Hourly weather | [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), using the ERA5 weather model | CC BY 4.0 |
 | Council boundary | [ONS local authority districts, December 2025](https://ckan.publishing.service.gov.uk/dataset/aa5a9ccf-fbea-43cb-81cc-fdc04d89f128) | Open Government Licence v3.0 |
 | Roads | [OS Open Roads](https://www.ordnancesurvey.co.uk/products/os-open-roads), October 2026 | Open Government Licence v3.0 |
+| Deprivation ranks | [Scottish Index of Multiple Deprivation 2020](https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/) (Scottish Government), from the ONS Postcode Directory, August 2026 | [Open Government Licence v3.0](https://www.ons.gov.uk/methodology/geography/licences) |
 
 **Credits**
 
 - Contains public sector information licensed under the Open Government Licence v3.0.
 - Source: Office for National Statistics licensed under the Open Government Licence v.3.0.
 - Contains OS data © Crown copyright and database right 2026.
+- Contains Royal Mail data © Royal Mail copyright and database right 2026.
 - [Weather data by Open-Meteo.com](https://open-meteo.com/). Contains Copernicus Climate Change Service information.
 
 ## 1. Crashes: `edinburgh_crashes.csv`
@@ -129,6 +131,19 @@ The table that the models use. One row is one square in one target year. 3,900 r
 | `nearby_average` | Average of `past_average` in the squares that touch this one |
 | `crashes` | Crashes in the target year. This is what the models try to predict |
 
+## 8. Deprivation: `edinburgh_deprivation.csv`
+
+One row is one postcode in use in Edinburgh. 13,678 rows and 5 columns. Nothing is missing. This table is used **only to check errors**. It is never used to predict.
+
+| Column | Meaning |
+|---|---|
+| `postcode` | The postcode |
+| `easting`, `northing` | Position in metres (British National Grid) |
+| `data_zone` | Code of the small area that the postcode is in. Edinburgh has 597 |
+| `deprivation_rank` | Rank of the small area in Scotland. 1 is the most deprived and 6,976 is the least deprived |
+
+Each square takes the middle rank (median) of its postcodes. 312 of the 975 squares have no postcode.
+
 ## Known problems
 
 **1. Crash records:** The data has only injury crashes that the police know about. Some crashes are never reported, so the real number is higher.
@@ -142,3 +157,5 @@ The table that the models use. One row is one square in one target year. 3,900 r
 **5. Locations:** Five crashes are just outside the city boundary. Our road map is cut at the boundary, so the roads for these crashes are missing. Four of them are on the roads to and over the Forth bridges. Three of the five are in squares with no road in our map, so the squares have 2,386 crashes and not 2,389. Five other crashes are inside the city but 57 to 116 metres from a road, and we do not know why.
 
 **6. Road map date:** The road map is from October 2026, so it is a little newer than the crashes. A road built or changed after a crash could be wrong for that year.
+
+**7. Deprivation:** The rank describes a small area, not each person in it. It also does not describe the people in a crash, who may live somewhere else. The ranks are from 2020. The Scottish Government plans to publish [new ranks on 28 January 2027](https://blogs.gov.scot/statistics/2026/11/26/update-on-the-scottish-index-of-multiple-deprivation/).

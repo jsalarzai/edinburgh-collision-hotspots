@@ -1,6 +1,6 @@
 # Ethics note: collision hotspot prediction
 
-**Status:** first version, December 2026. To be updated when the prediction model is built.
+**Status:** second version, December 2026. Updated after the prediction model was built and tested.
 
 This is a learning project, not a formal assessment. The headings follow Police Scotland's draft framework [1].
 
@@ -12,15 +12,15 @@ We scored the tool on the framework's 11 triage questions. For road safety use, 
 
 ## 2. Value and impact
 
-Road users could benefit if dangerous places are checked earlier. A simple map of past collisions may work just as well, so we will compare them. If our model is not clearly better, we will recommend the simple map.
+Road users could benefit if dangerous places are checked earlier. We compared our model with a simple average of past collisions. The model was not clearly better, so we recommend the simple average.
 
 ## 3. Effectiveness and accuracy
 
-Collision numbers change by chance, so some predictions will be wrong. In our first check, the top 10% of squares by past average held about 30% of the next year's collisions, so most happened elsewhere. A place wrongly included could waste money. A place wrongly missed could stay dangerous. We will test on 2025 data and report the errors.
+Collision numbers change by chance, so some predictions will be wrong. In the final test on 2025, the highest squares, with 10% of the road length, held 34.1% of the collisions, so about two thirds happened elsewhere. A place wrongly included could waste money. A place wrongly missed could stay dangerous. For example, 512 squares had no collision from 2021 to 2024, and 31 collisions happened in them in 2025. The [model card](model_card.md) reports the errors.
 
 ## 4. Necessity and proportionality
 
-We need only location, date, time, severity and type of road user, plus road, traffic and weather data. We will leave out details such as age and sex, because the predictions do not need them. Age was used only once, to describe child casualties in the [findings summary](findings_summary.md). We will use area deprivation only to check whether errors are worse in some areas.
+We need only location, date, time, severity and type of road user, plus road, traffic and weather data. We will leave out details such as age and sex, because the predictions do not need them. Age was used only once, to describe child casualties in the [findings summary](findings_summary.md). We used area deprivation only to check whether errors are worse in some areas. The past average was close in every type of area. The model was too low in the more deprived areas (16% too low in groups 1 to 3 of 5 together), which is another reason to prefer the average.
 
 ## 5. Transparency and explainability
 
@@ -38,6 +38,7 @@ We use public data with no names. It is stored in the project's `01_data` folder
 | Busy roads are labelled dangerous only because they are busy | Residents and planners | Counts ignore traffic | Show traffic beside the count, and say where it is unknown |
 | More patrols lead to more records, which lead to more patrols | Communities patrolled more | Officers record what they see where they are sent. Simulations based on US crime data show this loop [4] | State that it is not for patrols, and compare serious collisions with all collisions |
 | A map gives a neighbourhood a bad name | Residents and businesses | "Hotspot" sounds like "bad area" | Name roads, not neighbourhoods |
+| Help goes mostly to the city centre | People in other areas, including the most deprived | The top squares found 53% of collisions in the middle group of areas, but only 16% in the most deprived areas and 17% in the least deprived | Report this result, and say that the top squares must not be the only list |
 | Users trust a prediction more than they should | All road users | One exact number looks certain | Show a range and past errors |
 | Old data hides a recent change | People using a redesigned road | The model learns from the old layout | Ask users to check for recent changes |
 
@@ -46,6 +47,7 @@ We use public data with no names. It is stored in the project's `01_data` folder
 - Do not use this to decide where officers patrol.
 - Do not use this to say that a place is safe.
 - Do not use this to judge the people who live in an area.
+- Do not use the top squares as the only list of places that need help.
 
 ## References
 

@@ -14,6 +14,7 @@ STEPS = [
     "build_hours.py",
     "build_traffic.py",
     "download_boundary.py",
+    "download_deprivation.py",
     "build_roads.py",
     "build_grid.py",
     "build_squares.py",

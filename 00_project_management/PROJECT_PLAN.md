@@ -1,6 +1,6 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 7, explanations, uncertainty and fairness
+**Current phase:** Phase 8, decision-support dashboard
 **Last updated:** 27 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
@@ -42,8 +42,8 @@ Phase 5 repeated this check with all 975 squares that contain a road, and also g
 | 5 | Hotspot maps, time patterns and baselines | Done |
 | | **Checkpoint: first complete version** | Done |
 | 6 | Machine learning | Done |
-| 7 | Explanations, uncertainty and fairness | **Current** |
-| 8 | Decision-support dashboard | To do |
+| 7 | Explanations, uncertainty and fairness | Done |
+| 8 | Decision-support dashboard | **Current** |
 | 9 | Final report and presentation | To do |
 
 ## 4. Phases
@@ -140,15 +140,16 @@ Stop here and make the work presentable before starting machine learning.
 
 ### Phase 7: Explanations, uncertainty and fairness
 
-- [ ] Explain the model overall and for single squares, using permutation importance and SHAP
-- [ ] Show uncertainty beside each prediction
-- [ ] Study the squares the model gets most wrong
-- [ ] Check whether errors differ by type of area, using Scottish deprivation data for checking only
-- [ ] Write a one-page model card and update the ethics note
+- [x] Explain the model overall and for single squares, using permutation importance and the model's own multipliers, which give the same result as SHAP
+- [x] Give each prediction a likely range, and check how often the range is right
+- [x] Study the squares the model gets most wrong
+- [x] Check whether errors differ by type of area, using Scottish deprivation data for checking only
+- [x] Write a short model card and update the ethics note
 
 **Skills:** explainable AI, error analysis, fairness, plain-English explanation
 **Output:** model card and responsible-AI assessment
 **Done when:** a non-specialist can say what the model relies on and when not to trust it.
+**Result:** the model relies mostly on past collisions. The past average is close in every type of area, but the model is too low in the more deprived areas. See the [model card](../04_reports/model_card.md).
 
 ### Phase 8: Decision-support dashboard
 
@@ -176,13 +177,13 @@ Stop here and make the work presentable before starting machine learning.
 
 | Task area | Where it is shown | Evidence today |
 |---|---|---|
-| Collect and prepare traffic, weather and incident data | Phases 3 and 4 | Collision, weather, traffic and road data cleaned and joined, with 12 tests and a data dictionary |
+| Collect and prepare traffic, weather and incident data | Phases 3 and 4 | Collision, weather, traffic and road data cleaned and joined, with automatic tests and a data dictionary |
 | Find patterns by place and time | Phases 3 and 5 | Patterns by month, weekday, hour, road type and road user, with five findings. Hotspot maps, a density map, a check of three square sizes, and a model of rain and time |
 | Build and evaluate hotspot models | Phases 5 and 6 | Three baselines and three models compared, tested on new years and hidden places, with one final test on 2025 |
 | Predict risky driving behaviour | Discussed as a limit | Not covered: open data does not measure it |
 | Design and test a dashboard | Phase 8 | None yet |
 | Search literature and write reports | Phases 2 and 9 | Literature review of ten sources |
-| Use AI ethically and transparently | Phases 2 and 7 | Ethics note |
+| Use AI ethically and transparently | Phases 2 and 7 | Ethics note, model card, and a check of errors in more and less deprived areas |
 | Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page findings summary and two-page summary of the first complete version |
 
 ## 6. Data notes
@@ -221,6 +222,8 @@ Stop here and make the work presentable before starting machine learning.
 | Pull the average towards the level expected for the road length, not one city mean | Pulling every square towards the same number does not change their order | Can be changed |
 | Main measure: share of 2025 collisions in the highest-ranked squares that together hold 10% of road length | The top 10% of squares can cover different amounts of road | Agreed after the reading |
 | Use the count regression as the final model | As good as the tree models on new years, better in hidden places, and the easiest to explain. Chosen before opening 2025 | Agreed |
+| Explain the model with its own multipliers, not the SHAP package | For this type of model the result is the same, checked once with SHAP, and it needs no extra package | Agreed |
+| Use deprivation data only to check errors | The project is about places, not people, and a rank describes an area and not a person | Agreed |
 | Keep personal characteristics out of predictions | The project is about places, not people | Agreed |
 
 ## 9. Reading

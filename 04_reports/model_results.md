@@ -4,7 +4,7 @@
 
 ## Answer
 
-**No clear improvement was found.** On 2025, the final model and the average of past years each found 160 of 469 collisions (34.1%) in 10% of the road length. The average is easier to explain, so it is the method we recommend.
+**No clear improvement was found.** On 2025, the final model and the average of past years each found 160 of 469 collisions (34.1%) in 10% of the road length. The average is easier to explain, so it is the method we recommend. The [model card](model_card.md) explains what the model relies on and where it is wrong.
 
 ## What was compared
 
@@ -18,6 +18,17 @@ Each method ranks the 975 squares. The highest squares are chosen until they hol
 | Gradient boosting | All seven features |
 
 The seven features are road length, main road length, junctions, main road traffic, last year's collisions, the past average, and the past average of nearby squares. The [data dictionary](data_dictionary.md) explains each one.
+
+## Which years were used
+
+The data covers 2021 to 2025. Every prediction needs earlier years to learn from, so there are no scores for 2021 or 2022.
+
+| Year | How it was used |
+|---|---|
+| 2021 | Only as past data, because there is no earlier year to predict it from |
+| 2022 | The first year the models learn from, using past data from 2021 |
+| 2023 and 2024 | Checking years, used to compare the models |
+| 2025 | Final test |
 
 ## Check 1: a new year
 

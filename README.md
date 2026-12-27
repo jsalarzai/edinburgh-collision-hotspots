@@ -2,7 +2,7 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Three machine learning models have been tested, and the [model results](04_reports/model_results.md) are written up. Explaining the model and the dashboard come next. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Three machine learning models have been tested, and the [model results](04_reports/model_results.md) are written up. A [model card](04_reports/model_card.md) explains what the model relies on and where it is wrong. The dashboard comes next. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
 
 ## The problem
 
@@ -31,6 +31,8 @@ A result where the simple baseline wins is still a useful answer and will be rep
 - **We found no clear effect of rain.** Wet hours had 9% more collisions than dry hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
 - **The score to beat was 34.1%.** Ranking squares by their average from 2021 to 2024 finds 34.1% of the 2025 collisions in 10% of the road length. Last year's count finds 30.9%, and choosing roads by chance would find about 10%.
 - **The model did not beat it.** A count regression with road, traffic and past collision data also finds 34.1%. The difference is 0 points, with a 95% range from -4.1 to 3.7. We therefore recommend the simple average, which is easier to explain.
+- **The average is also fairer across areas.** It is close to the real number in every type of area, from the most to the least deprived. The model is 16% too low in the three more deprived groups together.
+- **The top squares are not the whole picture.** They find 53% of the collisions in the middle group of areas, but only 16% in the most deprived areas and 17% in the least deprived.
 
 These are counts of recorded collisions, not adjusted for traffic. They do not show which roads are most dangerous.
 
@@ -54,6 +56,7 @@ Risky driving behaviour is part of the wider research area, but the open data do
 | [OS Open Roads](https://www.ordnancesurvey.co.uk/products/os-open-roads) | Road network | Downloaded |
 | [ONS council boundary, December 2025](https://ckan.publishing.service.gov.uk/dataset/aa5a9ccf-fbea-43cb-81cc-fdc04d89f128) | Cutting the road map to Edinburgh | Downloaded |
 | [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api) | Hourly rain, temperature and wind | Downloaded |
+| [Scottish Index of Multiple Deprivation 2020](https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/), from the ONS Postcode Directory | Checking errors only, never predicting | Downloaded |
 
 The five-year file holds 513,801 collisions in Great Britain, of which 2,389 are in Edinburgh: 28 fatal, 721 serious and 1,640 slight, as recorded.
 
@@ -87,7 +90,7 @@ The main measure is the share of next year's collisions that fall in the highest
 01_data/                 Raw, interim, processed and external data (not in Git)
 02_notebooks/            Exploratory analysis
 03_dashboard/            Streamlit dashboard (planned)
-04_reports/              Literature review, ethics note, findings, data dictionary and final report (planned)
+04_reports/              Literature review, ethics note, findings, model results, model card, data dictionary and final report (planned)
 05_results/              Figures and results tables
 src/                     Python code: data pipeline (data/), model inputs (features/), maps and checks (visualization/), baselines, weather and models (models/)
 tests/                   Automated checks
