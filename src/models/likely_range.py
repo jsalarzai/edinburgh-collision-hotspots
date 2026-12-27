@@ -28,7 +28,7 @@ def likely_range(squares, year):
             "past_average": total / len(past),
             "low": nbinom.ppf(0.05, size, chance).astype(int),
             "high": nbinom.ppf(0.95, size, chance).astype(int),
-            "real": squares[f"crashes_{year}"],
+            "real": squares.get(f"crashes_{year}"), 
         }
     )
 

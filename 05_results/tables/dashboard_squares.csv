@@ -1,0 +1,976 @@
+square_id,streets,look_first,crashes,fatal_or_serious,past_average,likely_next_year,vehicles_per_day
+309500_668500,Clifton Road,False,fewer than 3,fewer than 3,,fewer than 3,
+309500_673000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+309500_673500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+309500_674000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+309500_675000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+309500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310000_668500,"Clifton Road, Sandilands Road",False,fewer than 3,fewer than 3,,fewer than 3,
+310000_669000,Clifton Road,False,fewer than 3,fewer than 3,,fewer than 3,
+310000_669500,Clifton Road,False,fewer than 3,fewer than 3,,fewer than 3,
+310000_673000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310000_674000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310000_675000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,30100.0
+310000_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310000_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310000_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_669500,Clifton Road,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_670000,Clifton Road,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_670500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_671000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,79200.0
+310500_672000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_672500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,17800.0
+310500_673000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_674000,Overton Farm Road,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_675000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_677000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+310500_677500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15000.0
+311000_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_669500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_670000,Clifton Road,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_670500,Clifton Road,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_671000,Clifton Road,False,fewer than 3,fewer than 3,,fewer than 3,79200.0
+311000_671500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_672500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,17800.0
+311000_673000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_673500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_674000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,33300.0
+311000_674500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,32000.0
+311000_675000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_677000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311000_677500,Bo'ness Road,False,fewer than 3,fewer than 3,,fewer than 3,51700.0
+311000_678000,Linn Mill,False,fewer than 3,fewer than 3,,fewer than 3,76400.0
+311000_678500,Linn Mill,False,fewer than 3,fewer than 3,,fewer than 3,76400.0
+311500_663000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_665000,Newlands,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_665500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_666000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_669500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_670000,Cliftonhall Road,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_670500,Cliftonhall Road,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_671000,"Claylands Road, Clifton Road",False,3,fewer than 3,0.6,fewer than 3,54600.0
+311500_671500,"Cliftonhall Road, Claylands Road",False,fewer than 3,fewer than 3,,fewer than 3,
+311500_672000,Cliftonhall Road,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_672500,Bridge Street,False,3,fewer than 3,0.6,fewer than 3,17800.0
+311500_673000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_673500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,75200.0
+311500_674000,"King Edwards Way, Gateside Road",False,fewer than 3,fewer than 3,,fewer than 3,51100.0
+311500_674500,"Buie Rigg, Kirklands Park Street",False,3,fewer than 3,0.6,fewer than 3,33500.0
+311500_675000,"Maude Close, Kirklands Park Street",False,fewer than 3,fewer than 3,,fewer than 3,33500.0
+311500_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+311500_677000,Caledonia Terrace,False,fewer than 3,fewer than 3,,fewer than 3,67200.0
+311500_677500,"Builyeon Road, Echline Drive",False,fewer than 3,fewer than 3,,fewer than 3,30900.0
+311500_678000,"Bo'ness Road, Springfield Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+311500_678500,"Society Road, Clufflat Brae",False,fewer than 3,fewer than 3,,fewer than 3,76400.0
+312000_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_664500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_665000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+312000_666000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_668500,Bonnington Road,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_669000,Bonnington Road,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_669500,"Cliftonhall Road, Wilkieston Road",False,fewer than 3,fewer than 3,,fewer than 3,
+312000_670000,Cliftonhall Road,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_670500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_671000,Claylands Road,False,fewer than 3,fewer than 3,,fewer than 3,34900.0
+312000_671500,Claylands Road,False,fewer than 3,fewer than 3,,fewer than 3,33400.0
+312000_672000,"Cliftonhall Road, Chariot Drive",False,3,fewer than 3,0.6,fewer than 3,
+312000_672500,"Edinburgh Road, Skene Place",False,9,fewer than 3,1.8,0 to 4,51100.0
+312000_673000,"Lonehead Drive, Lochend Road",False,fewer than 3,fewer than 3,,fewer than 3,75200.0
+312000_673500,"Lochend Road, Newliston Road",False,fewer than 3,fewer than 3,,fewer than 3,75100.0
+312000_674000,"Newliston Road, Gateside Road",False,4,fewer than 3,0.8,0 to 3,
+312000_674500,"Main Street, Queensferry Road",False,4,fewer than 3,0.8,0 to 3,
+312000_675000,"Malachi Gait, Todshaugh Gardens",False,fewer than 3,fewer than 3,,fewer than 3,33500.0
+312000_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312000_677000,"Little Street, Caledonia Terrace",False,3,fewer than 3,0.6,fewer than 3,67200.0
+312000_677500,Builyeon Road,False,5,fewer than 3,1.0,0 to 3,6000.0
+312000_678000,"Bo'ness Road, Hopetoun Road",False,fewer than 3,fewer than 3,,fewer than 3,1200.0
+312000_678500,Shore Road,False,fewer than 3,fewer than 3,,fewer than 3,1200.0
+312500_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312500_665000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+312500_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312500_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312500_669500,Wilkieston Road,False,fewer than 3,fewer than 3,,fewer than 3,
+312500_670000,"Wilkieston Road, Whinstone Place",False,fewer than 3,fewer than 3,,fewer than 3,
+312500_670500,"Kings View Crescent, Greenstone Loan",False,fewer than 3,fewer than 3,,fewer than 3,
+312500_671000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,35700.0
+312500_671500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,57300.0
+312500_672000,"Harvest Road, Queen Anne Drive",False,fewer than 3,fewer than 3,,fewer than 3,75200.0
+312500_672500,"Glasgow Road, Lochend Road",False,fewer than 3,fewer than 3,,fewer than 3,63500.0
+312500_673000,"Lochend Road, Hallyards Road",False,fewer than 3,fewer than 3,,fewer than 3,
+312500_673500,"Hallyards Road, Lochend Road",False,fewer than 3,fewer than 3,,fewer than 3,
+312500_674000,"Wellflats Road, Foxhall View",False,fewer than 3,fewer than 3,,fewer than 3,
+312500_674500,"Station Road, Queensferry Road",False,3,fewer than 3,0.6,fewer than 3,
+312500_675000,"Templar Crescent, Lauson Place",False,fewer than 3,fewer than 3,,fewer than 3,33500.0
+312500_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,33500.0
+312500_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+312500_677000,"Ferrymuir, Young Drive",False,fewer than 3,fewer than 3,,fewer than 3,31200.0
+312500_677500,"Ferrymuir, Ferrymuir Road",False,4,fewer than 3,0.8,0 to 3,3000.0
+312500_678000,"Hopetoun Road, Morison Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+312500_678500,Shore Road,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_661500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_662500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_663000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_664500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_665000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+313000_665500,Glenbrook Road,False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+313000_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_667000,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_668000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15600.0
+313000_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15500.0
+313000_670000,"Wilkieston Road, Whinstone Place",False,fewer than 3,fewer than 3,,fewer than 3,
+313000_670500,"Hallcroft Park, Wilkieston Road",False,fewer than 3,fewer than 3,,fewer than 3,
+313000_671000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,33100.0
+313000_671500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_672000,"Station Road, Hillwood Rise",False,fewer than 3,fewer than 3,,fewer than 3,
+313000_672500,"Glasgow Road, Station Road",False,3,fewer than 3,0.6,fewer than 3,47100.0
+313000_673000,Hallyards Road,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_673500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_674000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_674500,Catelbock Gardens,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_675000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,33500.0
+313000_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,33500.0
+313000_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313000_677000,"Briggers Brae, Carswell Crescent",False,4,fewer than 3,0.8,0 to 3,32100.0
+313000_677500,"Rosebery Avenue, Moubray Grove",False,fewer than 3,fewer than 3,,fewer than 3,
+313000_678000,"Station Road, Edinburgh Road",False,fewer than 3,fewer than 3,,fewer than 3,
+313500_661500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_662000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_662500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_664500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_665500,Glenbrook Road,False,fewer than 3,fewer than 3,,fewer than 3,1500.0
+313500_666000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+313500_667000,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_667500,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_668000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15600.0
+313500_669500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_670000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_670500,Baird Road,False,3,fewer than 3,0.6,fewer than 3,
+313500_671000,"Baird Road, Freelands Road",False,fewer than 3,fewer than 3,,fewer than 3,33000.0
+313500_671500,Baird Road,False,fewer than 3,fewer than 3,,fewer than 3,71000.0
+313500_672000,"Lilybank Road, Hillwood Rise",False,fewer than 3,fewer than 3,,fewer than 3,
+313500_672500,"Hallyards Road, Glasgow Road",False,fewer than 3,fewer than 3,,fewer than 3,47100.0
+313500_673000,"Maby's Way, Hallyards Road",False,fewer than 3,fewer than 3,,fewer than 3,
+313500_673500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_674000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_675000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+313500_676000,Royal Elizabeth Yard,False,fewer than 3,fewer than 3,,fewer than 3,33500.0
+313500_676500,"Royal Elizabeth Yard, Baker Wynd",False,8,3,1.6,0 to 3,32100.0
+313500_677000,"Baker Mews, Baker Wynd",False,3,fewer than 3,0.6,fewer than 3,19100.0
+313500_677500,"Lowrie Gait, Station Road",False,fewer than 3,fewer than 3,,fewer than 3,
+313500_678000,"Ashburnham Loan, Ashburnham Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+314000_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_664500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_665500,Glenbrook Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_666000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+314000_667500,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15500.0
+314000_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15600.0
+314000_669500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_670000,Ransfield Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_670500,"Ratho Park Road, West Croft",False,fewer than 3,fewer than 3,,fewer than 3,
+314000_671000,"Freelands Road, Freelands Way",False,fewer than 3,fewer than 3,,fewer than 3,
+314000_671500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,71000.0
+314000_672000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_672500,"Glasgow Road, Hallyards Road",False,fewer than 3,fewer than 3,,fewer than 3,47100.0
+314000_673000,"Maby's Way, Almond Road",False,fewer than 3,fewer than 3,,fewer than 3,
+314000_673500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_674000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_674500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_675000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_675500,Standingstane Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_676000,"Standingstane Road, Royal Elizabeth Yard",False,3,fewer than 3,0.6,fewer than 3,
+314000_676500,Standingstane Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314000_677000,"Carlowrie Crescent, Main Street",False,3,fewer than 3,0.6,fewer than 3,26400.0
+314000_677500,"Bankhead Road, Station Road",False,fewer than 3,fewer than 3,,fewer than 3,
+314000_678000,"Longcraig Road, Bankhead Road",False,fewer than 3,fewer than 3,,fewer than 3,
+314000_678500,Longcraig Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_662500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_663000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_664500,Cockburnhill Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_665000,Cockburnhill Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_665500,Glenbrook Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_666000,Glenbrook Road,False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+314500_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+314500_667500,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_669000,Ransfield Road,False,4,3,0.8,fewer than 3,15600.0
+314500_670000,Ransfield Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_670500,Ratho Park Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_671000,Freelands Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_671500,Freelands Road,False,fewer than 3,fewer than 3,,fewer than 3,71000.0
+314500_672000,"Glasgow Road, Ingliston Road",False,4,fewer than 3,0.8,fewer than 3,37300.0
+314500_672500,"Ingliston Road, Glasgow Road",False,fewer than 3,fewer than 3,,fewer than 3,47200.0
+314500_673000,"Fairview Road, Almond Road",False,fewer than 3,fewer than 3,,fewer than 3,
+314500_673500,Jubilee Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_674000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_674500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_677000,"Main Street, Carlowrie Crescent",False,fewer than 3,fewer than 3,,fewer than 3,26400.0
+314500_677500,Main Street,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_678000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_678500,Longcraig Road,False,fewer than 3,fewer than 3,,fewer than 3,
+314500_679000,Longcraig Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_662500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_663000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_664500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_665000,Cockburnhill Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_665500,"Cockburnhill Road, Glenbrook Road",False,fewer than 3,fewer than 3,,fewer than 3,
+315000_666000,Glenbrook Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_666500,"Lanark Road West, Cassidy Wynd",False,fewer than 3,fewer than 3,,fewer than 3,1600.0
+315000_667000,Cassidy Wynd,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_667500,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_668000,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15500.0
+315000_669500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15500.0
+315000_670000,Ransfield Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_670500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_671000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,71100.0
+315000_671500,Freelands Road,False,3,fewer than 3,0.6,fewer than 3,71000.0
+315000_672000,"Eastfield Road, Glasgow Road",False,4,fewer than 3,0.8,0 to 3,25500.0
+315000_672500,Eastfield Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_673000,"Jubilee Road, Eastfield Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+315000_673500,Jubilee Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_674000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_674500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_677000,Main Street,False,3,fewer than 3,0.6,fewer than 3,26400.0
+315000_677500,Main Street,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_678500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315000_679000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_665000,"Cockburn Crescent, Highlea Circle",False,fewer than 3,fewer than 3,,fewer than 3,
+315500_665500,"Crosswood Crescent, Cockburn Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+315500_666000,"Johnsburn Road, Johnsburn Haugh",False,fewer than 3,fewer than 3,,fewer than 3,
+315500_666500,"Lanark Road West, Ravelrig Park",False,fewer than 3,fewer than 3,,fewer than 3,5600.0
+315500_667000,"Cassidy Wynd, Ravelrig Road",False,fewer than 3,fewer than 3,,fewer than 3,
+315500_667500,Ravelrig Road,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_668000,"Long Dalmahoy Road, Gowanhill Farm Road",False,fewer than 3,fewer than 3,,fewer than 3,
+315500_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_669500,Addiston Farm Road,False,fewer than 3,fewer than 3,,fewer than 3,15600.0
+315500_670000,"Addiston Farm Road, Ransfield Road",False,fewer than 3,fewer than 3,,fewer than 3,
+315500_670500,Gogarmuir Road,False,fewer than 3,fewer than 3,,fewer than 3,71100.0
+315500_671000,Roddinglaw Road,False,3,3,0.6,fewer than 3,71000.0
+315500_671500,"Roddinglaw Road, Freelands Road",False,fewer than 3,fewer than 3,,fewer than 3,
+315500_672000,"Glasgow Road, Gogarstone Road",False,fewer than 3,fewer than 3,,fewer than 3,25500.0
+315500_672500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_673000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_673500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_674000,"Turnhouse Road, Lennymuir",False,fewer than 3,fewer than 3,,fewer than 3,
+315500_674500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_675500,Hillside Road,False,3,fewer than 3,0.6,fewer than 3,
+315500_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_677000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,26400.0
+315500_677500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_678500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+315500_679000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_662500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_663000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_664500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_665000,"Cockburn Crescent, Whitelea Road",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_665500,"Mansfield Road, Cockburn Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_666000,"Bavelaw Road, Deanpark Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_666500,"Bridge Road, Lanark Road West",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+316000_667000,"Dalmahoy Crescent, Somerville Road",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+316000_667500,"Newmills Road, Gowanhill Farm Road",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_668000,"Long Dalmahoy Road, Gowanhill Farm Road",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_668500,"Warriston Farm Road, Long Dalmahoy Road",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_669000,Warriston Farm Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_669500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,15600.0
+316000_670000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,71100.0
+316000_670500,"Gogarmuir Road, Roddinglaw Road",False,fewer than 3,fewer than 3,,fewer than 3,71000.0
+316000_671000,Roddinglaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_671500,Roddinglaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_672000,"Glasgow Road, Gogar Mains Farm Road",False,fewer than 3,fewer than 3,,fewer than 3,25500.0
+316000_672500,"Gogar Mains Farm Road, Castle Gogar Rigg",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_673000,Gogar Mains Farm Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_673500,"Turnhouse Road, Turnhouse Farm Road",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_674000,"Turnhouse Farm Road, Cammo Road",False,fewer than 3,fewer than 3,,fewer than 3,
+316000_674500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_675000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_675500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,31900.0
+316000_677000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,31900.0
+316000_677500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_678500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316000_679000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_662500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_663000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_664000,Mansfield Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_664500,Mansfield Road,False,3,fewer than 3,0.6,fewer than 3,
+316500_665000,"Mansfield Road, Malleny Millgate",False,fewer than 3,fewer than 3,,fewer than 3,
+316500_665500,"Harlaw Road, Mansfield Road",False,fewer than 3,fewer than 3,,fewer than 3,
+316500_666000,"Harlaw Gait, Harlaw Road",False,fewer than 3,fewer than 3,,fewer than 3,
+316500_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_667000,"Newmills Road, Lanark Road West",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+316500_667500,"Curriehill Castle Drive, Newmills Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+316500_668000,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_668500,Long Dalmahoy Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_669000,"Warriston Farm Road, Boundary Road North",False,fewer than 3,fewer than 3,,fewer than 3,
+316500_669500,Research Avenue North,False,fewer than 3,fewer than 3,,fewer than 3,15600.0
+316500_670000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,71000.0
+316500_670500,"Gogarmuir Road, Gogarbank",False,fewer than 3,fewer than 3,,fewer than 3,
+316500_671000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_671500,Gogar Station Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_672000,"Gogar Station Road, Glasgow Road",False,fewer than 3,fewer than 3,,fewer than 3,32500.0
+316500_672500,Castle Gogar Rigg,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_673000,"Veresmith Road, Norwal Way",False,fewer than 3,fewer than 3,,fewer than 3,
+316500_673500,"Turnhouse Road, MaCleish Place",False,fewer than 3,fewer than 3,,fewer than 3,
+316500_674000,Cammo Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_674500,Cammo Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_675000,Primrose Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_675500,Hillside Road,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_676000,Hillside Road,False,fewer than 3,fewer than 3,,fewer than 3,31900.0
+316500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,31900.0
+316500_677000,Barnbougle Ride,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_677500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_678000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+316500_678500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_663000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_663500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_665000,Harlaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_665500,Harlaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_667000,"Lanark Road West, Cherry Tree Crescent",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+317000_667500,"Currievale Drive, Currievale Park",False,fewer than 3,fewer than 3,,fewer than 3,
+317000_668000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_668500,"Lord Home Road, Long Dalmahoy Road",False,fewer than 3,fewer than 3,,fewer than 3,
+317000_669000,"The Freeway, Boundary Road North",False,fewer than 3,fewer than 3,,fewer than 3,
+317000_669500,"Research Avenue North, Boundary Road North",False,fewer than 3,fewer than 3,,fewer than 3,15600.0
+317000_670000,"Hermiston House Road, Calder Road",False,3,fewer than 3,0.6,fewer than 3,49600.0
+317000_670500,"Gogarbank, Hermiston House Road",False,fewer than 3,fewer than 3,,fewer than 3,
+317000_671000,"Gogar Station Road, Gogarbank",False,fewer than 3,fewer than 3,,fewer than 3,
+317000_671500,Gogar Station Road,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_672000,"Gogar Station Road, The City of Edinburgh Bypass",False,fewer than 3,fewer than 3,,fewer than 3,39100.0
+317000_672500,"Myreton Drive, Glasgow Road",False,fewer than 3,fewer than 3,,fewer than 3,38600.0
+317000_673000,"Turnhouse Road, MacDermott Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+317000_673500,"Craigs Road, Brogan Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+317000_674500,Cammo Road,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_675000,"Riverside Road, Cammo Road",False,fewer than 3,fewer than 3,,fewer than 3,
+317000_675500,Riverside Road,False,fewer than 3,fewer than 3,,fewer than 3,31900.0
+317000_676000,"Hillside Road, Riverside Road",False,5,fewer than 3,1.0,0 to 3,31900.0
+317000_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_677000,Barnbougle Ride,False,fewer than 3,fewer than 3,,fewer than 3,
+317000_677500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317500_664000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317500_664500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317500_665000,Harlaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+317500_665500,Harlaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+317500_667000,"Lanark Road West, Kinauld Dell",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+317500_667500,Lanark Road West,False,3,fewer than 3,0.6,fewer than 3,10900.0
+317500_668000,"Curriehill Road, Forth View Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+317500_669000,"The Avenue, Boundary Road East",False,fewer than 3,fewer than 3,,fewer than 3,
+317500_669500,"Boundary Road East, Riccarton Mains Road",False,fewer than 3,fewer than 3,,fewer than 3,
+317500_670000,"Calder Road, Hermiston",False,4,fewer than 3,0.8,0 to 3,18000.0
+317500_670500,"Gogar Station Road, Hermiston Steading",True,16,fewer than 3,3.2,0 to 6,71700.0
+317500_671000,The City of Edinburgh Bypass,False,4,fewer than 3,0.8,0 to 3,66700.0
+317500_671500,"Lochside Avenue, The City of Edinburgh Bypass",False,fewer than 3,fewer than 3,,fewer than 3,35300.0
+317500_672000,"The City of Edinburgh Bypass, Gyle Avenue",False,5,3,1.0,0 to 3,35300.0
+317500_672500,"The City of Edinburgh Bypass, South Gyle Broadway",False,7,fewer than 3,1.4,0 to 4,38200.0
+317500_673000,"Niven Way, MacGinlay Way",False,fewer than 3,fewer than 3,,fewer than 3,
+317500_673500,"Craigs Road, Bradshaw Lane",False,fewer than 3,fewer than 3,,fewer than 3,
+317500_674000,"Cammo Walk, Meadow Sweet Mews",False,fewer than 3,fewer than 3,,fewer than 3,
+317500_674500,"Cammo Road, Cammo Walk",False,fewer than 3,fewer than 3,,fewer than 3,
+317500_675000,"Strathalmond Road, Queensferry Road",False,fewer than 3,fewer than 3,,fewer than 3,34900.0
+317500_675500,"Dowie's Mill Lane, Cramond Brig Toll",False,fewer than 3,fewer than 3,,fewer than 3,33900.0
+317500_676000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317500_677000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+317500_677500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+318000_665000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+318000_665500,Harlaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+318000_666000,Harlaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+318000_666500,Harlaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+318000_667000,"Kirkgate, Blinkbonny Road",False,fewer than 3,fewer than 3,,fewer than 3,
+318000_667500,"Lanark Road West, Kirkgate",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+318000_668000,"Riccarton Mains Road, Bryce Road",False,fewer than 3,fewer than 3,,fewer than 3,
+318000_668500,Riccarton Mains Road,False,fewer than 3,fewer than 3,,fewer than 3,
+318000_669000,Riccarton Mains Road,False,fewer than 3,fewer than 3,,fewer than 3,
+318000_669500,"Riccarton Mains Road, The Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+318000_670000,"Calder Road, The City of Edinburgh Bypass",False,6,fewer than 3,1.2,0 to 3,37500.0
+318000_670500,"The City of Edinburgh Bypass, Gogar Station Road",True,23,6,4.6,1 to 8,89700.0
+318000_671000,"The City of Edinburgh Bypass, Cutlins Road",False,5,fewer than 3,1.0,0 to 3,93600.0
+318000_671500,"South Gyle Crescent, Lochside Way",False,4,fewer than 3,0.8,0 to 3,
+318000_672000,"Gogarloch Syke, South Gyle Broadway",False,fewer than 3,fewer than 3,,fewer than 3,
+318000_672500,"Glasgow Road, North Gyle Grove",True,13,fewer than 3,2.6,0 to 5,32300.0
+318000_673000,"East Craigs Wynd, East Craigs Rigg",False,fewer than 3,fewer than 3,,fewer than 3,21300.0
+318000_673500,"Maybury Road, Burnbrae",False,3,fewer than 3,0.6,fewer than 3,21300.0
+318000_674000,"Maybury Road, North Bughtlinside",False,fewer than 3,fewer than 3,,fewer than 3,21300.0
+318000_674500,"Cammo Gardens, Meadowsweet Drive",False,fewer than 3,fewer than 3,,fewer than 3,27200.0
+318000_675000,"Braehead Grove, Braehead Road",False,4,fewer than 3,0.8,0 to 3,34900.0
+318000_675500,"Essex Road, Ewerland",False,fewer than 3,fewer than 3,,fewer than 3,
+318000_676000,"Inveralmond Drive, Cramond Vale",False,fewer than 3,fewer than 3,,fewer than 3,
+318000_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+318000_677000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+318500_665500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+318500_666000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+318500_666500,"Harlaw Road, Kirkgate",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_667000,"Kirkgate, Braeburn Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_667500,"Blinkbonny Road, Lanark Road West",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+318500_668000,"Thomson Crescent, Thomson Road",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+318500_668500,"Muir Wood Road, Nether Currie Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+318500_669500,The City of Edinburgh Bypass,False,3,fewer than 3,0.6,fewer than 3,78400.0
+318500_670000,"The City of Edinburgh Bypass, Calder Road",True,19,3,3.8,1 to 7,68500.0
+318500_670500,"Cutlins Road, Bankhead Drive",False,4,fewer than 3,0.8,0 to 3,40300.0
+318500_671000,"Cutlins Road, Bankhead Broadway",False,3,fewer than 3,0.6,fewer than 3,
+318500_671500,"South Gyle Broadway, South Gyle Crescent",False,4,fewer than 3,0.8,0 to 3,
+318500_672000,"South Gyle Road, South Gyle Mains",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_672500,Glasgow Road,False,5,3,1.0,0 to 3,23700.0
+318500_673000,"Craigs Road, Craigs Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_673500,"Craigmount View, Stuart Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_674000,"Craigmount Brae, Fauldburn",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_674500,"Queensferry Road, Drum Brae North",True,19,fewer than 3,3.8,1 to 7,31200.0
+318500_675000,"Barnton Park View, Barnton Grove",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_675500,"Barnton Avenue West, King's Cramond",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_676000,"Whitehouse Road, Gamekeeper's Road",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_676500,"Cramond Glebe Road, School Brae",False,fewer than 3,fewer than 3,,fewer than 3,
+318500_677000,"Cramond Village, Riverside",False,fewer than 3,fewer than 3,,fewer than 3,
+319000_665000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+319000_665500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+319000_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+319000_667000,Harlaw Road,False,fewer than 3,fewer than 3,,fewer than 3,
+319000_667500,Blinkbonny Road,False,fewer than 3,fewer than 3,,fewer than 3,
+319000_668000,"Blinkbonny Road, Lanark Road West",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+319000_668500,"Belmont Road, Juniper Grove",False,fewer than 3,fewer than 3,,fewer than 3,
+319000_669000,"Baberton Mains Way, Baberton Mains Wood",False,fewer than 3,fewer than 3,,fewer than 3,
+319000_669500,"The City of Edinburgh Bypass, Morvenside",False,7,fewer than 3,1.4,0 to 4,78400.0
+319000_670000,"Calder Gardens, Sighthill Road",False,3,fewer than 3,0.6,fewer than 3,
+319000_670500,"Calder Road, Bankhead Avenue",False,8,fewer than 3,1.6,0 to 4,30200.0
+319000_671000,"Bankhead Drive, South Gyle Access",False,3,fewer than 3,0.6,fewer than 3,
+319000_671500,"South Gyle Wynd, South Gyle Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+319000_672000,"Broomhall Drive, Wester Broom Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+319000_672500,"Meadow Place Road, St John's Road",True,23,9,4.6,1 to 8,23700.0
+319000_673000,"Drum Brae South, Templeland Road",False,3,fewer than 3,0.6,fewer than 3,
+319000_673500,"Drum Brae Avenue, Drum Brae South",False,4,fewer than 3,0.8,0 to 3,
+319000_674000,"Drum Brae South, Drum Brae North",False,3,fewer than 3,0.6,fewer than 3,
+319000_674500,"Queensferry Road, Barnton Park Drive",True,14,4,2.8,0 to 6,42300.0
+319000_675000,"Barnton Park Crescent, Barnton Park Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+319000_675500,"Barnton Avenue, Barnton Avenue West",False,fewer than 3,fewer than 3,,fewer than 3,
+319000_676000,"Cramond Road North, Cramond Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+319000_676500,"Brighouse Park Cross, Brighouse Park Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+319500_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+319500_667500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+319500_668000,"Woodhall Road, Lanark Road",False,fewer than 3,fewer than 3,,fewer than 3,10900.0
+319500_668500,Lanark Road,False,3,fewer than 3,0.6,fewer than 3,10900.0
+319500_669000,"Baberton Mains Drive, The City of Edinburgh Bypass",False,fewer than 3,fewer than 3,,fewer than 3,78400.0
+319500_669500,"Wester Hailes Road, The City of Edinburgh Bypass",False,6,fewer than 3,1.2,0 to 3,78400.0
+319500_670000,"Wester Hailes Road, Murrayburn Park",False,9,fewer than 3,1.8,0 to 4,
+319500_670500,"Calder Road, Sighthill View",True,12,6,2.4,0 to 5,30900.0
+319500_671000,"Broomhouse Road, Bankhead Drive",False,6,fewer than 3,1.2,0 to 3,
+319500_671500,"Broomhouse Road, Meadow Place Road",False,8,5,1.6,0 to 4,
+319500_672000,"Broomhall Road, Broomhall Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+319500_672500,"St John's Road, Corstorphine High Street",True,15,6,3.0,0 to 6,23700.0
+319500_673000,"Hillview Road, Forrester Road",False,fewer than 3,fewer than 3,,fewer than 3,
+319500_673500,"Caroline Terrace, Clerwood Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+319500_674000,Drum Brae Drive,False,4,fewer than 3,0.8,0 to 3,
+319500_674500,"Parkgrove Street, Queensferry Road",False,3,fewer than 3,0.6,fewer than 3,43300.0
+319500_675000,"Barnton Park Avenue, Queensferry Road",False,fewer than 3,fewer than 3,,fewer than 3,43300.0
+319500_675500,"Barnton Avenue, Garden Terrace",False,fewer than 3,fewer than 3,,fewer than 3,
+319500_676000,"Cramond Road South, Cramond Road North",False,fewer than 3,fewer than 3,,fewer than 3,
+319500_676500,Marine Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+320000_666500,Torduff Road,False,fewer than 3,fewer than 3,,fewer than 3,
+320000_667000,Torduff Road,False,fewer than 3,fewer than 3,,fewer than 3,
+320000_667500,"Torphin Road, Torduff Road",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_668000,"Woodhall Road, Torphin Road",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_668500,"The City of Edinburgh Bypass, Lanark Road",False,9,3,1.8,0 to 4,45500.0
+320000_669000,"Wester Hailes Road, The City of Edinburgh Bypass",False,8,fewer than 3,1.6,0 to 4,74800.0
+320000_669500,"Barn Park Crescent, Clovenstone Road",False,3,fewer than 3,0.6,fewer than 3,
+320000_670000,"Hailesland Road, Hailesland Place",False,4,fewer than 3,0.8,0 to 3,
+320000_670500,"Calder Road, Broomhouse Road",False,10,fewer than 3,2.0,0 to 5,30900.0
+320000_671000,"Broomhouse Grove, Broomhouse Crescent",False,fewer than 3,fewer than 3,,fewer than 3,30800.0
+320000_671500,"Broomhouse Drive, Broomfield Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_672000,"Saughton Road North, Tyler's Acre Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_672500,"St John's Road, Clermiston Road",False,10,fewer than 3,2.0,0 to 5,17700.0
+320000_673000,"Clermiston Road, Corstorphine Hill Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_673500,"Clermiston Road, Clerwood Park",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_674000,"Clermiston Road, Drum Brae Drive",False,3,3,0.6,fewer than 3,
+320000_674500,"Clermiston Road North, Clermiston Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_675000,Queensferry Road,False,3,fewer than 3,0.6,fewer than 3,43300.0
+320000_675500,"Cramond Road South, East Barnton Avenue",False,3,fewer than 3,0.6,fewer than 3,
+320000_676000,"Silverknowes Road, Cramond Road South",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_676500,"Marine Drive, Silverknowes Road",False,fewer than 3,fewer than 3,,fewer than 3,
+320000_677000,Marine Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+320500_667000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+320500_667500,Torduff Road,False,fewer than 3,fewer than 3,,fewer than 3,
+320500_668000,"Torphin Road, The City of Edinburgh Bypass",False,fewer than 3,fewer than 3,,fewer than 3,78400.0
+320500_668500,"Woodfield Avenue, West Mill Road",False,fewer than 3,fewer than 3,,fewer than 3,77600.0
+320500_669000,"Gillespie Road, Lanark Road",False,4,fewer than 3,0.8,0 to 3,12400.0
+320500_669500,"Clovenstone Gardens, Clovenstone Park",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_670000,"Dumbryden Drive, Dumbryden Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_670500,"Murrayburn Road, Parkhead Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_671000,"Calder Road, Saughton Road",True,11,fewer than 3,2.2,0 to 5,30900.0
+320500_671500,"Saughton Road, Saughton Mains Street",False,4,4,0.8,0 to 3,
+320500_672000,"Carrick Knowe Avenue, Carrick Knowe Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_672500,"Carrick Knowe Avenue, Corstorphine Road",False,fewer than 3,fewer than 3,,fewer than 3,17700.0
+320500_673000,"Kaimes Road, Old Kirk Road",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_673500,Cairnmuir Road,False,fewer than 3,fewer than 3,,fewer than 3,
+320500_674000,"Hillpark Brae, Hillpark Grove",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_674500,"Craigcrook Road, Hillpark Grove",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_675000,"Corbiehill Road, Main Street",False,7,fewer than 3,1.4,0 to 4,43300.0
+320500_675500,"Silverknowes Road, Silverknowes Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_676000,"Silverknowes Road, Silverknowes Parkway",False,fewer than 3,fewer than 3,,fewer than 3,
+320500_676500,Marine Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+320500_677000,Marine Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+321000_666000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+321000_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+321000_667000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+321000_667500,"Torduff Road, Bonaly Road",False,fewer than 3,fewer than 3,,fewer than 3,91800.0
+321000_668000,"Bonaly Road, Bonaly Wester",False,fewer than 3,fewer than 3,,fewer than 3,78400.0
+321000_668500,"Woodhall Road, West Mill Road",False,fewer than 3,fewer than 3,,fewer than 3,
+321000_669000,"Spylaw Bank Road, Hailes Gardens",False,fewer than 3,fewer than 3,,fewer than 3,13100.0
+321000_669500,"Lanark Road, Kingsknowe Road South",False,fewer than 3,fewer than 3,,fewer than 3,13100.0
+321000_670000,"Kingsknowe Drive, Lanark Road",False,fewer than 3,fewer than 3,,fewer than 3,13100.0
+321000_670500,"Longstone Road, Kingsknowe Road North",False,5,fewer than 3,1.0,0 to 3,
+321000_671000,"Stevenson Drive, Calder Road",False,6,fewer than 3,1.2,0 to 3,21500.0
+321000_671500,"Stenhouse Cross, Stenhouse Drive",False,10,6,2.0,0 to 5,
+321000_672000,"Stenhouse Avenue West, Whitson Road",False,fewer than 3,fewer than 3,,fewer than 3,
+321000_672500,"Balgreen Road, Corstorphine Road",False,6,fewer than 3,1.2,0 to 3,17700.0
+321000_673000,Corstorphine Road,False,fewer than 3,fewer than 3,,fewer than 3,18300.0
+321000_673500,Ravelston Dykes Lane,False,fewer than 3,fewer than 3,,fewer than 3,
+321000_674000,"Craigcrook Road, Craigcrook Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+321000_674500,"March Road, Hillpark Way",False,fewer than 3,fewer than 3,,fewer than 3,19600.0
+321000_675000,"Hillhouse Road, Ferry Road",False,9,4,1.8,0 to 4,24100.0
+321000_675500,"Silverknowes Road East, Silverknowes View",False,fewer than 3,fewer than 3,,fewer than 3,
+321000_676000,"Muirhouse Parkway, Muirhouse View",False,6,4,1.2,0 to 3,
+321000_676500,"Marine Drive, Salvesen Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+321500_667500,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,91800.0
+321500_668000,"Bonaly Crescent, Dreghorn Loan",False,fewer than 3,fewer than 3,,fewer than 3,
+321500_668500,"Thorburn Road, Bridge Road",False,4,fewer than 3,0.8,0 to 3,
+321500_669000,"Redford Road, Colinton Road",False,4,fewer than 3,0.8,0 to 3,
+321500_669500,"Katesmill Road, Broomyknowe",False,fewer than 3,fewer than 3,,fewer than 3,
+321500_670000,"Lanark Road, Redhall Bank Road",False,fewer than 3,fewer than 3,,fewer than 3,13100.0
+321500_670500,"Inglis Green Road, Lanark Road",False,9,4,1.8,0 to 4,13100.0
+321500_671000,"Stenhouse Road, Gorgie Road",False,6,fewer than 3,1.2,0 to 3,21500.0
+321500_671500,"Gorgie Road, Chesser Avenue",True,12,4,2.4,0 to 5,21500.0
+321500_672000,"Whitson Road, Stevenson Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+321500_672500,"Balgreen Road, Glendevon Place",False,4,fewer than 3,0.8,0 to 3,
+321500_673000,"Corstorphine Road, Ellersly Road",False,8,3,1.6,0 to 4,17700.0
+321500_673500,"Ravelston Dykes Road, Easter Belmont Road",False,fewer than 3,fewer than 3,,fewer than 3,
+321500_674000,"Craigcrook Road, Ravelston Dykes Road",False,fewer than 3,fewer than 3,,fewer than 3,
+321500_674500,"Strachan Road, Telford Road",False,8,fewer than 3,1.6,0 to 4,20600.0
+321500_675000,"Wester Drylaw Place, Wester Drylaw Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+321500_675500,"Ferry Road, Muirhouse Green",False,5,4,1.0,0 to 3,
+321500_676000,"Muirhouse Parkway, Muirhouse Drive",False,9,3,1.8,0 to 4,
+321500_676500,"Marine Drive, West Granton Road",False,3,fewer than 3,0.6,fewer than 3,
+321500_677000,West Shore Road,False,fewer than 3,fewer than 3,,fewer than 3,
+322000_665500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+322000_666000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+322000_666500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+322000_667000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+322000_667500,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,91900.0
+322000_668000,"Scald Law Drive, The City of Edinburgh Bypass",False,fewer than 3,fewer than 3,,fewer than 3,91900.0
+322000_668500,"Redford Road, Redford Loan",False,fewer than 3,fewer than 3,,fewer than 3,
+322000_669000,"Adams Well, Colinton Road",False,fewer than 3,fewer than 3,,fewer than 3,
+322000_669500,"Colinton Road, Craiglockhart Park",False,3,fewer than 3,0.6,fewer than 3,
+322000_670000,"Craiglockhart Drive South, Craiglockhart Road",False,fewer than 3,fewer than 3,,fewer than 3,
+322000_670500,"Lanark Road, Slateford Road",False,5,fewer than 3,1.0,0 to 3,13100.0
+322000_671000,"Slateford Road, Fruitmarket Place",False,6,fewer than 3,1.2,0 to 3,13100.0
+322000_671500,"Gorgie Road, Balgreen Road",False,4,fewer than 3,0.8,0 to 3,21500.0
+322000_672000,"Balgreen Road, Stevenson Drive",False,5,fewer than 3,1.0,0 to 3,21500.0
+322000_672500,"Baird Drive, Baird Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+322000_673000,"Corstorphine Road, Riversdale Crescent",False,3,fewer than 3,0.6,fewer than 3,17700.0
+322000_673500,"Ravelston Dykes, Campbell Road",False,fewer than 3,fewer than 3,,fewer than 3,
+322000_674000,Queensferry Road,False,5,fewer than 3,1.0,0 to 3,19600.0
+322000_674500,"Telford Road, Groathill Avenue",False,9,3,1.8,0 to 4,21300.0
+322000_675000,"Groathill Road North, Easter Drylaw Drive",False,4,fewer than 3,0.8,0 to 3,
+322000_675500,"Ferry Road, Pennywell Road",False,9,fewer than 3,1.8,0 to 4,
+322000_676000,"West Pilton Park, West Pilton Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+322000_676500,"West Granton Road, Granton Mains Avenue",False,4,fewer than 3,0.8,0 to 3,
+322000_677000,"West Shore Road, Long Craig Rigg",False,fewer than 3,fewer than 3,,fewer than 3,
+322500_665500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+322500_668000,The City of Edinburgh Bypass,False,5,fewer than 3,1.0,0 to 3,91900.0
+322500_668500,"Redford Road, Dreghorn Park",False,fewer than 3,fewer than 3,,fewer than 3,
+322500_669000,"Colinton Mains Drive, Colinton Mains Loan",False,5,fewer than 3,1.0,0 to 3,
+322500_669500,"Colinton Road, Oxgangs Road North",False,5,fewer than 3,1.0,0 to 3,
+322500_670000,"Glenlockhart Road, Colinton Road",False,fewer than 3,fewer than 3,,fewer than 3,
+322500_670500,Colinton Road,False,4,fewer than 3,0.8,0 to 3,
+322500_671000,Slateford Road,False,4,fewer than 3,0.8,0 to 3,13100.0
+322500_671500,Slateford Road,False,5,fewer than 3,1.0,0 to 3,13100.0
+322500_672000,"Gorgie Road, Gorgie Park Road",True,15,7,3.0,0 to 6,21500.0
+322500_672500,"Roseburn Street, West Approach Road",False,fewer than 3,fewer than 3,,fewer than 3,
+322500_673000,"Roseburn Terrace, Corstorphine Road",False,8,5,1.6,0 to 4,5100.0
+322500_673500,"Ravelston Dykes, Craigleith View",False,fewer than 3,fewer than 3,,fewer than 3,
+322500_674000,"Queensferry Road, Craigleith Road",False,4,fewer than 3,0.8,0 to 3,19600.0
+322500_674500,"Groathill Avenue, South Groathill Avenue",False,3,fewer than 3,0.6,fewer than 3,21800.0
+322500_675000,Telford Road,False,3,fewer than 3,0.6,fewer than 3,21900.0
+322500_675500,"Ferry Road, Telford Road",True,22,8,4.4,1 to 8,21900.0
+322500_676000,"Boswall Parkway, Crewe Terrace",False,5,fewer than 3,1.0,0 to 3,
+322500_676500,West Granton Road,False,3,fewer than 3,0.6,fewer than 3,
+322500_677000,"West Shore Road, Waterfront Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+323000_667500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+323000_668000,"The City of Edinburgh Bypass, Dreghorn Link",False,9,4,1.8,0 to 4,91900.0
+323000_668500,"Oxgangs Road North, Oxgangs Avenue",False,5,3,1.0,0 to 3,
+323000_669000,"Oxgangs Road North, Colinton Mains Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+323000_669500,"Littlejohn Road, Greenbank Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+323000_670000,"Glenlockhart Road, The Steils",False,fewer than 3,fewer than 3,,fewer than 3,
+323000_670500,"Meadowspot, Sassoon Grove",False,fewer than 3,fewer than 3,,fewer than 3,
+323000_671000,Colinton Road,False,3,fewer than 3,0.6,fewer than 3,
+323000_671500,"Ashley Terrace, Hermand Crescent",False,3,fewer than 3,0.6,fewer than 3,13100.0
+323000_672000,"Gorgie Road, Ardmillan Terrace",True,15,6,3.0,0 to 6,16400.0
+323000_672500,"Russell Road, Mcleod Street",False,4,fewer than 3,0.8,0 to 3,
+323000_673000,"West Coates, Balbirnie Place",False,6,fewer than 3,1.2,0 to 3,2200.0
+323000_673500,"Ravelston Dykes, Coltbridge Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+323000_674000,"Queensferry Road, Craigleith Road",False,5,fewer than 3,1.0,0 to 3,16400.0
+323000_674500,Crewe Road South,False,3,fewer than 3,0.6,fewer than 3,
+323000_675000,"Crewe Road South, Davidson Road",False,5,fewer than 3,1.0,0 to 3,
+323000_675500,Ferry Road,False,8,fewer than 3,1.6,0 to 4,21900.0
+323000_676000,"Pilton Avenue, Pilton Drive",False,3,fewer than 3,0.6,fewer than 3,
+323000_676500,"West Granton Road, Boswall Parkway",False,8,4,1.6,0 to 4,
+323000_677000,"West Harbour Road, Kingsburgh Crescent",False,4,fewer than 3,0.8,0 to 3,
+323000_677500,"Merlin Crescent, Merlin Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+323500_667000,Swanston Road,False,fewer than 3,fewer than 3,,fewer than 3,
+323500_667500,"The City of Edinburgh Bypass, Swanston Road",False,fewer than 3,fewer than 3,,fewer than 3,91900.0
+323500_668000,"Tryst Park, Hainburn Park",False,fewer than 3,fewer than 3,,fewer than 3,91800.0
+323500_668500,"Oxgangs Road, Oxgangs Road North",False,5,fewer than 3,1.0,0 to 3,
+323500_669000,"Oxgangs Avenue, Oxgangs Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+323500_669500,"Greenbank Road, Littlejohn Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+323500_670000,"Greenbank Lane, Greenbank Road",False,3,3,0.6,fewer than 3,
+323500_670500,"Craighouse Gardens, Craighouse Road",False,fewer than 3,fewer than 3,,fewer than 3,
+323500_671000,"Myreside Road, Colinton Road",False,fewer than 3,fewer than 3,,fewer than 3,
+323500_671500,"Spylaw Road, Gillsland Road",False,8,fewer than 3,1.6,0 to 4,
+323500_672000,"West Bryson Road, Bryson Road",False,fewer than 3,fewer than 3,,fewer than 3,6300.0
+323500_672500,"Dalry Road, Dundee Street",True,14,6,2.8,0 to 6,6400.0
+323500_673000,Haymarket Terrace,False,3,fewer than 3,0.6,fewer than 3,2300.0
+323500_673500,"Belford Road, Douglas Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+323500_674000,"Queensferry Road, Orchard Brae",False,4,fewer than 3,0.8,0 to 3,12900.0
+323500_674500,"Comely Bank, Learmonth Avenue",False,9,fewer than 3,1.8,0 to 4,
+323500_675000,"East Fettes Avenue, Carrington Road",False,3,fewer than 3,0.6,fewer than 3,
+323500_675500,"Ferry Road, East Fettes Avenue",False,5,fewer than 3,1.0,0 to 3,17000.0
+323500_676000,"Boswall Terrace, Pilton Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+323500_676500,"Boswall Parkway, Boswall Loan",False,6,fewer than 3,1.2,0 to 3,5300.0
+323500_677000,"Lochinvar Drive, Custom House Place",False,4,fewer than 3,0.8,0 to 3,11900.0
+323500_677500,"Hesperus Broadway, Heron Place",False,fewer than 3,fewer than 3,,fewer than 3,
+324000_667000,Swanston Road,False,fewer than 3,fewer than 3,,fewer than 3,
+324000_667500,The City of Edinburgh Bypass,False,3,fewer than 3,0.6,fewer than 3,91900.0
+324000_668000,"Swanston Avenue, Oxgangs Road",False,fewer than 3,fewer than 3,,fewer than 3,
+324000_668500,"Camus Avenue, Pentland View",False,fewer than 3,fewer than 3,,fewer than 3,
+324000_669000,"Comiston Springs Avenue, Comiston View",False,3,fewer than 3,0.6,fewer than 3,21400.0
+324000_669500,"Braid Road, Comiston Road",False,fewer than 3,fewer than 3,,fewer than 3,18600.0
+324000_670000,"Comiston Road, Braid Road",False,6,3,1.2,0 to 3,11600.0
+324000_670500,"Belhaven Terrace, Comiston Road",False,3,fewer than 3,0.6,fewer than 3,11600.0
+324000_671000,"Tipperlinn Road, Morningside Park",False,fewer than 3,fewer than 3,,fewer than 3,
+324000_671500,"Morningside Road, Bruntsfield Place",False,7,4,1.4,0 to 4,11600.0
+324000_672000,"Polwarth Crescent, Merchiston Place",False,5,fewer than 3,1.0,0 to 3,11400.0
+324000_672500,"Dundee Street, Drysdale Road",True,20,5,4.0,1 to 7,
+324000_673000,"West Maitland Street, Dalry Road",True,21,9,4.2,1 to 8,3300.0
+324000_673500,"Queensferry Street, Drumsheugh Gardens",False,10,5,2.0,0 to 5,10400.0
+324000_674000,"Dean Park Crescent, Queensferry Road",False,3,fewer than 3,0.6,fewer than 3,12900.0
+324000_674500,"Arboretum Avenue, Comely Bank Terrace",False,3,fewer than 3,0.6,fewer than 3,
+324000_675000,"Arboretum Place, Inverleith Place",False,4,fewer than 3,0.8,0 to 3,
+324000_675500,"Ferry Road, Boswall Drive",False,6,fewer than 3,1.2,0 to 3,14900.0
+324000_676000,"Granton Road, Wardie Road",False,fewer than 3,fewer than 3,,fewer than 3,5500.0
+324000_676500,"Granton Road, Boswall Road",False,fewer than 3,fewer than 3,,fewer than 3,6200.0
+324000_677000,"Lower Granton Road, Boswall Road",False,fewer than 3,fewer than 3,,fewer than 3,14400.0
+324500_667000,Biggar Road,False,3,fewer than 3,0.6,fewer than 3,23200.0
+324500_667500,"The City of Edinburgh Bypass, Biggar Road",False,6,fewer than 3,1.2,0 to 3,63800.0
+324500_668000,"Oxgangs Road, Biggar Road",False,3,fewer than 3,0.6,fewer than 3,21400.0
+324500_668500,"Comiston Road, Waterfield Road",False,4,fewer than 3,0.8,0 to 3,21500.0
+324500_669000,"Buckstone Crescent, Buckstone Drive",False,fewer than 3,fewer than 3,,fewer than 3,21400.0
+324500_669500,"Braid Hills Approach, Braid Mount",False,fewer than 3,fewer than 3,,fewer than 3,
+324500_670000,"Hermitage Drive, Braid Farm Road",False,fewer than 3,fewer than 3,,fewer than 3,
+324500_670500,"Cluny Gardens, Braid Avenue",False,fewer than 3,fewer than 3,,fewer than 3,11600.0
+324500_671000,Morningside Road,False,8,3,1.6,0 to 4,11600.0
+324500_671500,"Church Hill Place, Morningside Road",False,4,fewer than 3,0.8,0 to 3,11600.0
+324500_672000,"Bruntsfield Place, Bruntsfield Terrace",False,7,3,1.4,0 to 4,11600.0
+324500_672500,"Home Street, Bruntsfield Place",True,20,9,4.0,1 to 7,13100.0
+324500_673000,"Lothian Road, West Approach Road",True,37,4,7.4,2 to 12,18500.0
+324500_673500,"Princes Street, Queensferry Street",True,37,12,7.4,3 to 12,11900.0
+324500_674000,"Queen Street, Gloucester Street",True,12,3,2.4,0 to 5,
+324500_674500,"Saunders Street, Hamilton Place",False,6,fewer than 3,1.2,0 to 3,
+324500_675000,"Eildon Street, Inverleith Terrace",False,3,fewer than 3,0.6,fewer than 3,
+324500_675500,"Inverleith Place, Inverleith Row",False,3,fewer than 3,0.6,fewer than 3,
+324500_676000,"Ferry Road, Inverleith Row",False,8,4,1.6,0 to 4,16000.0
+324500_676500,"Trinity Road, Lennox Row",False,fewer than 3,fewer than 3,,fewer than 3,14400.0
+324500_677000,"Lower Granton Road, Trinity Crescent",False,fewer than 3,fewer than 3,,fewer than 3,14500.0
+325000_667000,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,78300.0
+325000_667500,"Winton Loan, Winton Drive",False,fewer than 3,fewer than 3,,fewer than 3,78300.0
+325000_668000,"Frogston Terrace, Margaret Rose Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+325000_668500,"Buckstone Loan East, Buckstone Road",False,fewer than 3,fewer than 3,,fewer than 3,
+325000_669000,"Buckstone Crescent, Buckstone Hill",False,fewer than 3,fewer than 3,,fewer than 3,
+325000_669500,Braid Hills Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+325000_670000,"Braid Hills Drive, Hermitage Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+325000_670500,"Cluny Gardens, Midmar Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+325000_671000,"South Oswald Road, Canaan Lane",False,fewer than 3,fewer than 3,,fewer than 3,
+325000_671500,"Whitehouse Loan, Strathearn Place",False,3,fewer than 3,0.6,fewer than 3,
+325000_672000,"Marchmont Road, Thirlestane Road",False,6,3,1.2,0 to 3,
+325000_672500,"Melville Drive, Brougham Place",False,4,fewer than 3,0.8,0 to 3,13000.0
+325000_673000,"West Port, Grassmarket",True,13,fewer than 3,2.6,0 to 5,
+325000_673500,"Princes Street, The Mound",True,30,8,6.0,2 to 10,
+325000_674000,"George Street, Hanover Street",True,23,7,4.6,1 to 8,
+325000_674500,"Cumberland Street, Drummond Place",True,12,5,2.4,0 to 5,
+325000_675000,"Broughton Road, Canon Lane",False,9,fewer than 3,1.8,0 to 4,
+325000_675500,"Warriston Road, Easter Warriston",False,fewer than 3,fewer than 3,,fewer than 3,
+325000_676000,"Ferry Road, Craighall Road",False,fewer than 3,fewer than 3,,fewer than 3,16000.0
+325000_676500,"Craighall Road, East Trinity Road",False,fewer than 3,fewer than 3,,fewer than 3,14400.0
+325000_677000,"Starbank Road, Pier Place",False,6,3,1.2,fewer than 3,14500.0
+325500_667000,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,78300.0
+325500_667500,"Frogston Road West, Queen Margaret Close",False,fewer than 3,fewer than 3,,fewer than 3,
+325500_668000,"Mounthooly Loan, Queen Margaret Close",False,fewer than 3,fewer than 3,,fewer than 3,
+325500_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+325500_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+325500_669500,Braid Hills Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+325500_670500,"Observatory Road, Charterhall Road",False,fewer than 3,fewer than 3,,fewer than 3,
+325500_671000,"Blackford Avenue, Kilgraston Road",False,3,fewer than 3,0.6,fewer than 3,
+325500_671500,"Grange Loan, Beaufort Road",False,10,fewer than 3,2.0,0 to 5,
+325500_672000,"Marchmont Crescent, Sciennes Road",False,fewer than 3,fewer than 3,,fewer than 3,10700.0
+325500_672500,"George Square Lane, George Square",False,fewer than 3,fewer than 3,,fewer than 3,10700.0
+325500_673000,"Chambers Street, Candlemaker Row",True,27,9,5.4,1 to 9,8300.0
+325500_673500,"Princes Street, South Bridge",True,41,17,8.2,3 to 12,8300.0
+325500_674000,"Broughton Street, Leith Street",True,33,14,6.6,2 to 11,5700.0
+325500_674500,"Broughton Street, Drummond Place",False,10,fewer than 3,2.0,0 to 5,
+325500_675000,"Broughton Road, Beaverbank Place",False,4,fewer than 3,0.8,0 to 3,
+325500_675500,"Bonnyhaugh, Redbraes Place",False,fewer than 3,fewer than 3,,fewer than 3,
+325500_676000,"Ferry Road, Gosford Place",False,8,3,1.6,0 to 4,16000.0
+325500_676500,"Newhaven Road, Nichollfield",False,fewer than 3,fewer than 3,,fewer than 3,9400.0
+325500_677000,"Melrose Drive, Great Michael Rise",False,4,3,0.8,0 to 3,14100.0
+325500_677500,"Western Harbour Breakwater, Western Harbour Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_667000,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,78300.0
+326000_667500,"Frogston Road East, Frogston Brae",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_668000,"Mortonhall Gate, Frogston Road East",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_668500,"Liberton Drive, Stanedykehead",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_669000,"Liberton Drive, Stanedykehead",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_669500,"Braid Hills Drive, Liberton Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_670000,"Blackford Glen Road, Max Born Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_670500,"Blackford Avenue, Eva Place",False,3,3,0.6,fewer than 3,
+326000_671000,"West Savile Terrace, Relugas Road",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_671500,"Fountainhall Road, Grange Loan",False,3,fewer than 3,0.6,fewer than 3,
+326000_672000,"Grange Road, South Clerk Street",True,12,3,2.4,0 to 5,13200.0
+326000_672500,"Clerk Street, Bernard Terrace",True,25,10,5.0,1 to 9,9200.0
+326000_673000,"Nicolson Street, West Richmond Street",True,27,8,5.4,1 to 9,8300.0
+326000_673500,"Cowgate, Calton Road",True,14,4,2.8,0 to 6,5100.0
+326000_674000,"Leith Walk, London Road",False,7,3,1.4,0 to 4,5500.0
+326000_674500,"Leith Walk, London Road",True,12,fewer than 3,2.4,0 to 5,5900.0
+326000_675000,"Dryden Street, Pilrig Street",False,4,fewer than 3,0.8,0 to 3,5800.0
+326000_675500,"Broughton Road, Pilrig Street",False,7,3,1.4,0 to 4,
+326000_676000,"Ferry Road, South Fort Street",False,8,fewer than 3,1.6,0 to 4,16000.0
+326000_676500,"Lindsay Road, North Leith Sands",False,10,3,2.0,0 to 5,9900.0
+326000_677000,"Sandpiper Drive, Ocean Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+326000_677500,"Western Harbour Drive, Western Harbour View",False,fewer than 3,fewer than 3,,fewer than 3,
+326500_666500,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,78300.0
+326500_667000,The City of Edinburgh Bypass,False,3,fewer than 3,0.6,fewer than 3,78300.0
+326500_667500,"Broomhills Road, Dunnikier Way",False,fewer than 3,fewer than 3,,fewer than 3,
+326500_668000,"Frogston Road East, Howden Hall Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+326500_668500,"Netherbank, Stanedykehead",False,fewer than 3,fewer than 3,,fewer than 3,
+326500_669000,"Liberton Drive, Stanedykehead",False,fewer than 3,fewer than 3,,fewer than 3,
+326500_669500,"Clackmae Road, Leadervale Road",False,fewer than 3,fewer than 3,,fewer than 3,
+326500_670000,"Blackford Glen Road, Max Born Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+326500_670500,"Mayfield Road, West Mains Road",False,6,fewer than 3,1.2,0 to 3,
+326500_671000,"Mayfield Road, West Savile Terrace",False,9,3,1.8,0 to 4,12500.0
+326500_671500,"Minto Street, Fountainhall Road",False,9,fewer than 3,1.8,0 to 4,12500.0
+326500_672000,"Blacket Avenue, Dalkeith Road",True,16,fewer than 3,3.2,0 to 6,16600.0
+326500_672500,"Holyrood Park Road, St Leonard's Street",False,6,4,1.2,0 to 3,
+326500_673000,"Queen's Drive, Dumbiedykes Road",False,3,fewer than 3,0.6,fewer than 3,
+326500_673500,"Horse Wynd, Queen's Drive",False,10,4,2.0,0 to 4,
+326500_674000,"London Road, Regent Road",True,16,6,3.2,0 to 6,6600.0
+326500_674500,"Easter Road, Albert Street",True,11,5,2.2,0 to 5,
+326500_675000,"Leith Walk, Albert Street",True,15,3,3.0,0 to 6,5900.0
+326500_675500,Great Junction Street,False,3,fewer than 3,0.6,fewer than 3,8100.0
+326500_676000,"Great Junction Street, Henderson Street",True,17,7,3.4,0 to 7,13100.0
+326500_676500,"Commercial Street, Geissler Drive",False,7,fewer than 3,1.4,0 to 4,15300.0
+326500_677000,Ocean Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+326500_677500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+327000_666500,"The City of Edinburgh Bypass, Straiton Road",False,5,fewer than 3,1.0,0 to 3,64200.0
+327000_667000,"Burdiehouse Road, Old Burdiehouse Road",False,fewer than 3,fewer than 3,,fewer than 3,13500.0
+327000_667500,"Bowbridge Crescent, Burdiehouse Road",False,3,fewer than 3,0.6,fewer than 3,13500.0
+327000_668000,"Frogston Road East, Howden Hall Road",False,3,fewer than 3,0.6,fewer than 3,13500.0
+327000_668500,"Howden Hall Road, Liberton Gardens",False,4,fewer than 3,0.8,0 to 3,14600.0
+327000_669000,"Liberton Brae, Liberton Gardens",False,3,fewer than 3,0.6,fewer than 3,14900.0
+327000_669500,"Liberton Brae, Orchardhead Road",False,fewer than 3,fewer than 3,,fewer than 3,14900.0
+327000_670000,"Liberton Road, Kirk Brae",False,7,fewer than 3,1.4,0 to 4,14500.0
+327000_670500,"Liberton Road, Gilmerton Road",True,14,5,2.8,0 to 6,11400.0
+327000_671000,"Craigmillar Park, Lady Road",True,16,5,3.2,0 to 6,14100.0
+327000_671500,"Dalkeith Road, East Mayfield",False,10,3,2.0,0 to 4,18300.0
+327000_672000,"Priestfield Road, Old Church Lane",False,fewer than 3,fewer than 3,,fewer than 3,18300.0
+327000_672500,Queen's Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+327000_673500,Queen's Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+327000_674000,"London Road, Montrose Terrace",True,18,5,3.6,1 to 7,11800.0
+327000_674500,"Albion Gardens, Albion Road",False,3,fewer than 3,0.6,fewer than 3,
+327000_675000,"Dalmeny Street, Easter Road",True,12,4,2.4,0 to 5,
+327000_675500,"Duke Street, Lochend Road",True,16,6,3.2,0 to 6,
+327000_676000,"Constitution Street, Bernard Street",False,9,4,1.8,0 to 4,15700.0
+327000_676500,"Constitution Place, Constitution Street",False,3,3,0.6,fewer than 3,15700.0
+327000_677000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+327500_666500,"The City of Edinburgh Bypass, Lang Loan",False,3,fewer than 3,0.6,fewer than 3,74300.0
+327500_667000,"Clippens Drive, Adit Place",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_667500,"Southhouse Broadway, Burdiehouse Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_668000,"Captain's Road, Captain's Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_668500,"Gracemount Drive, Gracemount House Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_669000,"Malbet Park, Lasswade Road",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_669500,"Mount Vernon Road, Claverhouse Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_670000,"Walter Scott Avenue, Gilmerton Road",False,fewer than 3,fewer than 3,,fewer than 3,9200.0
+327500_670500,"Glenallan Drive, Dinmont Drive",False,fewer than 3,fewer than 3,,fewer than 3,13100.0
+327500_671000,Old Dalkeith Road,False,3,fewer than 3,0.6,fewer than 3,13500.0
+327500_671500,"Prestonfield Avenue, Priestfield Road",False,fewer than 3,fewer than 3,,fewer than 3,14200.0
+327500_672000,"Old Church Lane, Priestfield Road",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_672500,"Queen's Drive, Old Church Lane",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_673000,Queen's Drive,False,fewer than 3,fewer than 3,,fewer than 3,
+327500_673500,"Queen's Drive, Duke's Walk",False,fewer than 3,fewer than 3,,fewer than 3,
+327500_674000,"London Road, Marionville Road",False,11,6,2.2,0 to 5,11800.0
+327500_674500,"Sleigh Drive, Lochend Road South",False,5,fewer than 3,1.0,0 to 3,
+327500_675000,"Lochend Road, Lochend Avenue",False,4,fewer than 3,0.8,0 to 3,
+327500_675500,"Links Gardens Lane, Prospect Bank Road",False,3,fewer than 3,0.6,fewer than 3,
+327500_676000,"Salamander Street, Elbe Street",False,9,3,1.8,0 to 4,15700.0
+327500_676500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+327500_677000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+328000_666500,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,60600.0
+328000_667000,"Lang Loan, Eliza Wigham Bow",False,fewer than 3,fewer than 3,,fewer than 3,
+328000_667500,"The Murrays, The Murrays Brae",False,fewer than 3,fewer than 3,,fewer than 3,
+328000_668000,"Captain's Road, Lasswade Road",False,5,4,1.0,0 to 3,
+328000_668500,"Gilmerton Dykes Street, Lasswade Road",False,3,fewer than 3,0.6,fewer than 3,
+328000_669000,"Guardwell Crescent, Ellen's Glen Road",False,fewer than 3,fewer than 3,,fewer than 3,9200.0
+328000_669500,"Gilmerton Road, Mount Vernon Road",False,7,fewer than 3,1.4,0 to 3,9200.0
+328000_670000,Kingston Avenue,False,3,fewer than 3,0.6,fewer than 3,13000.0
+328000_670500,"Dinmont Drive, Old Dalkeith Road",False,3,fewer than 3,0.6,fewer than 3,13100.0
+328000_671000,Craigmillar Castle Gardens,False,fewer than 3,fewer than 3,,fewer than 3,
+328000_671500,"Peffermill Road, Kings Haugh",False,5,fewer than 3,1.0,0 to 3,14200.0
+328000_672000,Duddingston Road West,False,fewer than 3,fewer than 3,,fewer than 3,
+328000_672500,"Old Church Lane, Queen's Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+328000_673000,"Queen's Drive, Ulster Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+328000_673500,"Queen's Drive, Willowbrae Avenue",False,fewer than 3,fewer than 3,,fewer than 3,11800.0
+328000_674000,"London Road, Restalrig Road South",True,12,4,2.4,0 to 5,12200.0
+328000_674500,"Sleigh Drive, Restalrig Road South",False,11,4,2.2,0 to 5,
+328000_675000,"Restalrig Crescent, Restalrig Road South",False,3,fewer than 3,0.6,fewer than 3,
+328000_675500,Seafield Road,False,5,fewer than 3,1.0,0 to 3,19500.0
+328000_676000,"Marine Esplanade, Albert Road",False,fewer than 3,fewer than 3,,fewer than 3,15700.0
+328000_676500,"Marine Esplanade, Albert Road",False,fewer than 3,fewer than 3,,fewer than 3,
+328500_666500,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,60700.0
+328500_667000,"The City of Edinburgh Bypass, Lang Loan",False,fewer than 3,fewer than 3,,fewer than 3,60600.0
+328500_667500,"Lasswade Road, Bullfinch Way",False,5,fewer than 3,1.0,0 to 3,
+328500_668000,"Gilmerton Dykes Street, Hyvot Mill Drive",False,8,5,1.6,0 to 4,
+328500_668500,"Gilmerton Dykes Drive, Hyvot Loan",False,fewer than 3,fewer than 3,,fewer than 3,7800.0
+328500_669000,"Gilmerton Road, Guardwell Crescent",False,8,5,1.6,0 to 4,8800.0
+328500_669500,"Moredunvale Road, Moredunvale Place",False,fewer than 3,fewer than 3,,fewer than 3,
+328500_670000,"Old Dalkeith Road, Craigmillar Castle Road",False,7,fewer than 3,1.4,0 to 3,13100.0
+328500_670500,Craigmillar Castle Road,False,fewer than 3,fewer than 3,,fewer than 3,
+328500_671000,"Craigmillar Castle Road, Craigmillar Castle Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+328500_671500,"Niddrie Mains Road, Peffermill Road",False,7,fewer than 3,1.4,0 to 4,14200.0
+328500_672000,"Duddingston Road West, North Cairntow",False,fewer than 3,fewer than 3,,fewer than 3,
+328500_672500,Duddingston Road West,False,5,fewer than 3,1.0,0 to 3,
+328500_673000,"Meadowfield Drive, Lady Nairne Crescent",False,fewer than 3,fewer than 3,,fewer than 3,12700.0
+328500_673500,"Willowbrae Road, Northfield Crescent",False,4,fewer than 3,0.8,0 to 3,12100.0
+328500_674000,"Portobello Road, Northfield Broadway",False,9,fewer than 3,1.8,0 to 4,13600.0
+328500_674500,"Craigentinny Road, Findlay Gardens",False,4,fewer than 3,0.8,0 to 3,
+328500_675000,"Craigentinny Avenue North, Findlay Gardens",False,fewer than 3,fewer than 3,,fewer than 3,
+328500_675500,"Seafield Road, Marine Esplanade",False,fewer than 3,fewer than 3,,fewer than 3,19500.0
+328500_676000,Marine Esplanade,False,fewer than 3,fewer than 3,,fewer than 3,
+329000_667000,"Lasswade Road, The City of Edinburgh Bypass",False,4,fewer than 3,0.8,fewer than 3,60600.0
+329000_667500,"Gilmerton Station Road, Brocken Brigg Parkway",False,fewer than 3,fewer than 3,,fewer than 3,
+329000_668000,"Brocken Brigg Road, Ravenscroft Street",False,fewer than 3,fewer than 3,,fewer than 3,
+329000_668500,"Drum Street, Ferniehill Drive",True,13,4,2.6,0 to 5,8400.0
+329000_669000,"Moredun Park View, Ferniehill Road",False,fewer than 3,fewer than 3,,fewer than 3,
+329000_669500,"Old Dalkeith Road, Fernieside Drive",False,3,fewer than 3,0.6,fewer than 3,16600.0
+329000_670000,"Little France Drive, Old Dalkeith Road",False,5,fewer than 3,1.0,0 to 3,15500.0
+329000_670500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+329000_671000,"Craigmillar Castle Avenue, Greendykes Road",False,fewer than 3,fewer than 3,,fewer than 3,
+329000_671500,"Niddrie Mains Road, Seacole Square",False,7,fewer than 3,1.4,0 to 4,14200.0
+329000_672000,"Cavalry Park Drive, Peffer Place",False,fewer than 3,fewer than 3,,fewer than 3,
+329000_672500,"Milton Road West, Duddingston Road West",False,3,fewer than 3,0.6,fewer than 3,12700.0
+329000_673000,"Willowbrae Road, Duddingston Road",False,7,3,1.4,0 to 4,12700.0
+329000_673500,"Northfield Broadway, Mountcastle Drive North",False,fewer than 3,fewer than 3,,fewer than 3,
+329000_674000,"Portobello Road, Craigentinny Avenue",False,6,fewer than 3,1.2,0 to 3,13600.0
+329000_674500,"Craigentinny Avenue, Craigentinny Road",False,3,fewer than 3,0.6,fewer than 3,
+329000_675000,"Seafield Way, Nantwich Drive",False,fewer than 3,fewer than 3,,fewer than 3,19500.0
+329000_675500,"Seafield Road, Seafield Road East",False,fewer than 3,fewer than 3,,fewer than 3,19500.0
+329500_667000,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,60700.0
+329500_667500,"The City of Edinburgh Bypass, Gilmerton Station Road",False,3,fewer than 3,0.6,fewer than 3,60600.0
+329500_668000,"Drum Street, Carter Drive",False,4,fewer than 3,0.8,0 to 3,8100.0
+329500_668500,"Candlemaker's Park, Edwards Wynd",False,fewer than 3,fewer than 3,,fewer than 3,8700.0
+329500_669000,"Ferniehill Road, Old Dalkeith Road",False,10,3,2.0,0 to 4,16600.0
+329500_669500,"Tweedsmuir Drive, Old Dalkeith Road",False,fewer than 3,fewer than 3,,fewer than 3,16600.0
+329500_670000,"Little France Road, Pringle Drive",False,fewer than 3,fewer than 3,,fewer than 3,
+329500_670500,"Pringle Drive, Knight Crescent",False,fewer than 3,fewer than 3,,fewer than 3,
+329500_671000,"Greendykes Road, Capella Gardens",False,5,fewer than 3,1.0,0 to 3,
+329500_671500,"Bluebell Terrace, Cakemuir Grove",False,6,fewer than 3,1.2,0 to 3,14200.0
+329500_672000,"Duddingston Row, Bingham Way",False,fewer than 3,fewer than 3,,fewer than 3,
+329500_672500,"Milton Road West, Duddingston Row",False,6,fewer than 3,1.2,0 to 3,12700.0
+329500_673000,"Duddingston Road, Durham Terrace",False,fewer than 3,fewer than 3,,fewer than 3,
+329500_673500,"Mountcastle Crescent, Mountcastle Drive North",False,fewer than 3,fewer than 3,,fewer than 3,26500.0
+329500_674000,"Sir Harry Lauder Road, Portobello Road",False,8,3,1.6,0 to 4,20100.0
+329500_674500,"Seafield Road East, Wakefield Avenue",False,fewer than 3,fewer than 3,,fewer than 3,20200.0
+329500_675000,"Seafield Road East, Seafield Way",False,fewer than 3,fewer than 3,,fewer than 3,19500.0
+330000_667500,The City of Edinburgh Bypass,False,7,3,1.4,0 to 3,58300.0
+330000_668000,Gilmerton Road,False,fewer than 3,fewer than 3,,fewer than 3,7900.0
+330000_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+330000_669000,"Old Dalkeith Road, The Wisp",False,fewer than 3,fewer than 3,,fewer than 3,16600.0
+330000_669500,"The Wisp, Stewart Grove",False,fewer than 3,fewer than 3,,fewer than 3,
+330000_670000,The Wisp,False,fewer than 3,fewer than 3,,fewer than 3,
+330000_670500,"Milligan Drive, Milligan Road",False,fewer than 3,fewer than 3,,fewer than 3,
+330000_671000,"Niddrie House Drive, Niddrie House Avenue",False,fewer than 3,fewer than 3,,fewer than 3,
+330000_671500,"Duddingston Park South, Niddrie Mains Road",True,14,5,2.8,0 to 6,13600.0
+330000_672000,"Duddingston Park South, Bingham Crescent",False,fewer than 3,fewer than 3,,fewer than 3,14500.0
+330000_672500,"Milton Road West, Mountcastle Drive South",False,9,fewer than 3,1.8,0 to 4,10100.0
+330000_673000,"Duddingston Park, Park Avenue",False,fewer than 3,fewer than 3,,fewer than 3,7700.0
+330000_673500,"Portobello High Street, Sir Harry Lauder Road",False,9,fewer than 3,1.8,0 to 4,21000.0
+330000_674000,"Portobello High Street, Westbank Street",False,9,5,1.8,0 to 4,26900.0
+330000_674500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+330500_667500,"The City of Edinburgh Bypass, Gilmerton Road",False,fewer than 3,fewer than 3,,fewer than 3,35900.0
+330500_668000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+330500_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+330500_669000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+330500_670500,"Milligan Drive, Kane Wynd",False,fewer than 3,fewer than 3,,fewer than 3,
+330500_671000,"The Wisp, Lawhouse Toll",False,fewer than 3,fewer than 3,,fewer than 3,7100.0
+330500_671500,"Newcraighall Road, Blackchapel Close",False,fewer than 3,fewer than 3,,fewer than 3,12400.0
+330500_672000,"Vexhim Park, The Jewel",False,fewer than 3,fewer than 3,,fewer than 3,
+330500_672500,"Milton Road, Magdalene Drive",False,3,fewer than 3,0.6,fewer than 3,11400.0
+330500_673000,"Sir Harry Lauder Road, Stanley Street",False,fewer than 3,fewer than 3,,fewer than 3,20700.0
+330500_673500,"Bellfield Street, Portobello High Street",False,4,fewer than 3,0.8,0 to 3,20700.0
+330500_674000,"Wilson's Park, Beach Lane",False,fewer than 3,fewer than 3,,fewer than 3,
+331000_667500,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,48800.0
+331000_668000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+331000_668500,No street name,False,fewer than 3,fewer than 3,,fewer than 3,
+331000_671000,"Whitehill Road, Oversman Road",False,fewer than 3,fewer than 3,,fewer than 3,
+331000_671500,Newcraighall Road,False,8,4,1.6,0 to 4,16300.0
+331000_672000,"The Jewel, Redsman Drive",False,4,fewer than 3,0.8,fewer than 3,34800.0
+331000_672500,"Milton Road, Milton Link",False,8,4,1.6,0 to 4,19900.0
+331000_673000,"Brunstane Road, Sir Harry Lauder Road",False,fewer than 3,fewer than 3,,fewer than 3,20700.0
+331000_673500,"Abercorn Terrace, John Street",False,3,fewer than 3,0.6,fewer than 3,
+331500_667500,The City of Edinburgh Bypass,False,5,fewer than 3,1.0,fewer than 3,48800.0
+331500_668000,The City of Edinburgh Bypass,False,fewer than 3,fewer than 3,,fewer than 3,49000.0
+331500_671000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,45300.0
+331500_671500,Newcraighall Road,False,5,fewer than 3,1.0,0 to 3,20300.0
+331500_672000,"Gilberstoun, Gilberstoun Loan",False,fewer than 3,fewer than 3,,fewer than 3,
+331500_672500,"Milton Road East, Daiches Braes",False,fewer than 3,fewer than 3,,fewer than 3,5600.0
+331500_673000,"Coillesdene Avenue, Milton Road East",False,fewer than 3,fewer than 3,,fewer than 3,5600.0
+331500_673500,Joppa Park,False,fewer than 3,fewer than 3,,fewer than 3,
+332000_671000,No street name,False,fewer than 3,fewer than 3,,fewer than 3,45300.0
+332000_671500,"Maingait Medway, Newcraighall Road",False,4,fewer than 3,0.8,0 to 3,9700.0
+332000_672000,"Newcraighall Road, Benhar Road",False,fewer than 3,fewer than 3,,fewer than 3,9700.0
+332000_672500,Milton Road East,False,fewer than 3,fewer than 3,,fewer than 3,
+332000_673000,"Coillesdene Avenue, Milton Road East",False,4,fewer than 3,0.8,0 to 3,7300.0
+332500_673000,"Brunstane Mill Road, Milton Road East",False,fewer than 3,fewer than 3,,fewer than 3,13600.0
