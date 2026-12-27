@@ -63,7 +63,7 @@ def draw_map(squares):
         layers=[layer],
         # Scrolling the page must not zoom the map. The + and - buttons still work
         views=[pdk.View("MapView", controller={"scrollZoom": False})],
-        initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.25, zoom=10.3),
+        initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.25, zoom=10.1),
         map_style="light",
         tooltip={
             "text": "{streets}\nCrashes in 5 years: {crashes}",
