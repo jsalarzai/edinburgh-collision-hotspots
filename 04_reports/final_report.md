@@ -24,7 +24,7 @@ We started with a simple question: can past collisions tell us where future coll
 
 > Can road, traffic and past collision data predict where Edinburgh's collisions will concentrate next year better than ranking places by past counts?
 
-The short answer is that we found no clear improvement. In a final test on 2025, our final model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length. An even simpler rule, looking only at motorways and A roads, found 42.1% with about the same length of road.
+The short answer is that we found no clear improvement. In a final test on 2025, our final model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length. An even simpler rule, looking only at motorways and A roads, found 42.1% with about the same length of road. A smaller test on new data, from January to June 2026, gave the same answers.
 
 ### Who this can help
 

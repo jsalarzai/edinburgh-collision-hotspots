@@ -17,7 +17,7 @@
 | 2. Background | What did other studies find, and what is missing? | 600 | None | [Literature review](literature_review.md) |
 | 3. Data | What data did we use, and what are its problems? | 500 | Table of sources | [Data dictionary](data_dictionary.md) |
 | 4. Method | What did we do, and why? | 800 | Table of the test design | [Literature review](literature_review.md), section 8 |
-| 5. Results | What did we find? | 1,000 | Hotspot map, final test table, main roads table, table of areas | [Findings](findings_summary.md), [model results](model_results.md), [model card](model_card.md) |
+| 5. Results | What did we find? | 1,000 | Hotspot map, final test table, extra test table, main roads table, table of areas | [Findings](findings_summary.md), [model results](model_results.md), [model card](model_card.md) |
 | 6. Dashboard | How can someone use the results? | 300 | Picture of the dashboard | [Design](../03_dashboard/DESIGN.md), [user test](../03_dashboard/USER_TEST.md) |
 | 7. Discussion and limits | What do the results mean, and what can they not tell us? | 400 | None | "Limits" in each document |
 | 8. Ethics | Who could be harmed, and what did we do about it? | 300 | None | [Ethics note](ethics_note.md) |

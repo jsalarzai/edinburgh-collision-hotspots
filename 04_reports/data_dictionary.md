@@ -144,6 +144,10 @@ One row is one postcode in use in Edinburgh. 13,678 rows and 5 columns. Nothing 
 
 Each square takes the middle rank (median) of its postcodes. 312 of the 975 squares have no postcode.
 
+## 9. One more raw file: January to June 2026
+
+The extra test reads one more raw file, `dft-road-casualty-statistics-collision-provisional-2026.csv`, published on 26 November 2026. It has 239 crashes in Edinburgh from January to June 2026. The numbers are provisional. The file also has later months, but they are not complete, so we do not use them. This data is not in the tables above, and it is **never used to train a model**.
+
 ## Known problems
 
 **1. Crash records:** The data has only injury crashes that the police know about. Some crashes are never reported, so the real number is higher.

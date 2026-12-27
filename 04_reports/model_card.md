@@ -18,7 +18,7 @@
 | Data | 2021 to 2024 | Learned from 2022 to 2024, using earlier years as clues |
 | Collisions found in 2025 | 160 of 469 (34.1%) | 160 of 469 (34.1%) |
 
-"Found" means inside the highest squares that together hold 10% of the road length. Choosing roads by chance would find about 10%. Looking at all motorways and A roads, which are 9.9% of the road length, would find 42.1%, more than both methods. The [model results](model_results.md) explain the tests.
+"Found" means inside the highest squares that together hold 10% of the road length. Choosing roads by chance would find about 10%. Looking at all motorways and A roads, which are 9.9% of the road length, would find 42.1%, more than both methods. In an extra test on January to June 2026, the average found 29.3% of 239 collisions, the model 26.4% and the main roads 39.7%. The [model results](model_results.md) explain the tests.
 
 ## What the model relies on
 

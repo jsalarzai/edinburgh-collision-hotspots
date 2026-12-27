@@ -50,7 +50,7 @@ The last step works like an exam with new questions. A method that is tested on 
 
 *Share of each year's collisions found in 10% of the road length. Choosing roads by chance would find about 10%.*
 
-**4. Machine learning did not beat the average.** Three models were compared on 2023 and 2024. The best one, a count regression, was chosen before the 2025 result was opened. In the final test, the model and the average each found 160 of 469 collisions. The difference was 0 points, with a 95% range from -4.1 to 3.7.
+**4. Machine learning did not beat the average.** Three models were compared on 2023 and 2024. The best one, a count regression, was chosen before the 2025 result was opened. In the final test, the model and the average each found 160 of 469 collisions. The difference was 0 points, with a 95% range from -4.1 to 3.7. An extra test on January to June 2026 gave the same answer: the average found 70 of 239 collisions, and the model found 63.
 
 **5. No clear effect of rain was found.** Wet hours had about 9% more collisions than dry hours. But afternoons have more collisions and also more wet hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
 

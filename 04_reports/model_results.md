@@ -1,10 +1,10 @@
 # Model results: can machine learning beat a simple average?
 
-**Status:** December 2026. The final test on 2025 was run once.
+**Status:** December 2026. The final test on 2025 was run once. An extra test on January to June 2026 was also run once.
 
 ## Answer
 
-**No clear improvement was found.** On 2025, the final model and the average of past years each found 160 of 469 collisions (34.1%) in 10% of the road length. The average is easier to explain, so it is the method we recommend. But a simpler rule, [looking only at the main roads](#a-simpler-rule-only-the-main-roads), found more collisions than both. The [model card](model_card.md) explains what the model relies on and where it is wrong.
+**No clear improvement was found.** On 2025, the final model and the average of past years each found 160 of 469 collisions (34.1%) in 10% of the road length. The average is easier to explain, so it is the method we recommend. But a simpler rule, [looking only at the main roads](#a-simpler-rule-only-the-main-roads), found more collisions than both. An [extra test](#extra-test-january-to-june-2026) on new data gave the same answers. The [model card](model_card.md) explains what the model relies on and where it is wrong.
 
 ## What was compared
 
@@ -88,7 +88,7 @@ This check was added after the final test. Motorways and A roads are 9.9% of the
 
 ## Extra test: January to June 2026
 
-**Status:** these rules were written before the test. The result is not known yet.
+**Status:** done. The rules were saved in Git (commit `c44fbe1`) before the test was run.
 
 The Department for Transport published the first six months of 2026 on 26 November 2026. The numbers are provisional, so they can still change. We had not used this data before, so it is a new test for the methods.
 
@@ -101,7 +101,20 @@ The Department for Transport published the first six months of 2026 on 26 Novemb
 5. Also report the share of collisions on main roads, with the same rule as before.
 6. Run the test once, and report the result even if we do not like it.
 
-This is a small test, with 239 collisions, so the ranges will be wide. It does not replace the final test on 2025.
+This is a small test, with 239 collisions, so the ranges are wide. It does not replace the final test on 2025.
+
+**The result**
+
+| Method | Collisions found | Share | 95% range |
+|---|---|---|---|
+| Last year's count | 61 of 239 | 25.5% | 17.7% to 33.6% |
+| **Average of past years** | 70 of 239 | 29.3% | 21.0% to 37.7% |
+| Count regression | 63 of 239 | 26.4% | 18.1% to 34.4% |
+| Model minus average | -7 | -2.9 points | -7.4 to 1.1 points |
+| All motorways and A roads | 95 of 239 | 39.7% | |
+
+**This shows** the same answers on data that we had never used. The range of the difference includes 0, so the model is not clearly better than the average. Main roads alone found more than both again.
+**This cannot show** that the average works worse now than in 2025. Its share is lower (29.3% against 34.1%), but the range is wide and includes 34.1%. The numbers are also provisional, and they cover only half a year.
 
 ## Record of the settings tried
 
@@ -115,7 +128,7 @@ All settings were tried on 2023 and 2024 only. These trial scores were not saved
 
 ## Limits
 
-- **2025 was not completely new.** The simple average had already been scored on 2025 before the models were built. The models' own 2025 results were not looked at until the final test.
+- **2025 was not completely new.** The simple average had already been scored on 2025 before the models were built. The models' own 2025 results were not looked at until the final test. The extra test on 2026 used completely new data and gave the same answer.
 - **Counts are not risk.** The score rewards finding places with many collisions, not places where each journey is dangerous.
 - **Squares mix main roads and quiet streets.** Ranking pieces of road, and not squares, is a possible next step.
 - **Traffic covers main roads only.** People walking are not counted at all.
