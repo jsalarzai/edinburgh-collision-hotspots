@@ -86,6 +86,23 @@ This check was added after the final test. Motorways and A roads are 9.9% of the
 **This shows** that whole squares are not the best way to use 10% of the road length, because each square mixes main roads with quiet streets. It does not change the comparison between the model and the average, because both used the same squares.
 **This cannot show** that a journey on a main road is more dangerous, because main roads carry much more traffic. It also does not say which main road to visit first.
 
+## Extra test: January to June 2026
+
+**Status:** these rules were written before the test. The result is not known yet.
+
+The Department for Transport published the first six months of 2026 on 26 November 2026. The numbers are provisional, so they can still change. We had not used this data before, so it is a new test for the methods.
+
+**The rules**
+
+1. Use only Edinburgh and only January to June. The file has later months too, but they are not complete.
+2. Change nothing in the methods. The average uses 2021 to 2025. The count regression keeps its settings and learns from 2022 to 2025.
+3. Use the same score: the share of the collisions in the highest squares that hold 10% of the road length.
+4. If the 95% range of "model minus average" includes 0, the model is not clearly better.
+5. Also report the share of collisions on main roads, with the same rule as before.
+6. Run the test once, and report the result even if we do not like it.
+
+This is a small test, with 239 collisions, so the ranges will be wide. It does not replace the final test on 2025.
+
 ## Record of the settings tried
 
 All settings were tried on 2023 and 2024 only. These trial scores were not saved as a table in the repository.

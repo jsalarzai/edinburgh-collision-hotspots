@@ -44,7 +44,7 @@ def average_nearby(squares, column, size=500):
     return pd.concat(nearby, axis=1).mean(axis=1).fillna(0)
 
 
-def build_features(squares, roads):
+def build_features(squares, roads, years=TARGET_YEARS):
     """Return one row for each square and target year."""
     main_roads = roads[roads["road_function"].isin(["Motorway", "A Road"])]
     main_road_m = build_grid(main_roads).set_index("square_id")["road_m"]
@@ -56,7 +56,7 @@ def build_features(squares, roads):
     traffic = pd.read_csv(TRAFFIC_PATH)
 
     tables = []
-    for target in TARGET_YEARS:
+    for target in years:
         # Use only the years before the target year
         past = [f"crashes_{year}" for year in range(FIRST_YEAR, target)]
         table = base.copy()
