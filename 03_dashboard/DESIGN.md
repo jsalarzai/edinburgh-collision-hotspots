@@ -1,6 +1,6 @@
 # Dashboard design
 
-**Status:** December 2026, first version, before building.
+**Status:** December 2026. The three pages are built. The next step is the [user test](USER_TEST.md).
 
 ## Who is it for?
 
@@ -27,7 +27,7 @@ The dashboard gives a starting list. A person checks each place and makes the de
 - Show traffic beside the count, and say when it is not known.
 - Write "fewer than 3" for very small numbers, so that no single person's crash can be seen.
 - Name streets, not neighbourhoods.
-- Always show this warning: "Recorded collisions only. Some are missing."
+- Always show this warning, in the side menu: "Recorded crashes only. Some are missing."
 - Never use the dashboard to decide where police patrol, or to say that a place is safe.
 
 ## How we will test it

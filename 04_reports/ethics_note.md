@@ -24,7 +24,7 @@ We need only location, date, time, severity and type of road user, plus road, tr
 
 ## 5. Transparency and explainability
 
-Beside every prediction, users must see the likely range, the years of data used, the traffic level where it is known, and this warning: "Recorded collisions only. Some are missing."
+Beside every prediction, users must see the likely range, the years of data used, the traffic level where it is known, and this warning: "Recorded crashes only. Some are missing." The [dashboard](../03_dashboard/DESIGN.md) does this.
 
 ## 6. Reliability and security
 

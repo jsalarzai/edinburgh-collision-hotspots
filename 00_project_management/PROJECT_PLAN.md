@@ -153,9 +153,9 @@ Stop here and make the work presentable before starting machine learning.
 
 ### Phase 8: Decision-support dashboard
 
-- [ ] Define the user and the decision: a road safety analyst choosing which places to review first
-- [ ] Build a hotspot map, time patterns, predictions with uncertainty, and a "how to read this" page
-- [ ] Label counts, predictions and risk clearly
+- [x] Define the user and the decision: a road safety analyst choosing which places to review first
+- [x] Build a hotspot map, time patterns, predictions with uncertainty, and a "how to read this" page
+- [x] Label counts, predictions and risk clearly
 - [ ] Ask two or three people to complete a short task, then fix what confused them
 
 **Skills:** Streamlit, interactive maps, usability testing
@@ -181,7 +181,7 @@ Stop here and make the work presentable before starting machine learning.
 | Find patterns by place and time | Phases 3 and 5 | Patterns by month, weekday, hour, road type and road user, with five findings. Hotspot maps, a density map, a check of three square sizes, and a model of rain and time |
 | Build and evaluate hotspot models | Phases 5 and 6 | Three baselines and three models compared, tested on new years and hidden places, with one final test on 2025 |
 | Predict risky driving behaviour | Discussed as a limit | Not covered: open data does not measure it |
-| Design and test a dashboard | Phase 8 | None yet |
+| Design and test a dashboard | Phase 8 | Working dashboard with three pages, a design page and automatic tests. The test with people is next |
 | Search literature and write reports | Phases 2 and 9 | Literature review of ten sources |
 | Use AI ethically and transparently | Phases 2 and 7 | Ethics note, model card, and a check of errors in more and less deprived areas |
 | Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page findings summary and two-page summary of the first complete version |
@@ -224,6 +224,7 @@ Stop here and make the work presentable before starting machine learning.
 | Use the count regression as the final model | As good as the tree models on new years, better in hidden places, and the easiest to explain. Chosen before opening 2025 | Agreed |
 | Explain the model with its own multipliers, not the SHAP package | For this type of model the result is the same, checked once with SHAP, and it needs no extra package | Agreed |
 | Use deprivation data only to check errors | The project is about places, not people, and a rank describes an area and not a person | Agreed |
+| Show "fewer than 3" for very small numbers in the dashboard | A single crash on a small street could point to one person | Agreed |
 | Keep personal characteristics out of predictions | The project is about places, not people | Agreed |
 
 ## 9. Reading

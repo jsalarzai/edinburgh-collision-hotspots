@@ -2,7 +2,7 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Three machine learning models have been tested, and the [model results](04_reports/model_results.md) are written up. A [model card](04_reports/model_card.md) explains what the model relies on and where it is wrong. The dashboard comes next. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Three machine learning models have been tested, and the [model results](04_reports/model_results.md) are written up. A [model card](04_reports/model_card.md) explains what the model relies on and where it is wrong. A small [dashboard](03_dashboard/DESIGN.md) shows the places, the likely ranges and the limits. Two or three people will try it next. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
 
 ## The problem
 
@@ -35,6 +35,18 @@ A result where the simple baseline wins is still a useful answer and will be rep
 - **The top squares are not the whole picture.** They find 53% of the collisions in the middle group of areas, but only 16% in the most deprived areas and 17% in the least deprived.
 
 These are counts of recorded collisions, not adjusted for traffic. They do not show which roads are most dangerous.
+
+## Dashboard
+
+![The first page of the dashboard, with a map of Edinburgh and the details of one square](03_dashboard/assets/dashboard.png)
+
+The dashboard answers one question: "Which places should we look at first?" It shows recorded collisions, a likely range for 2026 and the traffic for each 500 m square. Numbers below 3 are hidden, to protect people.
+
+You can start it without downloading any data, after step 1 in [Getting started](#getting-started):
+
+```bash
+uv run streamlit run 03_dashboard/app.py
+```
 
 ## Scope
 
@@ -89,10 +101,10 @@ The main measure is the share of next year's collisions that fall in the highest
 00_project_management/   Project plan and decisions
 01_data/                 Raw, interim, processed and external data (not in Git)
 02_notebooks/            Exploratory analysis
-03_dashboard/            Streamlit dashboard (planned)
+03_dashboard/            Streamlit dashboard, its design and its user test
 04_reports/              Literature review, ethics note, findings, model results, model card, data dictionary and final report (planned)
 05_results/              Figures and results tables
-src/                     Python code: data pipeline (data/), model inputs (features/), maps and checks (visualization/), baselines, weather and models (models/)
+src/                     Python code: data pipeline (data/), model inputs and dashboard tables (features/), maps and checks (visualization/), baselines, weather and models (models/)
 tests/                   Automated checks
 ```
 
@@ -138,11 +150,18 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
    uv run python src/models/train_models.py
    uv run python src/models/check_places.py
    uv run python src/models/final_test.py
+   uv run python src/models/explain_model.py
+   uv run python src/models/explain_square.py
+   uv run python src/models/study_errors.py
+   uv run python src/models/likely_range.py
+   uv run python src/models/check_fairness.py
+   uv run python src/features/build_dashboard.py
+   uv run python src/features/build_times.py
    ```
 
 7. Open `02_notebooks/01_understanding_collision_data.ipynb` to see the first analysis of when collisions happen and who is hurt.
 
-**Tools:** Pandas, GeoPandas, Scikit-learn, Statsmodels, Matplotlib, Folium, Plotly and Streamlit.
+**Tools:** Pandas, GeoPandas, Scikit-learn, Statsmodels, Matplotlib, Altair, PyDeck, Streamlit and pytest.
 
 ## Disclaimer and data credit
 

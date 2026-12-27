@@ -65,7 +65,7 @@ The last step works like an exam with new questions. A method that is tested on 
 
 ## What comes next
 
-The next step is to build a dashboard that shows counts, traffic and uncertainty together. The details of the test are in the [model results](model_results.md). The [model card](model_card.md) explains what the model learned and where it is wrong.
+A dashboard now shows counts, traffic and uncertainty together. The next step is to test it with two or three people. The details of the test are in the [model results](model_results.md). The [model card](model_card.md) explains what the model learned and where it is wrong.
 
 This work is about places, not people. It should help a person decide where to look first. It must not be used to decide where police patrol, or to say that a place is safe.
 
