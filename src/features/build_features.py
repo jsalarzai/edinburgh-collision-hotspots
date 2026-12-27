@@ -12,6 +12,7 @@ sys.path.append(str(PROJECT_FOLDER / "src" / "data"))
 
 from build_grid import ROADS_PATH, build_grid
 from build_squares import OUTPUT_PATH as SQUARES_PATH
+from main_traffic import TRAFFIC_PATH, cut_main_roads, traffic_by_square
 
 OUTPUT_PATH = PROJECT_FOLDER / "01_data" / "processed" / "edinburgh_features.csv"
 FIRST_YEAR = 2021
@@ -51,6 +52,8 @@ def build_features(squares, roads):
     base["main_road_m"] = base["square_id"].map(main_road_m).fillna(0)
     base["junctions"] = base["square_id"].map(count_junctions(roads))
     base["junctions"] = base["junctions"].fillna(0).astype(int)
+    pieces = cut_main_roads(roads)
+    traffic = pd.read_csv(TRAFFIC_PATH)
 
     tables = []
     for target in TARGET_YEARS:
@@ -58,6 +61,8 @@ def build_features(squares, roads):
         past = [f"crashes_{year}" for year in range(FIRST_YEAR, target)]
         table = base.copy()
         table.insert(1, "target_year", target)
+        main_traffic = traffic_by_square(pieces, traffic, target - 1)
+        table["main_traffic"] = table["square_id"].map(main_traffic).fillna(0)
         table["last_year"] = squares[past[-1]]
         table["past_average"] = squares[past].mean(axis=1)
         nearby = squares.assign(past_average=table["past_average"])
