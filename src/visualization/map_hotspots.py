@@ -1,4 +1,4 @@
-"""Draw a map of the crashes in each 500 m square."""
+"""Draw maps of the crashes in each 500 m square."""
 
 from pathlib import Path
 
@@ -9,31 +9,40 @@ from matplotlib.patches import Patch
 
 PROJECT_FOLDER = Path(__file__).resolve().parents[2]
 SQUARES_PATH = PROJECT_FOLDER / "01_data" / "processed" / "edinburgh_squares_500m.gpkg"
-OUTPUT_PATH = PROJECT_FOLDER / "05_results" / "figures" / "hotspot_map_500m.png"
+FIGURES_FOLDER = PROJECT_FOLDER / "05_results" / "figures"
 
-# Each group of squares has a colour. Darker means more crashes
-GROUPS = {
-    "0": "#ececec",
-    "1 to 2": "#b6d5f8",
-    "3 to 5": "#6aabf1",
-    "6 to 10": "#257de0",
-    "11 to 20": "#1757ac",
-    "21 to 41": "#0b2f63",
-}
-EDGES = [-1, 0, 2, 5, 10, 20, 41]
+# From no crashes (grey) to the most crashes (dark blue)
+COLOURS = ["#ececec", "#b6d5f8", "#6aabf1", "#257de0", "#1757ac", "#0b2f63"]
+
+MAPS = [
+    {
+        "column": "crashes",
+        "title": "Recorded injury crashes in Edinburgh, 2021 to 2025",
+        "edges": [-1, 0, 2, 5, 10, 20, 41],
+        "names": ["0", "1 to 2", "3 to 5", "6 to 10", "11 to 20", "21 to 41"],
+        "file": "hotspot_map_500m.png",
+    },
+    {
+        "column": "fatal_or_serious",
+        "title": "Fatal or serious crashes in Edinburgh, 2021 to 2025",
+        "edges": [-1, 0, 1, 2, 5, 9, 17],
+        "names": ["0", "1", "2", "3 to 5", "6 to 9", "10 to 17"],
+        "file": "serious_map_500m.png",
+    },
+]
 
 
-def draw_map(squares):
+def draw_map(squares, column, title, edges, names):
     """Return a map with one colour for each group of squares."""
-    group = pd.cut(squares["crashes"], EDGES, labels=list(GROUPS))
-    colours = group.astype(str).map(GROUPS)
+    group = pd.cut(squares[column], edges, labels=names)
+    colours = group.astype(str).map(dict(zip(names, COLOURS, strict=True)))
 
     fig, ax = plt.subplots(figsize=(10, 7.5))
     squares.plot(ax=ax, color=colours, edgecolor="white", linewidth=0.5)
     ax.set_axis_off()
-    ax.set_title("Recorded injury crashes in Edinburgh, 2021 to 2025", loc="left")
+    ax.set_title(title, loc="left")
 
-    boxes = [Patch(color=colour, label=name) for name, colour in GROUPS.items()]
+    boxes = [Patch(color=c, label=n) for c, n in zip(COLOURS, names, strict=True)]
     ax.legend(handles=boxes, title="Crashes in 5 years", loc="lower right")
 
     # A 5 km line, so the reader can judge distance
@@ -55,11 +64,26 @@ def draw_map(squares):
     return fig, group
 
 
+def top_squares(squares, column, road_share=0.10):
+    """Return the highest squares that together hold 10% of road length."""
+    ranked = squares.sort_values([column, "square_id"], ascending=[False, True])
+    share = ranked["road_m"].cumsum() / ranked["road_m"].sum()
+    return set(ranked.loc[share <= road_share, "square_id"])
+
+
 if __name__ == "__main__":
     squares = gpd.read_file(SQUARES_PATH)
-    fig, group = draw_map(squares)
-    fig.savefig(OUTPUT_PATH, dpi=200, bbox_inches="tight")
+    for item in MAPS:
+        fig, group = draw_map(
+            squares, item["column"], item["title"], item["edges"], item["names"]
+        )
+        fig.savefig(FIGURES_FOLDER / item["file"], dpi=200, bbox_inches="tight")
+        print("Saved:", item["file"])
+        print(group.value_counts(sort=False).to_string())
+        print()
 
-    print("Saved:", OUTPUT_PATH.name)
-    print("Squares in each group:")
-    print(group.value_counts(sort=False).to_string())
+    all_top = top_squares(squares, "crashes")
+    serious_top = top_squares(squares, "fatal_or_serious")
+    print("Top squares for all crashes:", len(all_top))
+    print("Top squares for fatal or serious:", len(serious_top))
+    print("In both lists:", len(all_top & serious_top))
