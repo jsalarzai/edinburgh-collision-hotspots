@@ -2,7 +2,7 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished. Machine learning has not started yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Machine learning has not started yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
 
 ## The problem
 
@@ -24,7 +24,7 @@ A result where the simple baseline wins is still a useful answer and will be rep
 
 ![Map of recorded injury collisions in Edinburgh by 500 m square](05_results/figures/hotspot_map_500m.png)
 
-- **Collisions are concentrated.** The 48 squares with 11 or more collisions hold 10% of the road length and 37% of the collisions. Ten of the 13 highest squares are in or near the city centre.
+- **Collisions are concentrated.** The 46 highest squares hold 10% of the road length and 36% of the collisions. Ten of the 13 highest squares are in or near the city centre.
 - **Hotspots are partly real and partly chance.** About 40% of one year's hotspots are still hotspots the next year. If it were only chance, this would be about 5%.
 - **We found no clear effect of rain.** Wet hours had 9% more collisions than dry hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
 - **The score to beat is 34.1%.** Ranking squares by their average from 2021 to 2024 finds 34.1% of the 2025 collisions in 10% of the road length. Last year's count finds 30.9%, and choosing roads by chance would find about 10%.

@@ -1,6 +1,6 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Checkpoint, first complete version
+**Current phase:** Phase 6, machine learning
 **Last updated:** 27 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
@@ -40,8 +40,8 @@ Phase 5 repeated this check with all 975 squares that contain a road, and also g
 | 3 | Finish the exploratory analysis | Done |
 | 4 | Clean and join the data | Done |
 | 5 | Hotspot maps, time patterns and baselines | Done |
-| | **Checkpoint: first complete version** | **Current** |
-| 6 | Machine learning | To do |
+| | **Checkpoint: first complete version** | Done |
+| 6 | Machine learning | **Current** |
 | 7 | Explanations, uncertainty and fairness | To do |
 | 8 | Decision-support dashboard | To do |
 | 9 | Final report and presentation | To do |
@@ -118,9 +118,9 @@ Already done: size and column checks, duplicate check, missing values, yearly co
 
 Stop here and make the work presentable before starting machine learning.
 
-- [ ] Two-page summary with the question, data, method, one map, baseline result and limits
-- [ ] README updated with real results
-- [ ] All work committed
+- [x] Two-page summary with the question, data, method, one map, baseline result and limits
+- [x] README updated with real results
+- [x] All work committed
 
 **Done when:** a stranger can understand the question, the result and its limits in five minutes.
 
@@ -182,7 +182,7 @@ Stop here and make the work presentable before starting machine learning.
 | Design and test a dashboard | Phase 8 | None yet |
 | Search literature and write reports | Phases 2 and 9 | Literature review of ten sources |
 | Use AI ethically and transparently | Phases 2 and 7 | Ethics note |
-| Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page findings summary |
+| Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page findings summary and two-page summary of the first complete version |
 
 ## 6. Data notes
 
