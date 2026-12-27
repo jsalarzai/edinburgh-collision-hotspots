@@ -265,6 +265,68 @@ But the top squares miss most collisions in the most deprived areas and also in 
 
 The [findings summary](findings_summary.md), the [model results](model_results.md) and the [model card](model_card.md) give more detail.
 
+## 6. Dashboard
+
+We built a small dashboard for a road safety analyst at a council. This person knows Edinburgh but is not a data specialist. The dashboard helps with one decision: "We have time to visit a few places this month. Which places should we look at first?"
+
+![First page of the dashboard, with a map, the details of one square and a list of places](../03_dashboard/assets/dashboard.png)
+
+*Figure 2. The first page of the dashboard.*
+
+It has three pages:
+
+- **Where to look first:** a map and a list of 46 places. A click on a square shows its recorded collisions, the likely range for 2026 and the traffic on its main roads.
+- **When crashes happen:** the hours, days and months with the most collisions.
+- **How to read this:** what the numbers mean, how good they are, and what they cannot tell us.
+
+The results changed the design in four ways:
+
+| What we found | What the dashboard does |
+|---|---|
+| The model did not beat the average | It ranks places by the average |
+| One number for one square is uncertain | It shows a range, such as "3 to 12" |
+| Main roads alone found more | It tells people to start with the main road in a square |
+| A busy place is not always a dangerous place | It shows the traffic beside the collisions, and says when we do not know it |
+
+### User test
+
+Two or three people will try three tasks without help: find one place to visit first, say how many collisions it could have in 2026, and give one reason to be careful with that number. **This test has not been done yet.** The [test plan](../03_dashboard/USER_TEST.md) is ready, and the results will be added here.
+
+## 7. What the results mean, and their limits
+
+### What a road safety team could do
+
+1. **Start with a simple list.** The average of past years is easy to calculate and easy to explain, and our model was not clearly better.
+2. **Look at the main roads first.** They have about 10% of the road length, and they had 42% of the collisions in 2025.
+3. **Use several years, not one.** One bad year can be chance.
+4. **Look outside the list too.** About two thirds of the collisions in 2025 happened outside the top squares.
+5. **Visit the place.** The data shows where collisions happened, but not why.
+
+### The limits
+
+- **Counts are not risk.** We do not know how many people walk or cycle in each place, and we know the traffic only on main roads. So we cannot say how dangerous one journey is.
+- **Only recorded collisions.** Places where people do not report collisions can look safer than they are.
+- **Small numbers.** With 469 collisions in 2025, the ranges are wide. A small advantage of the model could be hidden.
+- **2025 was not completely new.** We had scored the simple average on 2025 before we built the models. The extra test on 2026 helps with this problem, but it is small.
+- **Our choices change the list.** With 250 m or 1 km squares, only 51% to 59% of the hotspot area stayed the same. A list with 5% or 20% of the road length would also be different.
+- **The main roads rule came late.** We added it after the final test. It worked again on the 2026 data, but it needs a proper study.
+- **One city and five years.** We did not test the methods in any other city.
+
+## 8. Ethics
+
+This project is about places, not people. But a map can still hurt people if someone uses it in the wrong way. We wrote an [ethics note](ethics_note.md) that follows the headings of Police Scotland's draft framework [10]. These are the main risks and what we did:
+
+| What could go wrong | Who could be harmed | What we did |
+|---|---|---|
+| Police patrol only the places on the map, record more there, and the map sends them back [5] | Communities that are patrolled more | We say clearly that it is not for patrols |
+| A place with few records looks safe | Cyclists especially, because fewer of their injuries can be linked to police records [2] | We warn that "no records" does not mean "safe" |
+| Someone recognises one person's collision | People in collisions and their families | The dashboard shows "fewer than 3" for very small numbers |
+| Help goes mostly to the city centre | People in the most deprived areas, and in other areas outside the centre | We report this result, and say that this must not be the only list |
+| A neighbourhood gets a bad name | Residents and businesses | We name streets, not neighbourhoods |
+| People trust one number too much | All road users | We show ranges and past errors |
+
+We did not use age, sex or deprivation to predict. We used deprivation only to check the errors. A person must always make the final decision.
+
 ## References
 
 1. Kokka and others (2024). [Effect of 20 mph speed limits on traffic injuries in Edinburgh, UK: a natural experiment and modelling study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11187370/). Journal of Epidemiology and Community Health, 78(7), 437-443.
