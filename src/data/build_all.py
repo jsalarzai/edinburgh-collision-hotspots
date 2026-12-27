@@ -15,6 +15,8 @@ STEPS = [
     "build_traffic.py",
     "download_boundary.py",
     "build_roads.py",
+    "build_grid.py",
+    "build_squares.py",
 ]
 
 if __name__ == "__main__":
