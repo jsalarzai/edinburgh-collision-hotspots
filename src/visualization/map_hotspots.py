@@ -25,8 +25,8 @@ MAPS = [
     {
         "column": "fatal_or_serious",
         "title": "Fatal or serious crashes in Edinburgh, 2021 to 2025",
-        "edges": [-1, 0, 1, 2, 5, 9, 17],
-        "names": ["0", "1", "2", "3 to 5", "6 to 9", "10 to 17"],
+        "edges": [-1, 0, 2, 4, 6, 9, 17],
+        "names": ["0", "1 to 2", "3 to 4", "5 to 6", "7 to 9", "10 to 17"],
         "file": "serious_map_500m.png",
     },
 ]

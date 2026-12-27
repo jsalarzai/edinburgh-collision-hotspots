@@ -91,6 +91,27 @@ One row is one piece of road, cut at the council boundary. 19,622 pieces, about 
 | `length_m` | Length in metres | 0 |
 | `geometry` | The line on the map (British National Grid) | 0 |
 
+## 5. Grid: `edinburgh_grid_500m.gpkg`
+
+One row is one 500 m square that contains a road. 975 rows and 3 columns. Nothing is missing.
+
+| Column | Meaning |
+|---|---|
+| `square_id` | ID of the square: the easting and northing of its bottom left corner, such as `325500_673500` |
+| `road_m` | Length of road in the square, in metres |
+| `geometry` | The square on the map (British National Grid) |
+
+## 6. Squares: `edinburgh_squares_500m.gpkg`
+
+The same 975 squares, with crash counts added. 10 columns. Nothing is missing. 485 squares have no crash.
+
+| Column | Meaning |
+|---|---|
+| `square_id`, `road_m`, `geometry` | The same as in the grid |
+| `crashes_2021` to `crashes_2025` (5 columns) | Crashes in the square in each year |
+| `crashes` | Crashes in all five years |
+| `fatal_or_serious` | Fatal or serious crashes in all five years |
+
 ## Known problems
 
 **1. Crash records:** The data has only injury crashes that the police know about. Some crashes are never reported, so the real number is higher.
@@ -101,4 +122,4 @@ One row is one piece of road, cut at the council boundary. 19,622 pieces, about 
 
 **4. Traffic:** Most small streets have no traffic count. If a street has many crashes, we cannot say if it is dangerous or just busy.
 
-**5. Locations:** Five crashes are just outside the city boundary. Our road map is cut at the boundary, so the roads for these crashes are missing. Four of them are on the roads to and over the Forth bridges. Five other crashes are inside the city but 57 to 116 metres from a road, and we do not know why.
+**5. Locations:** Five crashes are just outside the city boundary. Our road map is cut at the boundary, so the roads for these crashes are missing. Four of them are on the roads to and over the Forth bridges. Three of the five are in squares with no road in our map, so the squares have 2,386 crashes and not 2,389. Five other crashes are inside the city but 57 to 116 metres from a road, and we do not know why.

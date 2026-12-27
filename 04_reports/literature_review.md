@@ -43,7 +43,7 @@ In the sources reviewed here, none tests whether a model predicts Edinburgh's co
 | Choice | Current plan | Reason | Source |
 |---|---|---|---|
 | Size of squares | 500 m, also tested at 250 m and 1 km | Close to the 400 m used before, but that study did not test other sizes | [3] |
-| Baselines | Last year, average of past years, average pulled towards the city mean | One year can mislead, and past counts are a missing comparison. In our own check, the three-year average beat last year's count | [4, 8] and own check |
+| Baselines | Last year, average of past years, average pulled towards what is expected for the road length | One year can mislead, and past counts are a missing comparison. In our own check, the three-year average beat last year's count | [4, 8] and own check |
 | Main measure | Share of 2025 collisions in the highest-ranked squares that together hold 10% of road length | The top 10% of squares can cover different amounts of road | [3] |
 | Second measure | Prediction accuracy index at 5%, 10% and 20% of road length | Shows whether the result depends on where we draw the line. At 10%, the index is simply ten times the main measure | [3] |
 | Test design | Train on earlier years, test on 2025 and on unseen areas | Each test answers a different question. In our own check, nearby squares stayed similar up to about 4 km, so blocks start at 4 km | [4, 8, 9] and own check |

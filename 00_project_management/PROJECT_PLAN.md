@@ -1,6 +1,6 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 5, hotspot maps, time patterns and baselines
+**Current phase:** Checkpoint, first complete version
 **Last updated:** 27 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
@@ -15,7 +15,7 @@ The phases run in order and have no fixed dates. A phase is finished when its "D
 - A first check found a real signal. Among 464 half-kilometre squares with a collision in 2021 to 2024, the 46 with the most collisions had 34% of the 2025 collisions.
 - It is small enough to map, check and explain properly.
 
-That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including squares that have roads but no collisions.
+Phase 5 repeated this check with all 975 squares that contain a road, and also got 34% (34.1%, in 47 squares that hold 10% of the road length).
 
 ## 2. What changes from the first plan
 
@@ -39,8 +39,8 @@ That 34% is a first estimate. Phase 5 must reproduce it in a notebook, including
 | 2 | Literature and ethics, first version | Done |
 | 3 | Finish the exploratory analysis | Done |
 | 4 | Clean and join the data | Done |
-| 5 | Hotspot maps, time patterns and baselines | **Current** |
-| | **Checkpoint: first complete version** | |
+| 5 | Hotspot maps, time patterns and baselines | Done |
+| | **Checkpoint: first complete version** | **Current** |
 | 6 | Machine learning | To do |
 | 7 | Explanations, uncertainty and fairness | To do |
 | 8 | Decision-support dashboard | To do |
@@ -102,16 +102,17 @@ Already done: size and column checks, duplicate check, missing values, yearly co
 
 ### Phase 5: Hotspot maps, time patterns and baselines
 
-- [ ] Build a 500 m grid of every square that contains a road
-- [ ] Map collisions and serious collisions, and compare with a density map
-- [ ] Repeat with 250 m and 1 km squares to see whether the hotspots move
-- [ ] Measure how many hotspots stay hotspots the next year
-- [ ] Model daily or hourly collision counts against weather, time and season
-- [ ] Score three baselines: last year's count, the average of past years, and an average pulled towards the city mean to reduce the effect of chance
+- [x] Build a 500 m grid of every square that contains a road
+- [x] Map collisions and serious collisions, and compare with a density map
+- [x] Repeat with 250 m and 1 km squares to see whether the hotspots move
+- [x] Measure how many hotspots stay hotspots the next year
+- [x] Model hourly collision counts against rain, time and season
+- [x] Score three baselines: last year's count, the average of past years, and an average pulled towards what is expected for the road length, to reduce the effect of chance
 
 **Skills:** GeoPandas, coordinate systems, spatial joins, density maps, count regression
 **Output:** hotspot map, time and weather analysis, and a baseline results table
 **Done when:** there is a baseline score that a model must beat.
+**Result:** the average of past years finds 34.1% of the 2025 collisions in 10% of the road length. This is the score to beat.
 
 ### Checkpoint: first complete version
 
@@ -175,8 +176,8 @@ Stop here and make the work presentable before starting machine learning.
 | Task area | Where it is shown | Evidence today |
 |---|---|---|
 | Collect and prepare traffic, weather and incident data | Phases 3 and 4 | Collision, weather, traffic and road data cleaned and joined, with 12 tests and a data dictionary |
-| Find patterns by place and time | Phases 3 and 5 | Patterns by month, weekday, hour, road type and road user, with five findings. No maps yet |
-| Build and evaluate hotspot models | Phases 5 and 6 | None yet |
+| Find patterns by place and time | Phases 3 and 5 | Patterns by month, weekday, hour, road type and road user, with five findings. Hotspot maps, a density map, a check of three square sizes, and a model of rain and time |
+| Build and evaluate hotspot models | Phases 5 and 6 | Three baselines scored on 2023, 2024 and 2025. No machine learning yet |
 | Predict risky driving behaviour | Discussed as a limit | Not covered: open data does not measure it |
 | Design and test a dashboard | Phase 8 | None yet |
 | Search literature and write reports | Phases 2 and 9 | Literature review of ten sources |
@@ -194,7 +195,7 @@ Stop here and make the work presentable before starting machine learning.
 - **Weather:** the weather column only describes times when a collision happened. To study whether rain matters, the hours without collisions are needed too, which is why hourly weather is added.
 - **Weather by place:** weather records are too coarse to separate one Edinburgh street from another. They help explain when collisions happen, not where.
 - **Traffic:** many flows are estimated, not counted. Keep the `estimation_method` column and prefer counted values.
-- **Road map edge:** roads are cut at the council boundary, so five collisions just outside it, four of them on the roads to and over the Forth bridges, are far from any road in our map. Decide in Phase 5 how to treat them.
+- **Road map edge:** roads are cut at the council boundary, so five collisions just outside it, four of them on the roads to and over the Forth bridges, are far from any road in our map. Two of them are still inside a square that contains a road, so they are counted. The other three are left out, so the squares hold 2,386 of the 2,389 collisions.
 
 ## 7. Risks
 
@@ -213,7 +214,10 @@ Stop here and make the work presentable before starting machine learning.
 |---|---|---|
 | Focus on Edinburgh | Enough data, and small enough to do well | Agreed |
 | Predict collision counts, not severity | Matches the hotspot question | Agreed |
-| Start with 500 m squares | Balance between detail and enough collisions per square | Test in Phase 5 |
+| Use 500 m squares | With 250 m squares, the result fell from 48% to 36% on a new year. With 500 m it fell only from 36% to 34% | Kept after testing |
+| Leave out three collisions near the Forth bridges | They are outside the boundary and in squares with no road in our map | Can be changed |
+| Keep restricted local access roads in the road length | They are 17% of the road length. Without them, the average finds 31% of the 2025 collisions instead of 34%, and it still beats last year's count | Can be changed |
+| Pull the average towards the level expected for the road length, not one city mean | Pulling every square towards the same number does not change their order | Can be changed |
 | Main measure: share of 2025 collisions in the highest-ranked squares that together hold 10% of road length | The top 10% of squares can cover different amounts of road | Agreed after the reading |
 | Keep personal characteristics out of predictions | The project is about places, not people | Agreed |
 

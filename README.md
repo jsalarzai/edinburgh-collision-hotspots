@@ -2,7 +2,7 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is now cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). Hotspot maps and baselines are next. There are no model results yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished. Machine learning has not started yet. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
 
 ## The problem
 
@@ -19,6 +19,17 @@ Road safety teams have limited time and money, so they need to decide which plac
 5. What are the limits and ethical risks of using collision data to support road safety and policing decisions?
 
 A result where the simple baseline wins is still a useful answer and will be reported.
+
+## Results so far
+
+![Map of recorded injury collisions in Edinburgh by 500 m square](05_results/figures/hotspot_map_500m.png)
+
+- **Collisions are concentrated.** The 48 squares with 11 or more collisions hold 10% of the road length and 37% of the collisions. Ten of the 13 highest squares are in or near the city centre.
+- **Hotspots are partly real and partly chance.** About 40% of one year's hotspots are still hotspots the next year. If it were only chance, this would be about 5%.
+- **We found no clear effect of rain.** Wet hours had 9% more collisions than dry hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
+- **The score to beat is 34.1%.** Ranking squares by their average from 2021 to 2024 finds 34.1% of the 2025 collisions in 10% of the road length. Last year's count finds 30.9%, and choosing roads by chance would find about 10%.
+
+These are counts of recorded collisions, not adjusted for traffic. They do not show which roads are most dangerous.
 
 ## Scope
 
@@ -74,8 +85,8 @@ The main measure is the share of next year's collisions that fall in the highest
 02_notebooks/            Exploratory analysis
 03_dashboard/            Streamlit dashboard (planned)
 04_reports/              Literature review, ethics note, findings, data dictionary and final report (planned)
-05_results/              Figures, tables and model metrics (planned)
-src/                     Reusable Python code (the data pipeline is in src/data/)
+05_results/              Figures and results tables
+src/                     Python code: data pipeline (data/), maps and checks (visualization/), baselines and weather (models/)
 tests/                   Automated checks
 ```
 
@@ -109,7 +120,18 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
    uv run pytest
    ```
 
-6. Open `02_notebooks/01_understanding_collision_data.ipynb` to see the analysis so far.
+6. Make the maps and results tables. They are saved in `05_results/`:
+
+   ```bash
+   uv run python src/visualization/map_hotspots.py
+   uv run python src/visualization/map_density.py
+   uv run python src/visualization/compare_sizes.py
+   uv run python src/visualization/check_next_year.py
+   uv run python src/models/weather_model.py
+   uv run python src/models/baselines.py
+   ```
+
+7. Open `02_notebooks/01_understanding_collision_data.ipynb` to see the first analysis of when collisions happen and who is hurt.
 
 **Tools:** Pandas, GeoPandas, Scikit-learn, Statsmodels, Matplotlib, Folium, Plotly and Streamlit.
 
