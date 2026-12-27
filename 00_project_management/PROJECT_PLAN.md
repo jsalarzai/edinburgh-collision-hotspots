@@ -1,6 +1,6 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 8, decision-support dashboard
+**Current phase:** Phase 9, final report and presentation
 **Last updated:** 27 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
@@ -43,8 +43,8 @@ Phase 5 repeated this check with all 975 squares that contain a road, and also g
 | | **Checkpoint: first complete version** | Done |
 | 6 | Machine learning | Done |
 | 7 | Explanations, uncertainty and fairness | Done |
-| 8 | Decision-support dashboard | **Current** |
-| 9 | Final report and presentation | To do |
+| 8 | Decision-support dashboard | Built. The test with people is next |
+| 9 | Final report and presentation | **Current** |
 
 ## 4. Phases
 
@@ -166,7 +166,8 @@ Stop here and make the work presentable before starting machine learning.
 
 ### Phase 9: Final report and presentation
 
-- [ ] Write a report of 8 to 12 pages covering background, method, results, limits and ethics
+- [x] Write a complete draft of the report
+- [ ] Read the whole report, correct it, and add the user test
 - [ ] Write a one-page briefing for a steering group
 - [ ] Prepare a 10-minute presentation
 - [ ] Check that a fresh copy of the repository runs from the README
@@ -184,7 +185,7 @@ Stop here and make the work presentable before starting machine learning.
 | Build and evaluate hotspot models | Phases 5 and 6 | Three baselines and three models compared, tested on new years and hidden places, with one final test on 2025 |
 | Predict risky driving behaviour | Discussed as a limit | Not covered: open data does not measure it |
 | Design and test a dashboard | Phase 8 | Working dashboard with three pages, a design page and automatic tests. The test with people is next |
-| Search literature and write reports | Phases 2 and 9 | Literature review of ten sources |
+| Search literature and write reports | Phases 2 and 9 | Literature review of ten sources, and a complete draft of the final report |
 | Use AI ethically and transparently | Phases 2 and 7 | Ethics note, model card, and a check of errors in more and less deprived areas |
 | Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page findings summary and two-page summary of the first complete version |
 

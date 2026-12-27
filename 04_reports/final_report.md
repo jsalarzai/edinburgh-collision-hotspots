@@ -1,6 +1,16 @@
 # Can machine learning find Edinburgh's next collision hotspots better than a simple average?
 
-**Status:** draft, December 2026. The sections are added one at a time.
+**Status:** complete draft, December 2026. The user test of the dashboard is not done yet.
+
+## Summary
+
+**The question.** Road safety teams cannot check every street, so they must choose where to look first. Can road, traffic and past collision data predict where Edinburgh's collisions will concentrate next year better than a simple ranking of past collisions?
+
+**What we did.** We used 2,389 injury collisions that the police recorded from 2021 to 2025. We divided the city into 975 squares of 500 m and compared three models with simple methods. Each method chose squares with 10% of the road length, and we counted how many of the next year's collisions happened there. We used 2025 for one final test, and January to June 2026 for one extra test.
+
+**What we found.** The model was not clearly better. In 2025, the model and the average of past years each found 160 of 469 collisions (34.1%). The difference was 0 points, with a 95% range from -4.1 to 3.7. Main roads alone found more, with 42.1%. The extra test gave the same answers.
+
+**What we recommend.** Use the simple average and look at main roads first, but do not use this as the only list. The numbers are counts and not risk, and some collisions are never recorded. The results must not be used to decide where police patrol.
 
 ## 1. Introduction
 
@@ -24,7 +34,17 @@ We started with a simple question: can past collisions tell us where future coll
 
 > Can road, traffic and past collision data predict where Edinburgh's collisions will concentrate next year better than ranking places by past counts?
 
-The short answer is that we found no clear improvement. In a final test on 2025, our final model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length. An even simpler rule, looking only at motorways and A roads, found 42.1% with about the same length of road. A smaller test on new data, from January to June 2026, gave the same answers.
+To answer it well, we also asked five smaller questions:
+
+1. Where and when do recorded collisions concentrate, and do the hotspots stay the same from year to year?
+2. Do machine learning models predict next year's hotspots better than simple methods?
+3. Are weather, time of day and season linked to the number of collisions?
+4. How can we explain the predictions, and how uncertain they are, to people who are not data specialists?
+5. What are the limits and the ethical risks of using this data for road safety and policing?
+
+Section 5 answers questions 1 to 3, section 6 answers question 4, and sections 7 and 8 answer question 5.
+
+The short answer to the main question is that we found no clear improvement. In a final test on 2025, our final model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length. An even simpler rule, looking only at motorways and A roads, found 42.1% with about the same length of road. A smaller test on new data, from January to June 2026, gave the same answers.
 
 ### Who this can help
 
@@ -150,6 +170,12 @@ We use road length and not the number of squares, because some squares have much
 
 The last three are the models. They use seven clues for each square: road length, main road length, number of junctions, main road traffic, last year's collisions, the past average, and the past average of the squares around it. All the collision and traffic clues come from earlier years only. A model must not see the year that it predicts.
 
+### Why these three models
+
+We chose three common models, from simple to more complex. The count regression is made for counts like ours, and it is the easiest to explain. Random forest and gradient boosting can find more complicated patterns, and they had smaller errors than two standard count models in the study from Tennessee [8].
+
+We did not use deep learning. For the final test, the models learn from only three years of data (2,925 rows), and in each year about three quarters of the squares have no collision. A very large model could learn chance instead of real patterns, and it would be harder to explain. We also did not try a full Bayesian model like the one in [4]. We tested only a simpler version of that idea, the adjusted average.
+
 ### The tests
 
 | Test | The models learn from | They predict | Why |
@@ -260,6 +286,7 @@ But the top squares miss most collisions in the most deprived areas and also in 
 ### When collisions happen, and who is hurt
 
 - **Time.** About 27% of the collisions (647 of 2,389) happened from 4 to 7 pm. The roads may also be busier then, so this does not prove that driving is riskier.
+- **Month.** August had the most collisions (246 in five years) and January had the fewest (169). January is probably low partly because of the Covid lockdown in 2021. We do not know why August is high. Visitors and festivals are one possible reason, but we have no data about them.
 - **People walking.** They were 21% of all people hurt, but 32% of the people killed or seriously injured.
 - **Rain.** We found no clear effect. Wet hours had 9% more collisions than dry hours, but it rains more often during the day, when there are also more collisions. After we allowed for time, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09). A ratio of 1 means no difference. The weather data is one estimate for the whole city, so it could hide a small effect.
 
@@ -310,6 +337,7 @@ Two or three people will try three tasks without help: find one place to visit f
 - **2025 was not completely new.** We had scored the simple average on 2025 before we built the models. The extra test on 2026 helps with this problem, but it is small.
 - **Our choices change the list.** With 250 m or 1 km squares, only 51% to 59% of the hotspot area stayed the same. A list with 5% or 20% of the road length would also be different.
 - **The main roads rule came late.** We added it after the final test. It worked again on the 2026 data, but it needs a proper study.
+- **No data about driving.** We did not study how people drive, such as speeding or using a phone, because our data does not measure it.
 - **One city and five years.** We did not test the methods in any other city.
 
 ## 8. Ethics
@@ -326,6 +354,24 @@ This project is about places, not people. But a map can still hurt people if som
 | People trust one number too much | All road users | We show ranges and past errors |
 
 We did not use age, sex or deprivation to predict. We used deprivation only to check the errors. A person must always make the final decision.
+
+## 9. Conclusion
+
+We wanted to know if road, traffic and past collision data can predict next year's collision places better than a simple ranking.
+
+**The answer is: not clearly.** Past data does help. The top squares hold only 10% of the road length, but they had 34.1% of the collisions in 2025. But our model and the simple average of past years found the same number: 160 of 469.
+
+So a road safety team should use the simple method. It is easy to read, easy to use and easy to explain, and the more complex method did not clearly find more. The team should look first at the main roads, because they had 42.1% of the 2025 collisions in about 10% of the road length. This does not mean that main roads are more dangerous for each journey. They also carry much more traffic.
+
+This matters beyond Edinburgh. Before a team pays for a complex tool, it should compare the tool with a simple method, on data that neither has seen.
+
+### What should come next
+
+1. Test the dashboard with people.
+2. Rank pieces of main road, not whole squares.
+3. Add more years, and try a Bayesian model like the one in [4].
+4. Test again on the full data for 2026, when it is published.
+5. Find data about how many people walk and cycle, to study risk and not only counts.
 
 ## References
 
@@ -347,3 +393,29 @@ We did not use age, sex or deprivation to predict. We used deprivation only to c
 - Contains OS data © Crown copyright and database right 2026.
 - Contains Royal Mail data © Royal Mail copyright and database right 2026.
 - [Weather data by Open-Meteo.com](https://open-meteo.com/). Contains Copernicus Climate Change Service information.
+
+## Appendix: which code made each number
+
+All the scripts are in `src/`. The tables are in `05_results/tables/`. "Shown" means that the script shows the number on the screen.
+
+| Section | Numbers | Script | Table |
+|---|---|---|---|
+| 3 and 5 | Collisions by year and month, time of day, people hurt | [Notebook](../02_notebooks/01_understanding_collision_data.ipynb) | In the notebook |
+| 3 | Road length, squares, squares with no collision | `data/build_roads.py`, `data/build_squares.py` | Shown |
+| 3 | Traffic count places and estimates | `data/build_traffic.py` | Shown |
+| 3 and 4 | Collisions by severity, traffic growth, rain in both sources, squares with no collision in one year, similarity of nearby squares | `data/check_report_numbers.py` | Shown |
+| 4 and 7 | Square sizes | `visualization/compare_sizes.py` | `square_sizes.csv` |
+| 4 | Number of 4 km blocks, scores in hidden places | `models/check_places.py` | `hidden_places.csv` |
+| 5 | Map and number of top squares | `visualization/map_hotspots.py` | Figure 1 |
+| 5 | Share of collisions in the top squares, 2021 to 2025 | `visualization/compare_sizes.py` | `square_sizes.csv` |
+| 5 | Hotspots in the next year | `visualization/check_next_year.py` | `next_year.csv` |
+| 5 | Scores for 2023 and 2024 | `models/baselines.py`, `models/train_models.py` | `baselines.csv`, `model_check.csv` |
+| 5 | Final test on 2025 | `models/final_test.py` | `final_test.csv` |
+| 5 | Main roads | `models/check_main_roads.py` | `main_roads_check.csv` |
+| 5 | Extra test on 2026 | `models/extra_test.py` | `extra_test.csv` |
+| 5 | What the model relies on | `models/explain_model.py` | `clue_importance.csv` |
+| 5 | Busiest and quiet squares | `models/study_errors.py` | `errors_by_group.csv` |
+| 5 | Likely range of one square | `models/likely_range.py` | `range_check.csv` |
+| 5 | Types of area | `models/check_fairness.py` | `fairness_check.csv` |
+| 5 | Rain | `models/weather_model.py` | `weather_effect.csv` |
+| 6 | Numbers in the dashboard | `features/build_dashboard.py`, `features/build_times.py` | `dashboard_squares.csv`, `dashboard_times.csv` |

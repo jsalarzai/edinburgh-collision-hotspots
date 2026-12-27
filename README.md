@@ -2,7 +2,7 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Three machine learning models have been tested, and the [model results](04_reports/model_results.md) are written up. A [model card](04_reports/model_card.md) explains what the model relies on and where it is wrong. A small [dashboard](03_dashboard/DESIGN.md) shows the places, the likely ranges and the limits. Two or three people will try it next. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Three machine learning models have been tested, and the [model results](04_reports/model_results.md) are written up. A [model card](04_reports/model_card.md) explains what the model relies on and where it is wrong. A small [dashboard](03_dashboard/DESIGN.md) shows the places, the likely ranges and the limits. Two or three people will try it next. The [final report](04_reports/final_report.md) is a complete draft. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
 
 ## The problem
 
@@ -161,6 +161,7 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
    uv run python src/models/check_fairness.py
    uv run python src/features/build_dashboard.py
    uv run python src/features/build_times.py
+   uv run python src/data/check_report_numbers.py
    ```
 
 7. Open `02_notebooks/01_understanding_collision_data.ipynb` to see the first analysis of when collisions happen and who is hurt.
