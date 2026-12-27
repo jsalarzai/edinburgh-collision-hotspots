@@ -64,6 +64,10 @@ The evidence is mixed. One study compared rainy periods with dry ones exactly on
 
 Predictions can change the data that they learn from. If police go to a predicted place, they record more there, and the next prediction sends them back [5]. That study is about crime, not collisions, so using it here is our own step. Police Scotland's draft framework asks about data quality, human decisions and unfair effects on some groups [10].
 
+### The main lesson
+
+Each source helped with a different part of the project, but one lesson matters most: the past cannot tell us exactly what will happen next. A place with many collisions this year can have fewer next year, because the numbers also change by chance [4]. The past is still a useful clue. So we use several years, give a range and not only one number, and test every method on a year that it has not seen.
+
 ### The gap, and what we did
 
 None of the ten sources tests if a model can predict Edinburgh's hotspots better than past counts alone. This project tests it.
@@ -78,6 +82,189 @@ None of the ten sources tests if a model can predict Edinburgh's hotspots better
 | Rain gave different results in two cities [7] | Tested rain with Edinburgh's own data |
 | Predictions can change police records [5] | Say clearly that this is not for police patrols |
 
+## 3. Data
+
+We used six sources. All of them are open data, so anyone can download them and check our work. The [data dictionary](data_dictionary.md) explains every table and column.
+
+| Data | What it gives us | Size | Source |
+|---|---|---|---|
+| Collisions (STATS19) | Where, when and how serious | 2,389 collisions, 2021 to 2025 | Department for Transport |
+| Traffic | Average motor vehicles per day | 106 places on the roads | Department for Transport |
+| Roads | Length and type of each road | About 2,000 km | Ordnance Survey |
+| Weather | Rain in each hour | 43,823 hours | Open-Meteo |
+| City boundary | Which places are in Edinburgh | One boundary | Office for National Statistics |
+| Deprivation ranks | A check of the errors in poorer and richer areas | 597 small areas | Scottish Government |
+
+### The collisions
+
+Each row is one collision in which at least one person was hurt. Of the 2,389 collisions, 28 were fatal, 721 were serious and 1,640 were slight. The yearly number did not change much: the lowest was 450 in 2023, and the highest was 506 in 2022.
+
+We start in 2021 for a reason. Edinburgh introduced most of its 20 mph limits from 2016 to 2018, and the police changed how they record injuries in 2019 [1]. Our data starts after both changes. But 2021 was still not a normal year, because of Covid. Traffic on the main roads grew by about 16% from 2021 to 2025.
+
+### How we joined the data
+
+We divided the city into squares of 500 m and kept the 975 squares that contain a road. Each collision belongs to the square where it happened. Three collisions are just outside the edge of our road map, so the squares hold 2,386 collisions. In 485 squares, no collision was recorded.
+
+Each piece of main road takes its traffic from the nearest count place on the same road. The weather data uses GMT, but the collision times use UK clock time. We changed the collision times to GMT before we joined them.
+
+### New data for one extra test
+
+In November 2026, the Department for Transport published the first collisions of 2026. These numbers are provisional, so they may change. We used only January to June, with 239 collisions in Edinburgh, because the later months are not complete. We kept this data for one extra test and never used it to build a model.
+
+### Problems in the data
+
+- **Some collisions are missing.** The data has only injury collisions that the police know about. A place with no records is not always safe.
+- **Small streets have almost no traffic data.** Only 10 of the 106 count places are on minor roads. If a small street has many collisions, we cannot say if it is dangerous or just busy.
+- **Many traffic numbers are estimates.** Only 145 of the 493 yearly figures come from a count in that year.
+- **The weather is the same for the whole city.** It is also an estimate. When the police recorded rain, the weather data agreed in 184 of 260 collisions (71%).
+- **The road map is newer than the collisions.** It is from October 2026, so a road that was changed after a collision could be wrong for that year.
+
+The data has no names, and we do not use age, sex or deprivation to predict. Section 8 explains how we protect people.
+
+## 4. Method
+
+Every method had to answer the same question: if a team can check only 10% of Edinburgh's roads, which places should it choose, and how many of next year's collisions will happen there?
+
+### The squares
+
+We divided the city into squares of 500 m. We kept the squares with no recorded collision, because a collision could still happen there later.
+
+We also tried 250 m and 1 km. The small squares found 48% of the collisions when we chose and scored them with the same years, but only 36% in a new year. With 500 m squares, the two numbers were 36% and 34%. The small squares still found slightly more in the new year, but most of their advantage disappeared. We kept 500 m because its result was more stable.
+
+### The score
+
+Each method ranks the 975 squares. We take the highest squares until they hold 10% of the road length. The score is the share of the next year's collisions that happen inside them. Choosing roads by chance would find about 10%.
+
+We use road length and not the number of squares, because some squares have much more road than others [3].
+
+### The methods
+
+| Method | How it works |
+|---|---|
+| Last year | Collisions in the square last year |
+| **Average of past years** | Average collisions per year in the square. This is our main simple method |
+| Adjusted average | The average, moved towards what is normal for that length of road. The idea comes from [4] |
+| Count regression | A statistical model for counts (Poisson regression) |
+| Random forest | The average answer of many decision trees |
+| Gradient boosting | Many small trees, where each new tree corrects the errors of the earlier ones |
+
+The last three are the models. They use seven clues for each square: road length, main road length, number of junctions, main road traffic, last year's collisions, the past average, and the past average of the squares around it. All the collision and traffic clues come from earlier years only. A model must not see the year that it predicts.
+
+### The tests
+
+| Test | The models learn from | They predict | Why |
+|---|---|---|---|
+| New year | The years before | 2023 and 2024 | To compare the models and choose their settings |
+| Hidden places | The years before, without the hidden area | 2023 and 2024 | To see if they work in places that they do not know [9] |
+| Final test | 2022 to 2024 | 2025 | To test the chosen model once |
+| Extra test | 2022 to 2025 | January to June 2026 | To test again on completely new data |
+
+The year 2021 is used only as past data, because we have no earlier year to predict it from. For the hidden places, we cut the city into 29 blocks of 4 km. We chose 4 km because nearby squares had similar collision numbers up to about that distance.
+
+We chose the count regression before we looked at any model result for 2025. One thing was not perfect: we had already scored the simple average on 2025 in an earlier step. This is one reason why we added the extra test. We saved its rules before we ran it.
+
+### How sure we are
+
+With other collisions by chance, each score would be a little different. To measure this, we made 2,000 random copies of the list of squares. In each copy, some squares appear more than once and others do not appear. We scored every copy, and the middle 95% of the scores is the range that we report.
+
+We also set a rule before the final test: if the range of the difference between the model and the average includes 0, the model is not clearly better, and we recommend the simple average.
+
+### Three more checks
+
+- **Main roads only.** We compared the squares with a rule that needs no collision data: look at all motorways and A roads, which are 9.9% of the road length. A collision counts if it is closer to a main road than to any other road. We added this check after the final test, so it was not part of the first plan.
+- **Rain.** We compared all wet and dry hours, including the hours with no collision. The model allows for the hour, weekday, month and year, because collisions and rain both change with time.
+- **Fairness.** We compared the predictions with the real numbers in five groups of areas, from the most to the least deprived. We never used deprivation to predict.
+
+## 5. Results
+
+After each main result, we say what it shows and what it cannot show.
+
+### Collisions are concentrated in a few places
+
+![Map of recorded injury collisions in Edinburgh by 500 m square](../05_results/figures/hotspot_map_500m.png)
+
+*Figure 1. Recorded injury collisions in each 500 m square, 2021 to 2025.*
+
+The 46 highest squares hold 10% of the road length and 36% of the collisions from 2021 to 2025. Most of them are in or near the city centre. Others are near Crewe Toll, on St John's Road and by the City Bypass.
+
+**This shows** where the police recorded the most collisions. **This cannot show** where a journey is most dangerous, because busy places have more collisions.
+
+### Hotspots are partly real and partly chance
+
+About 40% of one year's hotspots were hotspots again in the next year. If hotspots were only chance, this would be about 5%. So part of the pattern is real.
+
+But the same places also had fewer collisions one year later. The hotspots of 2021 had 213 collisions in 2021 and 150 in 2022. This is the effect that we described in section 2: a very bad year is usually followed by a more normal one. If a team repairs a road after its worst year, the numbers may fall even if the repair did nothing.
+
+### The model did not beat the simple average
+
+We first compared three models with the average on 2023 and 2024. The scores were close. In 2024, for example, the average found 33.5% and each model found 32.4%. In places that they had not seen, random forest and gradient boosting lost much of their score, but the count regression did not. So we chose the count regression for the final test.
+
+| Final test on 2025 | Collisions found | Share | 95% range |
+|---|---|---|---|
+| Last year's count | 145 of 469 | 30.9% | 22.1% to 40.3% |
+| **Average of past years** | 160 of 469 | 34.1% | 24.9% to 43.2% |
+| Count regression | 160 of 469 | 34.1% | 25.3% to 43.0% |
+| Model minus average | 0 | 0.0 points | -4.1 to 3.7 points |
+
+The range of the difference includes 0. By the rule that we set before the test, the model is not clearly better, and we recommend the average.
+
+**This shows** that road and traffic data added no clear value to past collisions. **This cannot show** that machine learning never helps. The test has only 469 collisions, so a model could be about 4 points better or worse and we could not prove it.
+
+### Main roads alone find more than both
+
+| Rule | 2023 | 2024 | 2025 |
+|---|---|---|---|
+| Top squares, ranked by the average | 28.3% | 33.5% | 34.1% |
+| **All motorways and A roads** | **44.0%** | **42.8%** | **42.1%** |
+
+Both rules cover about 10% of the road length, but the main roads hold more collisions in every year. The reason is probably that each square mixes main roads with quiet streets, so part of the 10% is used on quiet streets.
+
+**This shows** that whole squares are not the best way to choose 10% of the roads. **This cannot show** that main roads are more dangerous for each journey, because they carry much more traffic. It also does not tell a team which main road to visit first.
+
+### New data gives the same answers
+
+| January to June 2026 | Collisions found | Share | 95% range |
+|---|---|---|---|
+| Average of past years | 70 of 239 | 29.3% | 21.0% to 37.7% |
+| Count regression | 63 of 239 | 26.4% | 18.1% to 34.4% |
+| Model minus average | -7 | -2.9 points | -7.4 to 1.1 points |
+| All motorways and A roads | 95 of 239 | 39.7% | |
+
+Again, the range of the difference includes 0, and the main roads found more than both. This test is small and the numbers are provisional, so it supports the final test but does not replace it.
+
+### What the model relies on, and where it is wrong
+
+The model relies mostly on past collisions. When we mixed up all the clues about past collisions, it lost 21.0 of its 34.1 points. When we mixed up all the road clues, it lost 3.9 points. This may explain why the model and the average are so close: both use mostly the same information.
+
+The model is too low in the busiest squares. In its top eight squares it predicted 4.3 collisions on average, and the real average was 6.5. Quiet squares are not always safe. The 512 squares with no collision from 2021 to 2024 had 31 collisions in 2025.
+
+One number for one square is also uncertain. The highest square had 8.5 collisions a year on average. Its likely range for 2025 was 3 to 13, and the real number was 3.
+
+### Is the result fair to different areas?
+
+| Type of area | Real collisions | Average | Model | Found in the top squares |
+|---|---|---|---|---|
+| 1 (most deprived) | 113 | 122 | 102 | 16% |
+| 2 | 166 | 185 | 140 | 34% |
+| 3 | 339 | 337 | 280 | 53% |
+| 4 | 267 | 283 | 290 | 38% |
+| 5 (least deprived) | 427 | 440 | 467 | 17% |
+| No postcodes, such as parks | 86 | 85 | 199 | 26% |
+
+*The numbers add up 2023, 2024 and 2025. The top squares are ranked by the average.*
+
+The average is close to the real number in every group. The model is 16% too low in groups 1 to 3 together. This is one more reason to prefer the average.
+
+But the top squares miss most collisions in the most deprived areas and also in the least deprived areas, because many top squares are near the city centre. If a team uses only this list, those areas get less help. **This cannot show** why the groups differ. Group 1 has only 50 squares, so its numbers could change by chance.
+
+### When collisions happen, and who is hurt
+
+- **Time.** About 27% of the collisions (647 of 2,389) happened from 4 to 7 pm. The roads may also be busier then, so this does not prove that driving is riskier.
+- **People walking.** They were 21% of all people hurt, but 32% of the people killed or seriously injured.
+- **Rain.** We found no clear effect. Wet hours had 9% more collisions than dry hours, but it rains more often during the day, when there are also more collisions. After we allowed for time, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09). A ratio of 1 means no difference. The weather data is one estimate for the whole city, so it could hide a small effect.
+
+The [findings summary](findings_summary.md), the [model results](model_results.md) and the [model card](model_card.md) give more detail.
+
 ## References
 
 1. Kokka and others (2024). [Effect of 20 mph speed limits on traffic injuries in Edinburgh, UK: a natural experiment and modelling study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11187370/). Journal of Epidemiology and Community Health, 78(7), 437-443.
@@ -90,3 +277,11 @@ None of the ten sources tests if a model can predict Edinburgh's hotspots better
 8. Ahmad, Wali and Khattak (2022). [Heterogeneous Ensemble Learning for Enhanced Crash Forecasts](https://arxiv.org/pdf/2207.10721). arXiv:2207.10721.
 9. Roberts and others (2017). [Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure](https://www.biometrie.uni-freiburg.de/mitarbeiter/dormann/roberts-et-al-2017-ecography.pdf). Ecography, 40, 913-929.
 10. Police Scotland (2022). [Data Ethics Governance Framework, version 1.2, draft](https://www.spa.police.uk/spa-media/gy1f5bnj/rep-c-20220422-item-5-2-data-ethics-governance-framework.pdf).
+
+## Data credits
+
+- Contains public sector information licensed under the Open Government Licence v3.0.
+- Source: Office for National Statistics licensed under the Open Government Licence v.3.0.
+- Contains OS data © Crown copyright and database right 2026.
+- Contains Royal Mail data © Royal Mail copyright and database right 2026.
+- [Weather data by Open-Meteo.com](https://open-meteo.com/). Contains Copernicus Climate Change Service information.
