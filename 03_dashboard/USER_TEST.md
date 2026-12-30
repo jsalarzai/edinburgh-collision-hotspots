@@ -27,6 +27,8 @@ Read one task at a time. Do not help and do not point at the screen. Stop a task
 
 At the end, ask: "What was the most confusing thing?"
 
+Do not explain the switch between "Simple average" and "Machine learning". Write down if the person used it, and if they understood it.
+
 ## Results
 
 Write "yes", "yes, but slowly" or "no" for each task.

@@ -12,11 +12,13 @@ with st.container(width=800):
 | You see | It means |
 |---|---|
 | **Crash** | A crash on a public road where someone was hurt, and the police know about it |
-| **Recorded crashes** | All crashes in the square in five years, 2021 to 2025 |
+| **Crashes in 5 years** | All recorded crashes in the square, from 2021 to 2025 |
 | **Fatal or serious** | Crashes where someone died or was badly hurt |
 | **Likely crashes in 2026** | The normal range for one year. The real number can still be outside it |
 | **Fewer than 3** | 0, 1 or 2 crashes. We do not show the exact number, to protect people |
 | **Main road vehicles per day** | Traffic on motorways and A roads in 2025. "Not known" means that we have no number |
+| **Orange border** | The place is on the list that you chose |
+| **× 2.0** | This reason doubles the model's number, compared with a typical square |
 """
     )
 
@@ -28,24 +30,41 @@ with st.container(width=800):
     )
 
     st.subheader("How we choose the places")
-    st.write(
-        "We rank the squares by their average crashes per year. Then we take the "
-        "highest ones until they hold 10% of the city's roads. We also tried "
-        "machine learning, but it was not better than this simple method."
+    st.markdown(
+        """
+There are two lists. Each one takes its highest squares until they hold 10% of the
+city's roads.
+
+- **Simple average** ranks the squares by their average crashes per year. We recommend
+  this list, because everyone can check it.
+- **Machine learning** is a model that learned from past years. It uses past crashes in
+  the square and around it, the roads and junctions, and the traffic. We show it so that
+  you can compare.
+
+38 places are on both lists.
+"""
     )
 
     st.subheader("How good is it?")
     st.markdown(
         """
-- We tested the method on 2025. The places it chose held **34 of every 100 crashes**.
-  The other 66 happened somewhere else.
-- **Main roads alone did better.** Motorways and A roads are also 10% of the city's
-  roads, and they had **42 of every 100 crashes** in 2025. So if a square has a main
-  road, start there. 
+We counted how many new crashes happened in the chosen 10% of the roads:
+
+| Way of choosing | 2025 | January to June 2026 |
+|---|---|---|
+| Simple average | 34 of every 100 | 29 of every 100 |
+| Machine learning | 34 of every 100 | 26 of every 100 |
+| All motorways and A roads | 42 of every 100 | 40 of every 100 |
+
+- **Machine learning was not better than the simple average.** It also predicted too few
+  crashes in the busiest places and in the more deprived areas.
+- **Main roads alone did better than both.** So if a square has a main road, start there.
+- The numbers for 2026 are provisional, so they can still change.
 - We tested the likely range on 2023, 2024 and 2025. The real number was inside it
   for **98 of every 100 squares**, and for about 95 of every 100 of the busiest ones.
-- The list finds few crashes in the most deprived areas (16 of every 100), and also in
-  the least deprived areas (17 of every 100). **It must not be the only list you use.**
+- The simple average list finds few crashes in the most deprived areas (16 of every 100),
+  and also in the least deprived areas (17 of every 100). **It must not be the only list
+  you use.**
 """
     )
 
