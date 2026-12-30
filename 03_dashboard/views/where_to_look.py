@@ -127,8 +127,7 @@ def show_legend():
         f'font-size:1.6em">{box}</span> {name}</span>'
         for box, colour, name in items
     ]
-    text = "Recorded injury crashes, 2021 to 2025: " + " &nbsp; ".join(boxes)
-    st.markdown(text, unsafe_allow_html=True)
+    st.markdown(" &nbsp; ".join(boxes), unsafe_allow_html=True)
 
 
 def traffic_text(vehicles):
@@ -218,9 +217,11 @@ st.write(
 
 map_side, details_side = st.columns([3, 2], gap="large")
 with map_side:
-    show_legend()
+    st.write("**Recorded injury crashes, 2021 to 2025**")
     # The key keeps the clicked square when people change the method
     click = st.pydeck_chart(draw_map(squares), height=480, on_select="rerun", key="map")
+    # Above the map, its small buttons would cover the legend
+    show_legend()
 with details_side:
     clicked = click.selection.objects.get("squares")
     if clicked:
