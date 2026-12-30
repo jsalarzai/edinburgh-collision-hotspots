@@ -8,7 +8,7 @@
 
 **What we did.** We used 2,389 injury collisions that the police recorded from 2021 to 2025. We divided the city into 975 squares of 500 m and compared three models with simple methods. Each method chose squares with 10% of the road length, and we counted how many of the next year's collisions happened there. We used 2025 for one final test, and January to June 2026 for one extra test.
 
-**What we found.** Our best model was not clearly better than the simple average. In 2025, each of them found 160 of 469 collisions (34.1%). The difference was 0 points, with a 95% range from -4.1 to 3.7. Main roads alone found more, with 42.1%. The extra test gave the same answers.
+**What we found.** Our best model was not clearly better than the simple average. In 2025, each of them found 160 of 469 collisions (34.1%). The difference was 0 points, with a 95% range from -4.1 to 3.7. Main roads alone found more, with 42.1%. The extra test gave the same answers. We also studied signs that a driver lost control. They were more common on faster roads, on wet or icy roads and late at night.
 
 **What we recommend.** Use the simple average and look at main roads first, but do not use this as the only list. The numbers are counts and not risk, and some collisions are never recorded. The results must not be used to decide where police patrol.
 
@@ -199,11 +199,12 @@ We also set a rule before the final test: if the range of the difference between
 
 For one square, we give a likely range for the next year. It uses the past collisions and the road length of the square, and it is made to be right 90% of the time.
 
-### Three more checks
+### Four more checks
 
 - **Main roads only.** We compared the squares with a rule that needs no collision data: look at all motorways and A roads, which are 9.9% of the road length. A collision counts if it is closer to a main road than to any other road. We added this check after the final test, so it was not part of the first plan.
 - **Rain.** We compared all wet and dry hours, including the hours with no collision. The model allows for the hour, weekday, month and year, because collisions and rain both change with time.
 - **Fairness.** We compared the predictions with the real numbers in five groups of areas, from the most to the least deprived. We never used deprivation to predict.
+- **Signs of lost control.** Our data does not record risky driving, but it does record if a vehicle skidded, turned over, left the road or hit something beside it. We compared when and where these signs were more common. A count regression compared each condition with the other four equal. We looked at the data once before we fixed the rules, so this is an exploration and not a test.
 
 ## 5. Results
 
@@ -296,25 +297,44 @@ But the top squares miss most collisions in the most deprived areas and also in 
 
 The [findings summary](findings_summary.md), the [model results](model_results.md) and the [model card](model_card.md) give more detail.
 
+### When drivers lost control
+
+Of the 2,334 collisions with a motor vehicle, 409 (18%) had a sign that a driver lost control.
+
+| Condition | With signs | Without the condition | Times as common (95% range) |
+|---|---|---|---|
+| Speed limit of 40 mph or more | 29.7% | 14.7% | 1.82 (1.50 to 2.20) |
+| Midnight to 6 am | 33.3% | 16.9% | 1.72 (1.25 to 2.37) |
+| Wet or icy road | 24.2% | 15.3% | 1.45 (1.21 to 1.75) |
+| Away from junctions | 21.2% | 14.6% | 1.21 (1.01 to 1.46) |
+| Saturday or Sunday | 19.8% | 16.8% | 1.13 (0.93 to 1.38) |
+
+*The last column compares collisions that are the same in the other four conditions. A value of 1 means no difference.*
+
+**This shows** that signs of lost control were more common on faster roads, on wet or icy roads and late at night. The weekend difference is not clear, because its range includes 1. **This cannot show** that a driver took a risk. Ice, a fault in the vehicle or another driver can also be the cause. The night result is based on only 84 collisions. The [note on lost control](driving_signs.md) gives the rules and more detail.
+
 ## 6. Dashboard
 
 We built a small dashboard for a road safety analyst at a council. This person knows Edinburgh but is not a data specialist. The dashboard helps with one decision: "We have time to visit a few places this month. Which places should we look at first?"
 
-![First page of the dashboard, with a map, the details of one square and a list of places](../03_dashboard/assets/dashboard.png)
+![The first page of the dashboard, with the machine learning list on a map and the reasons for one square](../03_dashboard/assets/dashboard.png)
 
-*Figure 2. The first page of the dashboard.*
+*Figure 2. The first page of the dashboard, with the machine learning list and the reasons for one square.*
 
 The dashboard says "crash" and not "collision", because it is a simpler word. It has three pages:
 
-- **Where to look first:** a map and a list of 46 places. A click on a square shows its recorded collisions, the likely range for 2026 and the traffic on its main roads.
+- **Where to look first:** a map and two lists. People can switch between the simple average, which we recommend, and the machine learning model. A click on a square shows its recorded collisions, the likely range for 2026 and the traffic on its main roads. For the model, it also shows how much each reason changes the model's number, such as past collisions here and in the squares around it.
 - **When crashes happen:** the hours, days and months with the most collisions.
 - **How to read this:** what the numbers mean, how good they are, and what they cannot tell us.
 
-The results changed the design in four ways:
+The two lists are similar. The average chooses 46 places and the model chooses 45, and 38 places are on both lists.
+
+The results changed the design in five ways:
 
 | What we found | What the dashboard does |
 |---|---|
-| The model did not beat the average | It ranks places by the average |
+| The model did not beat the average | It shows the average first, and each list has its test result beside it |
+| The model was too low in the busiest squares | It tells people to use the likely range, not the model's number |
 | One number for one square is uncertain | It shows a range, such as "3 to 12" |
 | Main roads alone found more | It tells people to start with the main road in a square |
 | A busy place is not always a dangerous place | It shows the traffic beside the collisions, and says when we do not know it |
@@ -341,7 +361,7 @@ Two or three people will try three tasks without help: find one place to visit f
 - **2025 was not completely new.** We had scored the simple average on 2025 before we built the models. The extra test on 2026 helps with this problem, but it is small.
 - **Our choices change the list.** With 250 m or 1 km squares, only 51% to 59% of the hotspot area stayed the same. A list with 5% or 20% of the road length would also be different.
 - **The main roads rule came late.** We added it after the final test. It worked again on the 2026 data, but it needs a proper study.
-- **No data about driving.** We did not study how people drive, such as speeding or using a phone, because our data does not measure it.
+- **Little data about driving.** We studied signs of lost control, but our data does not record speeding, phone use or alcohol. So we cannot say why a driver lost control.
 - **One city and five years.** We did not test the methods in any other city.
 
 ## 8. Ethics
@@ -376,6 +396,7 @@ This matters beyond Edinburgh. Before a team pays for a complex tool, it should 
 3. Add more years, and try a Bayesian model like the one in [4].
 4. Test again on the full data for 2026, when it is published.
 5. Find data about how many people walk and cycle, to study risk and not only counts.
+6. Ask the Department for Transport for the police's opinion on what caused each collision. It is not in the open files, and it would help to study risky driving.
 
 ## References
 
@@ -422,4 +443,6 @@ All the scripts are in `src/`. The tables are in `05_results/tables/`. "Shown" m
 | 5 | Likely range of one square | `models/likely_range.py` | `range_check.csv` |
 | 5 | Types of area | `models/check_fairness.py` | `fairness_check.csv` |
 | 5 | Rain | `models/weather_model.py` | `weather_effect.csv` |
+| 5 | Signs of lost control | `models/driving_signs.py` | `driving_signs.csv` |
 | 6 | Numbers in the dashboard | `features/build_dashboard.py`, `features/build_times.py` | `dashboard_squares.csv`, `dashboard_times.csv` |
+| 6 | The model's list and its reasons | `models/predict_next_year.py` | `dashboard_model.csv` |

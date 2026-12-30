@@ -32,6 +32,8 @@ We mixed up one group of clues at a time and measured how much of the 34.1% was 
 
 For a single square, the prediction is a typical square multiplied by one number for each clue. This gives the same result as SHAP, a common explanation method. It shows what the model used, not why collisions happen.
 
+The [dashboard](../03_dashboard/DESIGN.md) shows these numbers in four groups for each square: past collisions here, past collisions nearby, roads and junctions, and traffic. There, the model learned from 2022 to 2025 and predicts 2026. People can switch between its list and the average, and the average comes first. The model chooses 45 squares and the average chooses 46, and 38 are on both lists.
+
 ## How sure we are
 
 Every square has a likely range, made from its past collisions and road length. For example, the highest square averaged 8.5 collisions a year. Its range for 2025 was 3 to 13, and the real number was 3. The range was made to be right 90% of the time. In 2023 to 2025 it was right for 98% of all squares, and for 94% to 96% of the busiest 50.

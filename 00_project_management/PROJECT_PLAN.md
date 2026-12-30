@@ -1,7 +1,7 @@
 # Project plan: Edinburgh Collision Hotspot Explorer
 
-**Current phase:** Phase 9, final report and presentation
-**Last updated:** 27 December 2026
+**Current phase:** Phase 9, final report and presentation. The user test is next
+**Last updated:** 30 December 2026
 
 The phases run in order and have no fixed dates. A phase is finished when its "Done when" line is true, not when a certain amount of time has passed.
 
@@ -44,7 +44,8 @@ Phase 5 repeated this check with all 975 squares that contain a road, and also g
 | 6 | Machine learning | Done |
 | 7 | Explanations, uncertainty and fairness | Done |
 | 8 | Decision-support dashboard | Built. Only the test with people is left |
-| 9 | Final report and presentation | **Current** |
+| 9 | Final report and presentation | **Current.** Written, and the user test will be added |
+| 10 | Signs of lost control, and machine learning in the dashboard | Done |
 
 ## 4. Phases
 
@@ -178,6 +179,21 @@ Stop here and make the work presentable before starting machine learning.
 **Output:** report, briefing, slides and finished repository
 **Done when:** every number in the report can be traced to code.
 
+### Phase 10: Two additions
+
+We added this phase after a review of the research tasks. Two of them were not fully covered: patterns of risky driving, and AI in the dashboard.
+
+- [x] Write the rules for "signs of lost control", and say that we had already looked at the data once
+- [x] Find when these signs are more common, with a test and a results table
+- [x] Let the final model choose places for 2026, and save its reasons
+- [x] Let people switch between the two lists in the dashboard
+- [x] Take a new picture of the dashboard, and update the slides
+
+**Skills:** defining a measure, count regression, explainable AI in a dashboard
+**Output:** `04_reports/driving_signs.md` and a second list in the dashboard
+**Done when:** a user can compare the two lists and see why the model chose a place.
+**Result:** signs of lost control were more common on faster roads, on wet or icy roads and late at night. The two lists share 38 places.
+
 ## 5. How the project covers the research tasks
 
 | Task area | Where it is shown | Evidence today |
@@ -185,11 +201,11 @@ Stop here and make the work presentable before starting machine learning.
 | Collect and prepare traffic, weather and incident data | Phases 3 and 4 | Collision, weather, traffic and road data cleaned and joined, with automatic tests and a data dictionary |
 | Find patterns by place and time | Phases 3 and 5 | Patterns by month, weekday, hour, road type and road user, with five findings. Hotspot maps, a density map, a check of three square sizes, and a model of rain and time |
 | Build and evaluate hotspot models | Phases 5 and 6 | Three baselines and three models compared, tested on new years and hidden places, with one final test on 2025 |
-| Predict risky driving behaviour | Discussed as a limit | Not covered: open data does not measure it |
-| Design and test a dashboard | Phase 8 | Working dashboard with three pages, a design page and automatic tests. The test with people is next |
+| Find patterns linked to risky driving | Phase 10 | Partly covered: signs of lost control by speed limit, time, road surface and junction. Open data does not record speeding, phone use or alcohol |
+| Design and test a dashboard | Phases 8 and 10 | Working dashboard with three pages, two lists to compare, the model's reasons for each place, and automatic tests. The test with people is next |
 | Search literature and write reports | Phases 2 and 9 | Literature review of ten sources, and a complete draft of the final report |
 | Use AI ethically and transparently | Phases 2 and 7 | Ethics note, model card, and a check of errors in more and less deprived areas |
-| Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page briefing, ten slides with speaker notes, one-page findings summary and two-page checkpoint summary |
+| Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page briefing, 11 slides with speaker notes, one-page findings summary and two-page checkpoint summary |
 
 ## 6. Data notes
 
@@ -230,6 +246,8 @@ Stop here and make the work presentable before starting machine learning.
 | Report that main roads alone find more than the top squares | Motorways and A roads are 9.9% of the road length and had 42.1% of the 2025 collisions. We found this after the final test. Leaving it out would be selective reporting | Agreed |
 | Use January to June 2026 only for one extra test, not for training or new findings | It is half a year and provisional, and it was the only data that we had not used for any choice | Agreed |
 | Explain the model with its own multipliers, not the SHAP package | For this type of model the result is the same, checked once with SHAP, and it needs no extra package | Agreed |
+| Show the model's list in the dashboard, but second | People can compare it with the average and see its reasons. The average stays first, because the model did not beat it | Agreed |
+| Study signs of lost control, not risky driving | Open data records skidding and leaving the road, but not speeding, phone use or alcohol | Agreed |
 | Use deprivation data only to check errors | The project is about places, not people, and a rank describes an area and not a person | Agreed |
 | Show "fewer than 3" for very small numbers in the dashboard | A single crash on a small street could point to one person | Agreed |
 | Keep personal characteristics out of predictions | The project is about places, not people | Agreed |

@@ -22,6 +22,7 @@ We used 2,389 injury collisions that the police recorded from 2021 to 2025. We a
 - **The model was not clearly better.** A test on new data, from January to June 2026, gave the same answer.
 - **One bad year can mislead.** About 40% of one year's hotspots were hotspots again in the next year.
 - **The list is not equal for all areas.** It found only 16% of the collisions in the most deprived areas and 17% in the least deprived.
+- **Loss of control has a pattern.** Signs that a driver lost control were more common on faster roads, on wet or icy roads and from midnight to 6 am.
 
 ## What we recommend
 

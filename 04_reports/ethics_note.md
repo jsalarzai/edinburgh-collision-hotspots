@@ -20,11 +20,11 @@ Collision numbers change by chance, so some predictions will be wrong. In the fi
 
 ## 4. Necessity and proportionality
 
-We need only location, date, time, severity and type of road user, plus road, traffic and weather data. We will leave out details such as age and sex, because the predictions do not need them. Age was used only once, to describe child casualties in the [findings summary](findings_summary.md). We used area deprivation only to check whether errors are worse in some areas. The past average was close in every type of area. The model was too low in the more deprived areas (16% too low in groups 1 to 3 of 5 together), which is another reason to prefer the average.
+We need only location, date, time, severity and type of road user, plus road, traffic and weather data. We will leave out details such as age and sex, because the predictions do not need them. To study [signs of lost control](driving_signs.md), we also used how each vehicle moved, such as skidding or leaving the road, but never who was driving. Age was used only once, to describe child casualties in the [findings summary](findings_summary.md). We used area deprivation only to check whether errors are worse in some areas. The past average was close in every type of area. The model was too low in the more deprived areas (16% too low in groups 1 to 3 of 5 together), which is another reason to prefer the average.
 
 ## 5. Transparency and explainability
 
-Beside every prediction, users must see the likely range, the years of data used, the traffic level where it is known, and this warning: "Recorded crashes only. Some are missing." The [dashboard](../03_dashboard/DESIGN.md) does this.
+Beside every prediction, users must see the likely range, the years of data used, the traffic level where it is known, and this warning: "Recorded crashes only. Some are missing." The [dashboard](../03_dashboard/DESIGN.md) does this. If they choose the machine learning list, they also see its test result and the reasons for each place.
 
 ## 6. Reliability and security
 
@@ -40,6 +40,7 @@ We use public data with no names. It is stored in the project's `01_data` folder
 | A map gives a neighbourhood a bad name | Residents and businesses | "Hotspot" sounds like "bad area" | Name roads, not neighbourhoods |
 | Help goes mostly to the city centre | People in other areas, including the most deprived | The top squares found 53% of collisions in the middle group of areas, but only 16% in the most deprived areas and 17% in the least deprived | Report this result, and say that the top squares must not be the only list |
 | Users trust a prediction more than they should | All road users | One exact number looks certain | Show a range and past errors |
+| Drivers are blamed for a collision | Drivers | "Lost control" can sound like a fault | Say that ice, a fault in the vehicle or another driver can be the cause, and never study single drivers |
 | Old data hides a recent change | People using a redesigned road | The model learns from the old layout | Ask users to check for recent changes |
 
 ## 8. When not to use this
