@@ -1,0 +1,6 @@
+condition,crashes,percent_yes,percent_no,times,low,high
+Midnight to 6 am,84,33.3,16.9,1.72,1.25,2.37
+Wet or icy road,553,24.2,15.3,1.45,1.21,1.75
+Speed limit 40 mph or more,428,29.7,14.7,1.82,1.5,2.2
+Away from junctions,1007,21.2,14.6,1.21,1.01,1.46
+Saturday or Sunday,520,19.8,16.8,1.13,0.93,1.38
