@@ -8,7 +8,7 @@
 
 **What we did.** We used 2,389 injury collisions that the police recorded from 2021 to 2025. We divided the city into 975 squares of 500 m and compared three models with simple methods. Each method chose squares with 10% of the road length, and we counted how many of the next year's collisions happened there. We used 2025 for one final test, and January to June 2026 for one extra test.
 
-**What we found.** The model was not clearly better. In 2025, the model and the average of past years each found 160 of 469 collisions (34.1%). The difference was 0 points, with a 95% range from -4.1 to 3.7. Main roads alone found more, with 42.1%. The extra test gave the same answers.
+**What we found.** Our best model was not clearly better than the simple average. In 2025, each of them found 160 of 469 collisions (34.1%). The difference was 0 points, with a 95% range from -4.1 to 3.7. Main roads alone found more, with 42.1%. The extra test gave the same answers.
 
 **What we recommend.** Use the simple average and look at main roads first, but do not use this as the only list. The numbers are counts and not risk, and some collisions are never recorded. The results must not be used to decide where police patrol.
 
@@ -44,13 +44,13 @@ To answer it well, we also asked five smaller questions:
 
 Section 5 answers questions 1 to 3, section 6 answers question 4, and sections 7 and 8 answer question 5.
 
-The short answer to the main question is that we found no clear improvement. In a final test on 2025, our final model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length. An even simpler rule, looking only at motorways and A roads, found 42.1% with about the same length of road. A smaller test on new data, from January to June 2026, gave the same answers.
+The short answer to the main question is that we found no clear improvement.
 
 ### Who this can help
 
 This report is for road safety teams and researchers. If a simple method finds as many collisions as machine learning, a team can use the simple one. It is easier to explain to the public and easier to check. The project also shows how to test such a tool fairly before anyone uses it.
 
-The project is about places, not people, and it is not an official tool.
+This is a learning project, not an official tool.
 
 ## 2. Background
 
@@ -113,7 +113,7 @@ We used six sources. All of them are open data, so anyone can download them and 
 | Roads | Length and type of each road | About 2,000 km | Ordnance Survey |
 | Weather | Rain in each hour | 43,823 hours | Open-Meteo |
 | City boundary | Which places are in Edinburgh | One boundary | Office for National Statistics |
-| Deprivation ranks | A check of the errors in poorer and richer areas | 597 small areas | Scottish Government |
+| Deprivation ranks | A check of the errors in more and less deprived areas | 597 small areas | Scottish Government |
 
 ### The collisions
 
@@ -122,6 +122,8 @@ Each row is one collision in which at least one person was hurt. Of the 2,389 co
 We start in 2021 for a reason. Edinburgh introduced most of its 20 mph limits from 2016 to 2018, and the police changed how they record injuries in 2019 [1]. Our data starts after both changes. But 2021 was still not a normal year, because of Covid. Traffic on the main roads grew by about 16% from 2021 to 2025.
 
 ### How we joined the data
+
+We did all the map work (GIS) in Python with GeoPandas: cutting the roads at the city boundary, measuring their length, and putting each collision in a square.
 
 We divided the city into squares of 500 m and kept the 975 squares that contain a road. Each collision belongs to the square where it happened. Three collisions are just outside the edge of our road map, so the squares hold 2,386 collisions. In 485 squares, no collision was recorded.
 
@@ -147,13 +149,13 @@ Every method had to answer the same question: if a team can check only 10% of Ed
 
 ### The squares
 
-We divided the city into squares of 500 m. We kept the squares with no recorded collision, because a collision could still happen there later.
+We ranked the 500 m squares from section 3. We kept the squares with no recorded collision, because a collision could still happen there later.
 
 We also tried 250 m and 1 km. The small squares found 48% of the collisions when we chose and scored them with the same years, but only 36% in a new year. With 500 m squares, the two numbers were 36% and 34%. The small squares still found slightly more in the new year, but most of their advantage disappeared. We kept 500 m because its result was more stable.
 
 ### The score
 
-Each method ranks the 975 squares. We take the highest squares until they hold 10% of the road length. The score is the share of the next year's collisions that happen inside them. Choosing roads by chance would find about 10%.
+Each method ranks the 975 squares. We take the highest squares until they hold 10% of the road length. We call them the top squares, or hotspots. The score is the share of the next year's collisions that happen inside them. Choosing roads by chance would find about 10%.
 
 We use road length and not the number of squares, because some squares have much more road than others [3].
 
@@ -195,6 +197,8 @@ With other collisions by chance, each score would be a little different. To meas
 
 We also set a rule before the final test: if the range of the difference between the model and the average includes 0, the model is not clearly better, and we recommend the simple average.
 
+For one square, we give a likely range for the next year. It uses the past collisions and the road length of the square, and it is made to be right 90% of the time.
+
 ### Three more checks
 
 - **Main roads only.** We compared the squares with a rule that needs no collision data: look at all motorways and A roads, which are 9.9% of the road length. A collision counts if it is closer to a main road than to any other road. We added this check after the final test, so it was not part of the first plan.
@@ -211,7 +215,7 @@ After each main result, we say what it shows and what it cannot show.
 
 *Figure 1. Recorded injury collisions in each 500 m square, 2021 to 2025.*
 
-The 46 highest squares hold 10% of the road length and 36% of the collisions from 2021 to 2025. Most of them are in or near the city centre. Others are near Crewe Toll, on St John's Road and by the City Bypass.
+The 46 highest squares hold 10% of the road length and 36% of the collisions from 2021 to 2025. Ten of the 13 highest squares are in or near the city centre. The other three are by the City Bypass, on St John's Road and near Crewe Toll.
 
 **This shows** where the police recorded the most collisions. **This cannot show** where a journey is most dangerous, because busy places have more collisions.
 
@@ -223,7 +227,7 @@ But the same places also had fewer collisions one year later. The hotspots of 20
 
 ### The model did not beat the simple average
 
-We first compared three models with the average on 2023 and 2024. The scores were close. In 2024, for example, the average found 33.5% and each model found 32.4%. In places that they had not seen, random forest and gradient boosting lost much of their score, but the count regression did not. So we chose the count regression for the final test.
+We first compared three models with the average on 2023 and 2024. The scores were close. In 2024, for example, the average found 33.5% and each model found 32.4%. The adjusted average was not clearly better either: it found 28.8% in 2023 and 30.1% in 2024, against 28.3% and 33.5% for the simple average. In places that they had not seen, random forest and gradient boosting lost much of their score, but the count regression did not. For example, random forest fell from 32.4% to 24.7% in 2024, and the count regression stayed at 32.4%. So we chose the count regression for the final test.
 
 | Final test on 2025 | Collisions found | Share | 95% range |
 |---|---|---|---|
@@ -264,7 +268,7 @@ The model relies mostly on past collisions. When we mixed up all the clues about
 
 The model is too low in the busiest squares. In its top eight squares it predicted 4.3 collisions on average, and the real average was 6.5. Quiet squares are not always safe. The 512 squares with no collision from 2021 to 2024 had 31 collisions in 2025.
 
-One number for one square is also uncertain. The highest square had 8.5 collisions a year on average. Its likely range for 2025 was 3 to 13, and the real number was 3.
+One number for one square is also uncertain. The highest square had 8.5 collisions a year on average. Its likely range for 2025 was 3 to 13, and the real number was 3. We tested these ranges on 2023, 2024 and 2025. The real number was inside the range for about 98% of all squares, and for 94% to 96% of the 50 busiest squares.
 
 ### Is the result fair to different areas?
 
@@ -287,7 +291,7 @@ But the top squares miss most collisions in the most deprived areas and also in 
 
 - **Time.** About 27% of the collisions (647 of 2,389) happened from 4 to 7 pm. The roads may also be busier then, so this does not prove that driving is riskier.
 - **Month.** August had the most collisions (246 in five years) and January had the fewest (169). January is probably low partly because of the Covid lockdown in 2021. We do not know why August is high. Visitors and festivals are one possible reason, but we have no data about them.
-- **People walking.** They were 21% of all people hurt, but 32% of the people killed or seriously injured.
+- **People walking.** They were 21% of all people hurt (608 of 2,946), but 32% of the people killed or seriously injured (248 of 781).
 - **Rain.** We found no clear effect. Wet hours had 9% more collisions than dry hours, but it rains more often during the day, when there are also more collisions. After we allowed for time, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09). A ratio of 1 means no difference. The weather data is one estimate for the whole city, so it could hide a small effect.
 
 The [findings summary](findings_summary.md), the [model results](model_results.md) and the [model card](model_card.md) give more detail.
@@ -300,7 +304,7 @@ We built a small dashboard for a road safety analyst at a council. This person k
 
 *Figure 2. The first page of the dashboard.*
 
-It has three pages:
+The dashboard says "crash" and not "collision", because it is a simpler word. It has three pages:
 
 - **Where to look first:** a map and a list of 46 places. A click on a square shows its recorded collisions, the likely range for 2026 and the traffic on its main roads.
 - **When crashes happen:** the hours, days and months with the most collisions.
@@ -324,7 +328,7 @@ Two or three people will try three tasks without help: find one place to visit f
 ### What a road safety team could do
 
 1. **Start with a simple list.** The average of past years is easy to calculate and easy to explain, and our model was not clearly better.
-2. **Look at the main roads first.** They have about 10% of the road length, and they had 42% of the collisions in 2025.
+2. **Look at the main roads first.** They have about 10% of the road length, and they had 42% of the collisions in 2025. A team can start with the main roads inside the top squares.
 3. **Use several years, not one.** One bad year can be chance.
 4. **Look outside the list too.** About two thirds of the collisions in 2025 happened outside the top squares.
 5. **Visit the place.** The data shows where collisions happened, but not why.

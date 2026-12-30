@@ -43,7 +43,7 @@ Phase 5 repeated this check with all 975 squares that contain a road, and also g
 | | **Checkpoint: first complete version** | Done |
 | 6 | Machine learning | Done |
 | 7 | Explanations, uncertainty and fairness | Done |
-| 8 | Decision-support dashboard | Built. The test with people is next |
+| 8 | Decision-support dashboard | Built. Only the test with people is left |
 | 9 | Final report and presentation | **Current** |
 
 ## 4. Phases
@@ -167,10 +167,12 @@ Stop here and make the work presentable before starting machine learning.
 ### Phase 9: Final report and presentation
 
 - [x] Write a complete draft of the report
-- [ ] Read the whole report, correct it, and add the user test
-- [ ] Write a one-page briefing for a steering group
-- [ ] Prepare a 10-minute presentation
-- [ ] Check that a fresh copy of the repository runs from the README
+- [x] Trace every number in the report's tables to a script
+- [x] Write a one-page [briefing](../04_reports/briefing.md) for a steering group
+- [x] Prepare a 10-minute presentation with speaker notes
+- [x] Check that a fresh copy of the repository runs from the README
+- [ ] Read the whole report and correct it
+- [ ] Add the user test to the report
 
 **Skills:** academic writing, briefing, presenting
 **Output:** report, briefing, slides and finished repository
@@ -187,7 +189,7 @@ Stop here and make the work presentable before starting machine learning.
 | Design and test a dashboard | Phase 8 | Working dashboard with three pages, a design page and automatic tests. The test with people is next |
 | Search literature and write reports | Phases 2 and 9 | Literature review of ten sources, and a complete draft of the final report |
 | Use AI ethically and transparently | Phases 2 and 7 | Ethics note, model card, and a check of errors in more and less deprived areas |
-| Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page findings summary and two-page summary of the first complete version |
+| Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page briefing, ten slides with speaker notes, one-page findings summary and two-page checkpoint summary |
 
 ## 6. Data notes
 

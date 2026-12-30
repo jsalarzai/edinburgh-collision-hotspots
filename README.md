@@ -2,7 +2,9 @@
 
 An independent research portfolio project that uses open data to study where and when road collisions concentrate in Edinburgh, and tests whether machine learning can predict next year's hotspots better than a simple ranking of past collisions.
 
-> **Status:** in progress. The literature review, ethics note and exploratory analysis are finished, with a [one-page summary of five findings](04_reports/findings_summary.md). The data is cleaned, joined and tested, and explained in a [data dictionary](04_reports/data_dictionary.md). The hotspot maps and three simple baselines are finished, with a [two-page summary](04_reports/checkpoint_summary.md). Three machine learning models have been tested, and the [model results](04_reports/model_results.md) are written up. A [model card](04_reports/model_card.md) explains what the model relies on and where it is wrong. A small [dashboard](03_dashboard/DESIGN.md) shows the places, the likely ranges and the limits. Two or three people will try it next. The [final report](04_reports/final_report.md) is a complete draft. See the [project plan](00_project_management/PROJECT_PLAN.md) for the current phase.
+> **Status:** complete, except for one step: two or three people will test the dashboard next.
+>
+> **Short of time?** Read the [one-page briefing](04_reports/briefing.md). For the full story, read the [final report](04_reports/final_report.md).
 
 ## The problem
 
@@ -49,6 +51,18 @@ You can start it without downloading any data, after step 1 in [Getting started]
 ```bash
 uv run streamlit run 03_dashboard/app.py
 ```
+
+## Documents
+
+| Document | What it tells you |
+|---|---|
+| [Briefing](04_reports/briefing.md) | The answer and four recommendations, on one page |
+| [Final report](04_reports/final_report.md) | The whole study: question, data, method, results and limits |
+| [Model results](04_reports/model_results.md) and [model card](04_reports/model_card.md) | How the models were tested, what they rely on and where they are wrong |
+| [Literature review](04_reports/literature_review.md) and [ethics note](04_reports/ethics_note.md) | The reasons behind the method, and who could be harmed |
+| [Findings summary](04_reports/findings_summary.md) and [checkpoint summary](04_reports/checkpoint_summary.md) | The first patterns, and the result before machine learning |
+| [Data dictionary](04_reports/data_dictionary.md) | Each table, its licence and its known problems |
+| [Project plan](00_project_management/PROJECT_PLAN.md) | Each phase, and the main decisions with their reasons |
 
 ## Scope
 
@@ -104,7 +118,7 @@ The main measure is the share of next year's collisions that fall in the highest
 01_data/                 Raw, interim, processed and external data (not in Git)
 02_notebooks/            Exploratory analysis
 03_dashboard/            Streamlit dashboard, its design and its user test
-04_reports/              Literature review, ethics note, findings, model results, model card, data dictionary and final report (planned)
+04_reports/              Briefing, final report and the other documents listed above
 05_results/              Figures and results tables
 src/                     Python code: data pipeline (data/), model inputs and dashboard tables (features/), maps and checks (visualization/), baselines, weather and models (models/)
 tests/                   Automated checks
@@ -133,6 +147,8 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
    ```bash
    uv run python src/data/build_all.py
    ```
+
+   The weather site has a daily limit. If you see "Too Many Requests", run this step again the next day.
 
 5. Check the data with the automatic tests. Run step 4 first, because the tests use its files:
 
