@@ -7,8 +7,12 @@ address = "localhost"  # Only this computer can open the dashboard
 [browser]
 gatherUsageStats = false
 
+[client]
+toolbarMode = "viewer"  # Hide the "Deploy" button, which is only for developers
+
 [theme]
 base = "light"
+primaryColor = "#1757ac"  # The same blue as the map, because red looks like an alarm
 # Smaller titles and numbers, so that more of the page fits on the screen
 headingFontSizes = ["2rem", "1.5rem"]
 metricValueFontSize = "1.5rem"

@@ -20,10 +20,11 @@ with st.sidebar:
         "many may just be busy.\n\n"
         "Do not use this dashboard to decide where police patrol."
     )
-    st.caption(
-        "A learning project, not an official tool. Data: Department for Transport, "
-        "Open Government Licence v3.0. Contains OS data © Crown copyright and "
-        "database right 2026. Background map © OpenStreetMap contributors, © CARTO."
+    # Small text in the normal colour is easier to read than a grey caption
+    st.write(
+        ":small[A learning project, not an official tool. Data: Department for "
+        "Transport, Open Government Licence v3.0. Contains OS data © Crown copyright "
+        "and database right 2026. Background map © OpenStreetMap contributors, © CARTO.]"
     )
 
 page.run()

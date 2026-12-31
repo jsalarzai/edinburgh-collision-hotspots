@@ -19,7 +19,7 @@ COLOURS = {
     "21 to 41": "#0b2f63",
 }
 EDGES = [2, 5, 10, 20, 41]
-ORANGE = "#e07a1f"  # The border of the places on the list
+ORANGE = "#b4500b"  # The border of the places on the list
 
 # Two ways to choose the places. Each one has its own list and its own number
 METHODS = {
@@ -108,14 +108,18 @@ def draw_map(squares, place_name):
         # The colours change slowly, so the map does not flash after a click
         transitions={"getFillColor": 1000},
     )
-    on_list = pdk.Layer(
-        "PolygonLayer",
-        squares.loc[squares["chosen"], ["corners"]],
-        get_polygon="corners",
-        filled=False,
-        get_line_color=[*bytes.fromhex(ORANGE[1:])],
-        line_width_min_pixels=2,
-    )
+    # The white line below the orange one makes it easy to see on every blue
+    on_list = [
+        pdk.Layer(
+            "PolygonLayer",
+            squares.loc[squares["chosen"], ["corners"]],
+            get_polygon="corners",
+            filled=False,
+            get_line_color=[*bytes.fromhex(colour[1:])],
+            line_width_min_pixels=width,
+        )
+        for colour, width in [("#ffffff", 5), (ORANGE, 3)]
+    ]
     # A black border moves to the chosen place in 0.7 seconds, and the map stays still.
     # Before a choice, this border is around the whole city, and nobody can see it
     city = find_corners("308000_656000", size=28000)
@@ -130,7 +134,7 @@ def draw_map(squares, place_name):
         transitions={"getPolygon": 700, "getLineColor": 700},
     )
     return pdk.Deck(
-        layers=[all_squares, on_list, place],
+        layers=[all_squares, *on_list, place],
         initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.225, zoom=10.1),
         map_style="light",
         tooltip={
@@ -178,12 +182,17 @@ def show_reasons(place):
         return
     effects = [f"×{place[name]:.1f}" for name in REASONS]
     table = {"Reason": REASONS.values(), "Effect": effects}
-    st.table(table, hide_index=True, hide_header=False)
-    st.caption(
+    st.table(
+        table,
+        hide_index=True,
+        hide_header=False,
+        alt="Four reasons, and how each one changes the model's number",
+    )
+    st.write(
         "×2.0 doubles the model's number, compared with a typical square, and "
         "×1.0 means no change. This explains the model, not why crashes happen."
     )
-    st.caption(
+    st.write(
         f"The model's number for 2026 is {place['model_number']:.1f}. In our tests it "
         "was too low for the busiest places, so use the likely range above."
     )
@@ -231,6 +240,7 @@ def show_list(squares, number):
             "On both lists": both.map({True: "yes", False: "no"}),
         },
         hide_index=True,
+        alt="The places on this list, with their crashes and their traffic",
     )
 
 
@@ -274,7 +284,12 @@ with map_side:
     st.write("**Recorded injury crashes, 2021 to 2025.** Some are missing.")
     # The key keeps the same map, so only its colours and borders change
     st.pydeck_chart(
-        draw_map(squares, place_name), height=450, on_select=choose_on_map, key="map"
+        draw_map(squares, place_name),
+        height=450,
+        on_select=choose_on_map,
+        key="map",
+        alt="Map of Edinburgh with 975 squares. About half of the places to look at "
+        "first are in or near the city centre. The list below the map has them all.",
     )
     # Above the map, its small buttons would cover the legend
     show_legend()

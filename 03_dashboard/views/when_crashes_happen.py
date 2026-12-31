@@ -51,7 +51,7 @@ def draw_bars(table, busy):
 def draw_week(table):
     """Return a table of coloured boxes, one for each day and time."""
     label = table["crashes"].map("{:.0f}".format).where(table["crashes"].notna(), "<3")
-    table = table.assign(label=label, crashes=table["crashes"].fillna(0))
+    table = table.assign(label=label, darkness=table["crashes"].fillna(0))
     base = alt.Chart(table).encode(
         x=alt.X(
             "name",
@@ -72,12 +72,12 @@ def draw_week(table):
         ],
     )
     boxes = base.mark_rect(stroke="white", strokeWidth=2).encode(
-        color=alt.Color("crashes", scale=alt.Scale(range=BLUES), legend=None)
+        color=alt.Color("darkness", scale=alt.Scale(range=BLUES), legend=None)
     )
     numbers = base.mark_text(fontSize=14).encode(
         text="label",
         color=alt.condition(
-            "datum.crashes > 60", alt.value("white"), alt.value("black")
+            "datum.darkness > 60", alt.value("white"), alt.value("black")
         ),
     )
     return (boxes + numbers).properties(height=320)
@@ -96,19 +96,31 @@ st.write(
     "About 27% of crashes happen in these three hours. "
     "If you visit a place, try to see it at this time too."
 )
-st.altair_chart(draw_bars(hours.assign(name=hours["time"].map(clock)), [16, 17, 18]))
+st.altair_chart(
+    draw_bars(hours.assign(name=hours["time"].map(clock)), [16, 17, 18]),
+    alt="Bar chart with the crashes in each hour. There are very few at night, a small "
+    "peak at 8 am, and the most from 4 pm to 7 pm.",
+)
 
 st.header("Friday is different in the early afternoon")
 st.write(
     "From 12 pm to 3 pm, Friday had 104 crashes. Monday to Thursday had 59 to 67. "
     'We write "<3" when the number is fewer than 3.'
 )
-st.altair_chart(draw_week(week.assign(name=week["time"].map(TIMES))))
+st.altair_chart(
+    draw_week(week.assign(name=week["time"].map(TIMES))),
+    alt="Table with the crashes for each day and time. From Monday to Friday, 3 to 6 pm "
+    "has the most crashes. On Friday, 12 to 3 pm is almost as busy.",
+)
 
 st.header("August had the most crashes, and January had the fewest")
 st.write("We do not know why. Other years could be different.")
 name = months["time"].map(lambda month: MONTHS[month - 1])
-st.altair_chart(draw_bars(months.assign(name=name), [8]))
+st.altair_chart(
+    draw_bars(months.assign(name=name), [8]),
+    alt="Bar chart with the crashes in each month. August has the most, with 246. "
+    "January has the fewest, with 169.",
+)
 
 st.info(
     "These are counts, not risk. More people travel in the late afternoon, "
