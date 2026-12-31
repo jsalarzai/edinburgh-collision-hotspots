@@ -251,7 +251,7 @@ We added this phase after a review of the research tasks. Two of them were not f
 | Move only the border of the chosen place, never the map | The motion shows people where the place is. If the whole map moved, they could lose their place | Agreed |
 | Study signs of lost control, not risky driving | Open data records skidding and leaving the road, but not speeding, phone use or alcohol | Agreed |
 | Use deprivation data only to check errors | The project is about places, not people, and a rank describes an area and not a person | Agreed |
-| Show "fewer than 3" for very small numbers in the dashboard | A single crash on a small street could point to one person | Agreed |
+| Show "fewer than 3" for very small numbers in the dashboard and on the maps | A single crash on a small street could point to one person | Agreed |
 | Keep personal characteristics out of predictions | The project is about places, not people | Agreed |
 
 ## 9. Reading

@@ -378,7 +378,7 @@ This project is about places, not people. But a map can still hurt people if som
 |---|---|---|
 | Police patrol only the places on the map, record more there, and the map sends them back [5] | Communities that are patrolled more | We say clearly that it is not for patrols |
 | A place with few records looks safe | Cyclists especially, because fewer of their injuries can be linked to police records [2] | We warn that "no records" does not mean "safe" |
-| Someone recognises one person's collision | People in collisions and their families | The dashboard shows "fewer than 3" for very small numbers |
+| Someone recognises one person's collision | People in collisions and their families | The dashboard and the maps show "fewer than 3" for very small numbers |
 | Help goes mostly to the city centre | People in the most deprived areas, and in other areas outside the centre | We report this result, and say that this must not be the only list |
 | A neighbourhood gets a bad name | Residents and businesses | We name streets, not neighbourhoods |
 | People trust one number too much | All road users | We show ranges and past errors |

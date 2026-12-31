@@ -11,22 +11,23 @@ PROJECT_FOLDER = Path(__file__).resolve().parents[2]
 SQUARES_PATH = PROJECT_FOLDER / "01_data" / "processed" / "edinburgh_squares_500m.gpkg"
 FIGURES_FOLDER = PROJECT_FOLDER / "05_results" / "figures"
 
-# From no crashes (grey) to the most crashes (dark blue)
-COLOURS = ["#ececec", "#b6d5f8", "#6aabf1", "#257de0", "#1757ac", "#0b2f63"]
+# From very few crashes (grey) to the most crashes (dark blue)
+COLOURS = ["#d0d0d0", "#6aabf1", "#257de0", "#1757ac", "#0b2f63"]
 
+# Very small numbers share one group, so that no single person's crash can be seen
 MAPS = [
     {
         "column": "crashes",
         "title": "Recorded injury crashes in Edinburgh, 2021 to 2025",
-        "edges": [-1, 0, 2, 5, 10, 20, 41],
-        "names": ["0", "1 to 2", "3 to 5", "6 to 10", "11 to 20", "21 to 41"],
+        "edges": [-1, 2, 5, 10, 20, 41],
+        "names": ["fewer than 3", "3 to 5", "6 to 10", "11 to 20", "21 to 41"],
         "file": "hotspot_map_500m.png",
     },
     {
         "column": "fatal_or_serious",
         "title": "Fatal or serious crashes in Edinburgh, 2021 to 2025",
-        "edges": [-1, 0, 2, 4, 6, 9, 17],
-        "names": ["0", "1 to 2", "3 to 4", "5 to 6", "7 to 9", "10 to 17"],
+        "edges": [-1, 2, 4, 6, 9, 17],
+        "names": ["fewer than 3", "3 to 4", "5 to 6", "7 to 9", "10 to 17"],
         "file": "serious_map_500m.png",
     },
 ]

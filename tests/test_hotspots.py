@@ -4,7 +4,7 @@ import build_grid
 import geopandas as gpd
 import pytest
 from baselines import make_baselines
-from map_hotspots import SQUARES_PATH, top_squares
+from map_hotspots import MAPS, SQUARES_PATH, top_squares
 
 
 @pytest.fixture(scope="module")
@@ -29,6 +29,12 @@ def test_top_squares_hold_at_most_10_percent_of_road(squares):
     top = squares["square_id"].isin(top_squares(squares, "crashes"))
     share = squares.loc[top, "road_m"].sum() / squares["road_m"].sum()
     assert 0.09 < share <= 0.10
+
+
+def test_maps_do_not_show_very_small_numbers():
+    for item in MAPS:
+        assert item["names"][0] == "fewer than 3"
+        assert item["edges"][1] == 2
 
 
 def test_baselines_do_not_use_the_test_year(squares):
