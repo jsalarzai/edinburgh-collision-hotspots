@@ -26,23 +26,28 @@ METHODS = {
     "Simple average": {
         "list": "look_first",
         "number": "past_average",
-        "percent": 36,
+        "test": (
+            "**We recommend this list.** In our tests, it found 34% of the crashes in "
+            "2025 and 29% in January to June 2026."
+        ),
         "about": (
-            "**We recommend this list.** It ranks the squares by their average "
-            "crashes per year. In our tests, it found 34% of the crashes in 2025 "
-            "and 29% in January to June 2026."
+            "This list ranks the squares by their average crashes per year. The places "
+            "on it hold only 10% of the city's roads, but 36% of its recorded crashes."
         ),
     },
     "Machine learning": {
         "list": "model_first",
         "number": "model_number",
-        "percent": 34,
+        "test": (
+            "**Use this list to compare.** In our tests, it found 34% of the crashes in "
+            "2025 and 26% in January to June 2026."
+        ),
         "about": (
-            "**Use this list to compare.** A model learned from past years which "
-            "squares may have the most crashes. In our tests, it found 34% of the "
-            "crashes in 2025 and 26% in January to June 2026, so it was not better "
-            "than the simple average. It also predicted too few crashes in the "
-            "busiest places and in the more deprived areas."
+            "A model learned from past years which squares may have the most crashes. "
+            "The places on its list hold only 10% of the city's roads, but 34% of its "
+            "recorded crashes. The model was not better than the simple average. It also "
+            "predicted too few crashes in the busiest places and in the more deprived "
+            "areas."
         ),
     },
 }
@@ -126,7 +131,7 @@ def draw_map(squares, place_name):
     )
     return pdk.Deck(
         layers=[all_squares, on_list, place],
-        initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.25, zoom=10.1),
+        initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.225, zoom=10.1),
         map_style="light",
         tooltip={
             "text": "{streets}\nCrashes in 5 years: {crashes}",
@@ -146,6 +151,7 @@ def show_legend():
         for box, colour, name in items
     ]
     st.markdown(" &nbsp; ".join(boxes), unsafe_allow_html=True)
+    st.write("Each square is 500 m wide.")
 
 
 def traffic_text(vehicles):
@@ -170,11 +176,12 @@ def show_reasons(place):
     if pd.isna(place["model_number"]):
         st.write("Not shown, because this place has fewer than 3 recorded crashes.")
         return
-    effects = [f"× {place[name]:.1f}" for name in REASONS]
-    st.dataframe({"Reason": REASONS.values(), "Effect": effects}, hide_index=True)
+    effects = [f"×{place[name]:.1f}" for name in REASONS]
+    table = {"Reason": REASONS.values(), "Effect": effects}
+    st.table(table, hide_index=True, hide_header=False)
     st.caption(
-        "× 2.0 doubles the model's number, compared with a typical square, and "
-        "× 1.0 means no change. This explains the model, not why crashes happen."
+        "×2.0 doubles the model's number, compared with a typical square, and "
+        "×1.0 means no change. This explains the model, not why crashes happen."
     )
     st.caption(
         f"The model's number for 2026 is {place['model_number']:.1f}. In our tests it "
@@ -184,14 +191,20 @@ def show_reasons(place):
 
 def show_details(place, method):
     """Show everything we know about one place, and one reason to be careful."""
-    st.subheader(place["streets"])
+    st.header(place["streets"])
     st.write(lists_text(place))
 
-    left, right = st.columns(2)
-    left.metric("Crashes in 5 years", place["crashes"])
-    right.metric("Fatal or serious", place["fatal_or_serious"])
-    left.metric("Likely crashes in 2026", place["likely_next_year"])
-    right.metric("Main road vehicles per day", traffic_text(place["vehicles_per_day"]))
+    # On a narrow screen, the numbers move below each other, so nothing is cut
+    first_row, second_row = st.container(horizontal=True), st.container(horizontal=True)
+    first_row.metric("Crashes in 5 years", place["crashes"], width=145)
+    first_row.metric("Fatal or serious", place["fatal_or_serious"], width=145)
+    second_row.metric("Likely crashes in 2026", place["likely_next_year"], width=145)
+    second_row.metric(
+        "Vehicles per day",
+        traffic_text(place["vehicles_per_day"]),
+        help="On motorways and A roads in 2025",
+        width=145,
+    )
 
     if place["crashes"] == "fewer than 3":
         st.info("Few recorded crashes does not mean that this place is safe.")
@@ -214,7 +227,7 @@ def show_list(squares, number):
             "Crashes in 5 years": first["crashes"],
             "Fatal or serious": first["fatal_or_serious"],
             "Likely crashes in 2026": first["likely_next_year"],
-            "Main road vehicles per day": first["vehicles_per_day"].map(traffic_text),
+            "Vehicles per day": first["vehicles_per_day"].map(traffic_text),
             "On both lists": both.map({True: "yes", False: "no"}),
         },
         hide_index=True,
@@ -230,7 +243,7 @@ def choose_on_map():
 squares = load_squares()
 
 st.title("Where should we look first?")
-method_side, search_side = st.columns([3, 2], gap="large")
+method_side, search_side = st.columns([3, 2], gap="medium")
 with method_side:
     method = st.radio(
         "How should we choose the places?", list(METHODS), horizontal=True
@@ -248,31 +261,24 @@ with search_side:
 
 choice = METHODS[method]
 squares["chosen"] = squares[choice["list"]]
-st.write(choice["about"])
-st.write(
-    "Each square is 500 m wide. Darker squares had more recorded crashes. "
-    "Click on a square, or type a street name, to see its details."
-)
+st.write(choice["test"])
 
-map_side, details_side = st.columns([3, 2], gap="large")
+map_side, details_side = st.columns([3, 2], gap="medium")
 # The details come first, because the map takes longer
 with details_side:
     if place_name:
         show_details(squares.loc[place_name], method)
     else:
-        st.info("Choose a place to see its details here.")
+        st.info("Click on a square, or type a street name, to see its details here.")
 with map_side:
-    st.write("**Recorded injury crashes, 2021 to 2025**")
+    st.write("**Recorded injury crashes, 2021 to 2025.** Some are missing.")
     # The key keeps the same map, so only its colours and borders change
     st.pydeck_chart(
-        draw_map(squares, place_name), height=480, on_select=choose_on_map, key="map"
+        draw_map(squares, place_name), height=450, on_select=choose_on_map, key="map"
     )
     # Above the map, its small buttons would cover the legend
     show_legend()
 
-st.subheader(f"The {squares['chosen'].sum()} places to look at first")
-st.write(
-    f"These squares hold only 10% of the city's roads, but {choice['percent']}% of its "
-    "recorded crashes. A person should check each place before making a decision."
-)
+st.header(f"The {squares['chosen'].sum()} places to look at first")
+st.write(choice["about"], "A person should check each place before making a decision.")
 show_list(squares, choice["number"])

@@ -53,14 +53,14 @@ def test_a_street_name_shows_the_details_and_the_reasons():
     app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
     names = app.selectbox[0].options
     assert len(names) == len(set(names)) == 975
-    assert app.subheader[-1].value == "The 46 places to look at first"
+    assert app.header[-1].value == "The 46 places to look at first"
 
     app.selectbox[0].set_value("Princes Street, South Bridge")
     app.radio[0].set_value("Machine learning").run()
     assert not app.exception
-    assert app.subheader[0].value == "Princes Street, South Bridge"
-    assert app.subheader[-1].value == "The 45 places to look at first"
-    assert app.dataframe[0].value["Reason"].iloc[0] == "Past crashes here"
+    assert app.header[0].value == "Princes Street, South Bridge"
+    assert app.header[-1].value == "The 45 places to look at first"
+    assert app.table[0].value["Reason"].iloc[0] == "Past crashes here"
 
 
 def test_a_click_on_the_map_fills_the_search_box(monkeypatch):
@@ -88,3 +88,5 @@ def test_each_page_opens_and_shows_the_warning(page):
     assert not app.exception
     assert len(app.title) == 1
     assert "Some are missing" in app.sidebar.warning[0].value
+    # A phone hides the side menu, so each page says it too
+    assert any("Some are missing" in text.value for text in app.main.markdown)

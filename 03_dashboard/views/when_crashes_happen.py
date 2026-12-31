@@ -12,15 +12,16 @@ TABLE_PATH = PROJECT_FOLDER / "05_results" / "tables" / "dashboard_times.csv"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
 MONTHS += ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# Each time has two lines, so that the names fit on a phone
 TIMES = {
-    0: "12 to 3 am",
-    3: "3 to 6 am",
-    6: "6 to 9 am",
-    9: "9 am to 12",
-    12: "12 to 3 pm",
-    15: "3 to 6 pm",
-    18: "6 to 9 pm",
-    21: "9 pm to 12",
+    0: "12 to\n3 am",
+    3: "3 to\n6 am",
+    6: "6 to\n9 am",
+    9: "9 am\nto 12",
+    12: "12 to\n3 pm",
+    15: "3 to\n6 pm",
+    18: "6 to\n9 pm",
+    21: "9 pm\nto 12",
 }
 # From few crashes (light blue) to the most crashes (dark blue)
 BLUES = ["#dbeafb", "#6aabf1", "#1757ac", "#0b2f63"]
@@ -56,7 +57,12 @@ def draw_week(table):
             "name",
             sort=None,
             title=None,
-            axis=alt.Axis(labelAngle=0, labelOverlap=False, labelFlush=False),
+            axis=alt.Axis(
+                labelAngle=0,
+                labelOverlap=False,
+                labelFlush=False,
+                labelExpr="split(datum.label, '\\n')",
+            ),
         ),
         y=alt.Y("day", sort=DAYS, title=None),
         tooltip=[
@@ -83,23 +89,23 @@ week = times[times["view"] == "day and time"].sort_values("time")
 months = times[times["view"] == "month"]
 
 st.title("When do crashes happen?")
-st.write("All recorded injury crashes in Edinburgh, 2021 to 2025.")
+st.write("**Recorded injury crashes in Edinburgh, 2021 to 2025.** Some are missing.")
 
-st.subheader("The busiest time is 4 pm to 7 pm")
+st.header("The busiest time is 4 pm to 7 pm")
 st.write(
     "About 27% of crashes happen in these three hours. "
     "If you visit a place, try to see it at this time too."
 )
 st.altair_chart(draw_bars(hours.assign(name=hours["time"].map(clock)), [16, 17, 18]))
 
-st.subheader("Friday is different in the early afternoon")
+st.header("Friday is different in the early afternoon")
 st.write(
     "From 12 pm to 3 pm, Friday had 104 crashes. Monday to Thursday had 59 to 67. "
     'We write "<3" when the number is fewer than 3.'
 )
 st.altair_chart(draw_week(week.assign(name=week["time"].map(TIMES))))
 
-st.subheader("August had the most crashes, and January had the fewest")
+st.header("August had the most crashes, and January had the fewest")
 st.write("We do not know why. Other years could be different.")
 name = months["time"].map(lambda month: MONTHS[month - 1])
 st.altair_chart(draw_bars(months.assign(name=name), [8]))

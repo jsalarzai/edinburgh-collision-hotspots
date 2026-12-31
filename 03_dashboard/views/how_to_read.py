@@ -3,10 +3,11 @@
 import streamlit as st
 
 st.title("How to read this")
+st.write("**This dashboard has recorded crashes only.** Some are missing.")
 
 # Short lines are easier to read, so this page does not use the full width
 with st.container(width=800):
-    st.subheader("What the numbers mean")
+    st.header("What the numbers mean")
     st.markdown(
         """
 | You see | It means |
@@ -16,20 +17,21 @@ with st.container(width=800):
 | **Fatal or serious** | Crashes where someone died or was badly hurt |
 | **Likely crashes in 2026** | The normal range for one year. The real number can still be outside it |
 | **Fewer than 3** | 0, 1 or 2 crashes. We do not show the exact number, to protect people |
-| **Main road vehicles per day** | Traffic on motorways and A roads in 2025. "Not known" means that we have no number |
+| **Vehicles per day** | Traffic on the main roads (motorways and A roads) in 2025. "Not known" means that we have no number |
 | **Orange border** | The place is on the list that you chose |
-| **× 2.0** | This reason doubles the model's number, compared with a typical square |
+| **Black border** | The place that you chose on the map or in the search box |
+| **×2.0** | This reason doubles the model's number, compared with a typical square |
 """
     )
 
-    st.subheader("An example")
+    st.header("An example")
     st.write(
         "The square with Princes Street and South Bridge had 41 crashes in five "
         "years. That is about 8 each year. For 2026 we say 3 to 12, because the "
         "number goes up and down by chance."
     )
 
-    st.subheader("How we choose the places")
+    st.header("How we choose the places")
     st.markdown(
         """
 There are two lists. Each one takes its highest squares until they hold 10% of the
@@ -45,7 +47,7 @@ city's roads.
 """
     )
 
-    st.subheader("How good is it?")
+    st.header("How good is it?")
     st.markdown(
         """
 We counted how many new crashes happened in the chosen 10% of the roads:
@@ -68,7 +70,7 @@ We counted how many new crashes happened in the chosen 10% of the roads:
 """
     )
 
-    st.subheader("What it cannot tell you")
+    st.header("What it cannot tell you")
     st.markdown(
         """
 - **Which place is the most dangerous.** Busy places have more crashes.
@@ -78,7 +80,7 @@ We counted how many new crashes happened in the chosen 10% of the roads:
 """
     )
 
-    st.subheader("Do not use it to")
+    st.header("Do not use it to")
     st.markdown(
         """
 - decide where police patrol

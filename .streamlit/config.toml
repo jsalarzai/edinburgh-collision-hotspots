@@ -9,3 +9,6 @@ gatherUsageStats = false
 
 [theme]
 base = "light"
+# Smaller titles and numbers, so that more of the page fits on the screen
+headingFontSizes = ["2rem", "1.5rem"]
+metricValueFontSize = "1.5rem"
