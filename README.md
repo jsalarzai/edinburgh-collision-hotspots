@@ -22,19 +22,19 @@ Road safety teams have limited time and money, so they need to decide which plac
 4. How can predictions and their uncertainty be explained clearly to people who are not data specialists?
 5. What are the limits and ethical risks of using collision data to support road safety and policing decisions?
 
-A result where the simple baseline is just as good is still a useful answer, and that is what we found.
+A result where the simple baseline is just as good is still a useful answer, and that is what this project found.
 
 ## Results
 
-**The answer to the main question is: no clear improvement.** In one final test on 2025, our best model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length.
+**The answer to the main question is: no clear improvement.** In one final test on 2025, the best model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length.
 
 ![Map of recorded injury collisions in Edinburgh by 500 m square](05_results/figures/hotspot_map_500m.png)
 
 - **Collisions are concentrated.** The 46 highest squares hold 10% of the road length and 36% of the collisions. Ten of the 13 highest squares are in or near the city centre.
 - **Hotspots are partly real and partly chance.** About 40% of one year's hotspots are still hotspots the next year. If it were only chance, this would be about 5%.
-- **We found no clear effect of rain.** Wet hours had 9% more collisions than dry hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
+- **The data showed no clear effect of rain.** Wet hours had 9% more collisions than dry hours. After allowing for hour, weekday, month and year, the difference was gone (ratio 0.99, 95% range 0.90 to 1.09).
 - **The score to beat was 34.1%.** Ranking squares by their average from 2021 to 2024 finds 34.1% of the 2025 collisions in 10% of the road length. Last year's count finds 30.9%, and choosing roads by chance would find about 10%.
-- **The model did not beat it.** A count regression with road, traffic and past collision data also finds 34.1%. The difference is 0 points, with a 95% range from -4.1 to 3.7. We therefore recommend the simple average, which is easier to explain.
+- **The model did not beat it.** A count regression with road, traffic and past collision data also finds 34.1%. The difference is 0 points, with a 95% range from -4.1 to 3.7. The report therefore recommends the simple average, which is easier to explain.
 - **New data gives the same answer.** In an extra test on January to June 2026, the average found 70 of 239 collisions (29.3%) and the model found 63 (26.4%). The difference is not clear (-2.9 points, 95% range -7.4 to 1.1).
 - **Signs of lost control have a pattern.** In 18% of the collisions with a motor vehicle, there was a sign that a driver lost control, such as a skid. These signs were 1.8 times as common where the speed limit is 40 mph or more, 1.7 times from midnight to 6 am and 1.5 times on wet or icy roads. This does not prove risky driving.
 - **Main roads alone find more than both.** Motorways and A roads are also 10% of the road length, and they had 42% of the 2025 collisions. Each square mixes main roads with quiet streets, so ranking pieces of road is a possible next step.
@@ -49,7 +49,7 @@ These are counts of recorded collisions, not adjusted for traffic. They do not s
 
 The dashboard answers one question: "Which places should we look at first?" It shows recorded collisions, a likely range for 2026 and the traffic for each 500 m square. People can click on the map or type a street name. Numbers below 3 are hidden, to protect people.
 
-People can switch between two lists: the simple average, which we recommend, and the machine learning model. The page shows how well each list did in our tests, and why the model gives a place its number.
+People can switch between two lists: the simple average, which the report recommends, and the machine learning model. The page shows how well each list did in the tests, and why the model gives a place its number.
 
 You can [open it online](https://edinburgh-collision-hotspots.streamlit.app). To start it on your own computer, you only need step 1 in [Getting started](#getting-started), and no data:
 
@@ -79,7 +79,7 @@ uv run streamlit run 03_dashboard/app.py
 | Predictions about places | Predictions or scores about people |
 | Great Britain figures, for context | Predicting fatal collisions in Edinburgh, because there are too few |
 
-Risky driving behaviour is part of the wider research area, but open data does not record speeding, phone use or alcohol. We studied the closest thing that it does record: signs that a driver lost control. This project does not claim to predict behaviour.
+Risky driving behaviour is part of the wider research area, but open data does not record speeding, phone use or alcohol. This project studied the closest thing that it does record: signs that a driver lost control. It does not claim to predict behaviour.
 
 ## Data
 
