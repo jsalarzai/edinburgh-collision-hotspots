@@ -62,6 +62,10 @@ def test_a_street_name_shows_the_details_and_the_reasons():
     assert app.header[-1].value == "The 45 places to look at first"
     assert app.table[0].value["Reason"].iloc[0] == "Past crashes here"
 
+    # We do not know the traffic here, so the last reason must say that
+    app.selectbox[0].set_value("Princes Street, The Mound").run()
+    assert "No main road" in app.table[0].value["Reason"].iloc[-1]
+
 
 def test_a_click_on_the_map_fills_the_search_box(monkeypatch):
     # A test cannot click on a map, so a button takes its place

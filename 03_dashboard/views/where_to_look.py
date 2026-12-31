@@ -180,8 +180,11 @@ def show_reasons(place):
     if pd.isna(place["model_number"]):
         st.write("Not shown, because this place has fewer than 3 recorded crashes.")
         return
-    effects = [f"×{place[name]:.1f}" for name in REASONS]
-    table = {"Reason": REASONS.values(), "Effect": effects}
+    reasons = dict(REASONS)
+    if pd.isna(place["vehicles_per_day"]):
+        reasons["traffic"] = "No main road with a traffic count"
+    effects = [f"×{place[name]:.1f}" for name in reasons]
+    table = {"Reason": reasons.values(), "Effect": effects}
     st.table(
         table,
         hide_index=True,
