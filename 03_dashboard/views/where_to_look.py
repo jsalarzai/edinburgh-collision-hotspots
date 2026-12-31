@@ -66,7 +66,7 @@ def find_corners(square_id, size=500):
 
 @st.cache_data
 def load_squares():
-    """Load both tables, and add the shape and the colour of each square."""
+    """Load both tables, and add a shape, a colour and its own name to each square."""
     squares = pd.read_csv(TABLES_FOLDER / "dashboard_squares.csv")
     model = pd.read_csv(TABLES_FOLDER / "dashboard_model.csv")
     squares = squares.merge(model, on="square_id", validate="one_to_one")
@@ -79,35 +79,53 @@ def load_squares():
     squares["colour"] = [
         [*bytes.fromhex(COLOURS[g][1:]), 90 if g == small else 160] for g in group
     ]
-    return squares
+
+    # The search box needs a different name for each square, and shows this order
+    squares = squares.sort_values("past_average", ascending=False, kind="stable")
+    number = squares.groupby("streets").cumcount() + 1
+    with_number = squares["streets"] + ", square " + number.astype(str)
+    squares["streets"] = squares["streets"].where(number == 1, with_number)
+    return squares.set_index("streets", drop=False)
 
 
-def draw_map(squares):
-    """Return a map of all the squares, with a border around the chosen ones."""
+def draw_map(squares, place_name):
+    """Return a map of all the squares, with a border around the important ones."""
+    # This layer has no id, so each new map forgets the last click.
+    # If not, Streamlit would keep all the other squares pale
     all_squares = pdk.Layer(
         "PolygonLayer",
-        squares[["square_id", "corners", "colour", "streets", "crashes"]],
-        id="squares",
+        squares[["corners", "colour", "streets", "crashes"]],
         get_polygon="corners",
         get_fill_color="colour",
         get_line_color=[255, 255, 255],
         line_width_min_pixels=1,
         pickable=True,
+        # The colours change slowly, so the map does not flash after a click
+        transitions={"getFillColor": 1000},
     )
-    borders = pdk.Layer(
+    on_list = pdk.Layer(
         "PolygonLayer",
         squares.loc[squares["chosen"], ["corners"]],
-        id="borders",
         get_polygon="corners",
         filled=False,
         get_line_color=[*bytes.fromhex(ORANGE[1:])],
         line_width_min_pixels=2,
-        pickable=False,
+    )
+    # A black border moves to the chosen place in 0.7 seconds, and the map stays still.
+    # Before a choice, this border is around the whole city, and nobody can see it
+    city = find_corners("308000_656000", size=28000)
+    place = pdk.Layer(
+        "PolygonLayer",
+        [{"corners": squares.loc[place_name, "corners"] if place_name else city}],
+        id="place",
+        get_polygon="corners",
+        filled=False,
+        get_line_color=[0, 0, 0, 255 if place_name else 0],
+        line_width_min_pixels=4,
+        transitions={"getPolygon": 700, "getLineColor": 700},
     )
     return pdk.Deck(
-        layers=[all_squares, borders],
-        # Scrolling the page must not zoom the map. The + and - buttons still work
-        views=[pdk.View("MapView", controller={"scrollZoom": False})],
+        layers=[all_squares, on_list, place],
         initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.25, zoom=10.1),
         map_style="light",
         tooltip={
@@ -203,32 +221,54 @@ def show_list(squares, number):
     )
 
 
+def choose_on_map():
+    """Put the clicked square in the search box, so that both always agree."""
+    for clicked in st.session_state.map.selection.objects.values():
+        st.session_state.place = clicked[0]["streets"]
+
+
 squares = load_squares()
 
 st.title("Where should we look first?")
-method = st.radio("How should we choose the places?", list(METHODS), horizontal=True)
+method_side, search_side = st.columns([3, 2], gap="large")
+with method_side:
+    method = st.radio(
+        "How should we choose the places?", list(METHODS), horizontal=True
+    )
+with search_side:
+    place_name = st.selectbox(
+        "Find a place by street name",
+        squares["streets"],
+        index=None,
+        placeholder="Type a street name",
+        help="Each square has the names of one or two of its streets. "
+        "If you cannot find your street, click on the map.",
+        key="place",
+    )
+
 choice = METHODS[method]
 squares["chosen"] = squares[choice["list"]]
 st.write(choice["about"])
 st.write(
     "Each square is 500 m wide. Darker squares had more recorded crashes. "
-    "Click on a square to see its details."
+    "Click on a square, or type a street name, to see its details."
 )
 
 map_side, details_side = st.columns([3, 2], gap="large")
+# The details come first, because the map takes longer
+with details_side:
+    if place_name:
+        show_details(squares.loc[place_name], method)
+    else:
+        st.info("Choose a place to see its details here.")
 with map_side:
     st.write("**Recorded injury crashes, 2021 to 2025**")
-    # The key keeps the clicked square when people change the method
-    click = st.pydeck_chart(draw_map(squares), height=480, on_select="rerun", key="map")
+    # The key keeps the same map, so only its colours and borders change
+    st.pydeck_chart(
+        draw_map(squares, place_name), height=480, on_select=choose_on_map, key="map"
+    )
     # Above the map, its small buttons would cover the legend
     show_legend()
-with details_side:
-    clicked = click.selection.objects.get("squares")
-    if clicked:
-        place = squares.set_index("square_id").loc[clicked[0]["square_id"]]
-        show_details(place, method)
-    else:
-        st.info("Click on a square to see its details here.")
 
 st.subheader(f"The {squares['chosen'].sum()} places to look at first")
 st.write(

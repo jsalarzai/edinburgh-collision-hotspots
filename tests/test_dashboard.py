@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 import pandas as pd
 import pytest
+import streamlit as st
 from predict_next_year import REASONS
 from streamlit.testing.v1 import AppTest
 
@@ -48,18 +49,34 @@ def test_model_list_has_reasons_and_hides_small_numbers():
     assert typical.between(0.32, 0.36).all()
 
 
-def test_the_model_list_opens_and_a_click_shows_the_reasons(monkeypatch):
-    # Act as if a person clicked on the square with Princes Street
-    objects = {"squares": [{"square_id": "325500_673500"}]}
-    click = SimpleNamespace(selection=SimpleNamespace(objects=objects))
-    monkeypatch.setattr("streamlit.pydeck_chart", lambda *args, **options: click)
-
+def test_a_street_name_shows_the_details_and_the_reasons():
     app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+    names = app.selectbox[0].options
+    assert len(names) == len(set(names)) == 975
     assert app.subheader[-1].value == "The 46 places to look at first"
+
+    app.selectbox[0].set_value("Princes Street, South Bridge")
     app.radio[0].set_value("Machine learning").run()
     assert not app.exception
+    assert app.subheader[0].value == "Princes Street, South Bridge"
     assert app.subheader[-1].value == "The 45 places to look at first"
     assert app.dataframe[0].value["Reason"].iloc[0] == "Past crashes here"
+
+
+def test_a_click_on_the_map_fills_the_search_box(monkeypatch):
+    # A test cannot click on a map, so a button takes its place
+    def fake_map(deck, on_select, **options):
+        st.button("Click on Princes Street", on_click=on_select)
+
+    monkeypatch.setattr("streamlit.pydeck_chart", fake_map)
+    app = AppTest.from_file(str(APP_PATH), default_timeout=30)
+    objects = {"squares": [{"streets": "Princes Street, South Bridge"}]}
+    app.session_state["map"] = SimpleNamespace(
+        selection=SimpleNamespace(objects=objects)
+    )
+    app.run()
+    app.button[0].click().run()
+    assert app.selectbox[0].value == "Princes Street, South Bridge"
 
 
 @pytest.mark.parametrize(
