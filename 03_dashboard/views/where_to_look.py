@@ -253,6 +253,20 @@ def choose_on_map():
         st.session_state.place = clicked[0]["streets"]
 
 
+def protect_map_buttons():
+    """Stop a click on "+" or "-" before it also chooses the square behind it."""
+    st.html(
+        """
+        <script>
+        document.addEventListener("pointerdown", (event) => {
+            if (event.target.closest(".mapboxgl-ctrl")) event.stopPropagation();
+        }, true);
+        </script>
+        """,
+        unsafe_allow_javascript=True,
+    )
+
+
 squares = load_squares()
 
 st.title("Where should we look first?")
@@ -300,3 +314,6 @@ with map_side:
 st.header(f"The {squares['chosen'].sum()} places to look at first")
 st.write(choice["about"], "A person should check each place before making a decision.")
 show_list(squares, choice["number"])
+
+# In Streamlit 1.69, a click on a map button also reaches the map
+protect_map_buttons()

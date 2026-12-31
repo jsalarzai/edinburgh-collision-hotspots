@@ -49,6 +49,8 @@ We looked at the pages in the window sizes of a phone, a tablet and two laptops,
 
 We also checked the pages with [axe](https://github.com/dequelabs/axe-core), a standard tool for accessibility. Before the changes, it found two kinds of problems on each page: weak contrast and a missing heading level. After the changes, it found none. No tool can find every problem, so the test with people is still needed.
 
+When the dashboard was online, a test on a real phone found one more problem. A click on the "+" or "-" button of the map also chose the square behind the button. A short script now stops the click before it reaches the map.
+
 **One limit:** the search box knows only the one or two street names that each square has. For other streets, people must use the map.
 
 ## How we will test it
