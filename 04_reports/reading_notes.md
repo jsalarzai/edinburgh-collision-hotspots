@@ -1,13 +1,8 @@
-# Reading guide and notes
+# Reading notes
 
-Ten sources for Phase 2, in reading order. The first five matter most, so start there. You do not need to read every page: each source lists the sections to read.
+Notes on the ten sources for Phase 2, in reading order. The first five matter most.
 
-**How to use this file**
-
-1. Read the questions for a source before you open it.
-2. Read the sections listed, then fill in the notes in your own words. Two or three short lines each are enough.
-3. Finish with the most important line: what this project will do because of the source.
-4. If you copy a sentence, put it in quotation marks and add the page number.
+For each source, there are questions to answer while reading, notes, and a last part that says what this project will do because of the source.
 
 ## Reading list
 

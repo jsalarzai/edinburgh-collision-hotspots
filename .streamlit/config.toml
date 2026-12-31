@@ -2,7 +2,6 @@
 
 [server]
 showEmailPrompt = false
-address = "localhost"  # Only this computer can open the dashboard
 
 [browser]
 gatherUsageStats = false

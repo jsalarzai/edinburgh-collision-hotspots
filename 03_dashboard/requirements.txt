@@ -1,0 +1,6 @@
+# The online dashboard needs only these packages. Use the same versions as in uv.lock
+streamlit==1.69.0
+pandas==3.1.2
+pydeck==0.9.4
+altair==6.4.0
+pyproj==3.8.0

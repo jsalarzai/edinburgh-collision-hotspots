@@ -4,6 +4,8 @@ An independent research portfolio project that uses open data to study where and
 
 > **Status:** complete, except for one step: two or three people will test the dashboard next.
 >
+> **Try it:** [open the dashboard](https://edinburgh-collision-hotspots.streamlit.app). It goes to sleep when nobody uses it. Then click "Yes, get this app back up!" and wait a minute.
+>
 > **Short of time?** Read the [one-page briefing](04_reports/briefing.md). For the full story, read the [final report](04_reports/final_report.md).
 
 ## The problem
@@ -20,9 +22,9 @@ Road safety teams have limited time and money, so they need to decide which plac
 4. How can predictions and their uncertainty be explained clearly to people who are not data specialists?
 5. What are the limits and ethical risks of using collision data to support road safety and policing decisions?
 
-A result where the simple baseline wins is still a useful answer and will be reported.
+A result where the simple baseline is just as good is still a useful answer, and that is what we found.
 
-## Results so far
+## Results
 
 **The answer to the main question is: no clear improvement.** In one final test on 2025, our best model and a simple average of past collisions each found 160 of the 469 collisions (34.1%) in 10% of the road length.
 
@@ -45,11 +47,11 @@ These are counts of recorded collisions, not adjusted for traffic. They do not s
 
 ![The first page of the dashboard, with the machine learning list on a map of Edinburgh and the reasons for one square](03_dashboard/assets/dashboard.png)
 
-The dashboard answers one question: "Which places should we look at first?" It shows recorded collisions, a likely range for 2026 and the traffic for each 500 m square. Numbers below 3 are hidden, to protect people.
+The dashboard answers one question: "Which places should we look at first?" It shows recorded collisions, a likely range for 2026 and the traffic for each 500 m square. People can click on the map or type a street name. Numbers below 3 are hidden, to protect people.
 
 People can switch between two lists: the simple average, which we recommend, and the machine learning model. The page shows how well each list did in our tests, and why the model gives a place its number.
 
-You can start it without downloading any data, after step 1 in [Getting started](#getting-started):
+You can [open it online](https://edinburgh-collision-hotspots.streamlit.app). To start it on your own computer, you only need step 1 in [Getting started](#getting-started), and no data:
 
 ```bash
 uv run streamlit run 03_dashboard/app.py
@@ -109,9 +111,9 @@ The main measure is the share of next year's collisions that fall in the highest
 
 ## Responsible use
 
-- **Counts are not risk.** A busy road can have many collisions and still be safer per vehicle. Results will say whether traffic has been taken into account.
+- **Counts are not risk.** A busy road can have many collisions and still be safer per vehicle. The dashboard shows the traffic beside the collisions, so people can compare them.
 - **Records are incomplete.** STATS19 covers injury collisions reported to the police, so some collisions are missing.
-- **Places, not people.** Age, sex, home area and deprivation of drivers or casualties will not be used to make predictions.
+- **Places, not people.** Age, sex, home area and deprivation of drivers or casualties were not used to make predictions.
 - **Support, not instruction.** Outputs are prompts for human review. They are not grounds for suspicion or enforcement.
 - **Association is not cause.** Model explanations show what a model relied on, not why collisions happen.
 
@@ -199,3 +201,5 @@ Contains public sector information licensed under the [Open Government Licence v
 Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2026.
 
 [Weather data by Open-Meteo.com](https://open-meteo.com/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains Copernicus Climate Change Service information.
+
+The background map in the dashboard is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), © [CARTO](https://carto.com/attributions).

@@ -88,7 +88,7 @@ This check was added after the final test. Motorways and A roads are 9.9% of the
 
 ## Extra test: January to June 2026
 
-**Status:** done. The rules were saved in Git (commit `c44fbe1`) before the test was run.
+**Status:** done. The rules were saved in Git before the test was run, in the commit "Write the rules for the extra test before opening 2026".
 
 The Department for Transport published the first six months of 2026 on 26 November 2026. The numbers are provisional, so they can still change. We had not used this data before, so it is a new test for the methods.
 

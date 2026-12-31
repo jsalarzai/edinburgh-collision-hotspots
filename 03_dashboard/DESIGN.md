@@ -29,8 +29,27 @@ The dashboard gives a starting list. A person checks each place and makes the de
 - Show traffic beside the count, and say when it is not known.
 - Write "fewer than 3" for very small numbers, so that no single person's crash can be seen.
 - Name streets, not neighbourhoods.
-- Always show this warning, in the side menu: "Recorded crashes only. Some are missing."
+- Always show this warning in the side menu: "Recorded crashes only. Some are missing." A phone hides the side menu, so each page also says it in one line.
+- Let people choose a place in two ways: a click on the map, or a street name in the search box. The search box also works with only a keyboard.
+- Motion must help people. Only the black border of the chosen place moves, for less than a second, and the map stays still.
+- Give the map, the charts and the tables a description for screen readers.
 - Never use the dashboard to decide where police patrol, or to say that a place is safe.
+
+## What we fixed before the test with people
+
+We looked at the pages in the window sizes of a phone, a tablet and two laptops, and tried them with only a keyboard. We found five problems:
+
+| Problem | What we changed |
+|---|---|
+| A place opened only with a click on a square of about 12 pixels. With only a keyboard, it was impossible | A search box for street names, and a black border around the chosen square |
+| On a small laptop, more than a third of the map was below the screen | A smaller title and shorter text |
+| On a tablet, some numbers were cut. On a phone, the warning was hidden in the side menu | The numbers move below each other, and each page has one line of the warning |
+| Small grey text and the orange borders were hard to see, and the red switch looked like an alarm | Darker text, a darker border with a white line, and the blue of the map as the main colour |
+| Screen readers got no description of the map and the charts | A short description for the map, each chart and each table |
+
+We also checked the pages with [axe](https://github.com/dequelabs/axe-core), a standard tool for accessibility. Before the changes, it found two kinds of problems on each page: weak contrast and a missing heading level. After the changes, it found none. No tool can find every problem, so the test with people is still needed.
+
+**One limit:** the search box knows only the one or two street names that each square has. For other streets, people must use the map.
 
 ## How we will test it
 

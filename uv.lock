@@ -2534,7 +2534,7 @@ wheels = [
 ]
 
 [[package]]
-name = "safer-ai-road-safety-research"
+name = "edinburgh-collision-hotspots"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

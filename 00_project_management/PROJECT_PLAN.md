@@ -159,6 +159,7 @@ Stop here and make the work presentable before starting machine learning.
 - [x] Define the user and the decision: a road safety analyst choosing which places to review first
 - [x] Build a hotspot map, time patterns, predictions with uncertainty, and a "how to read this" page
 - [x] Label counts, predictions and risk clearly
+- [x] Check the design in the window sizes of a phone, a tablet and a laptop, and fix five problems before the test with people
 - [ ] Ask two or three people to complete a short task, then fix what confused them
 
 **Skills:** Streamlit, interactive maps, usability testing
@@ -202,7 +203,7 @@ We added this phase after a review of the research tasks. Two of them were not f
 | Find patterns by place and time | Phases 3 and 5 | Patterns by month, weekday, hour, road type and road user, with five findings. Hotspot maps, a density map, a check of three square sizes, and a model of rain and time |
 | Build and evaluate hotspot models | Phases 5 and 6 | Three baselines and three models compared, tested on new years and hidden places, with one final test on 2025 |
 | Find patterns linked to risky driving | Phase 10 | Partly covered: signs of lost control by speed limit, time, road surface and junction. Open data does not record speeding, phone use or alcohol |
-| Design and test a dashboard | Phases 8 and 10 | Working dashboard with three pages, two lists to compare, the model's reasons for each place, and automatic tests. The test with people is next |
+| Design and test a dashboard | Phases 8 and 10 | Working dashboard with three pages, two lists to compare, a search box, the model's reasons for each place, an accessibility check and automatic tests. The test with people is next |
 | Search literature and write reports | Phases 2 and 9 | Literature review of ten sources, and a complete draft of the final report |
 | Use AI ethically and transparently | Phases 2 and 7 | Ethics note, model card, and a check of errors in more and less deprived areas |
 | Present to non-technical people | Checkpoint, Phases 8 and 9 | One-page briefing, 11 slides with speaker notes, one-page findings summary and two-page checkpoint summary |
@@ -247,6 +248,7 @@ We added this phase after a review of the research tasks. Two of them were not f
 | Use January to June 2026 only for one extra test, not for training or new findings | It is half a year and provisional, and it was the only data that we had not used for any choice | Agreed |
 | Explain the model with its own multipliers, not the SHAP package | For this type of model the result is the same, checked once with SHAP, and it needs no extra package | Agreed |
 | Show the model's list in the dashboard, but second | People can compare it with the average and see its reasons. The average stays first, because the model did not beat it | Agreed |
+| Move only the border of the chosen place, never the map | The motion shows people where the place is. If the whole map moved, they could lose their place | Agreed |
 | Study signs of lost control, not risky driving | Open data records skidding and leaving the road, but not speeding, phone use or alcohol | Agreed |
 | Use deprivation data only to check errors | The project is about places, not people, and a rank describes an area and not a person | Agreed |
 | Show "fewer than 3" for very small numbers in the dashboard | A single crash on a small street could point to one person | Agreed |
@@ -254,4 +256,4 @@ We added this phase after a review of the research tasks. Two of them were not f
 
 ## 9. Reading
 
-The ten sources for Phase 2, with questions and space for notes, are in [`04_reports/reading_notes.md`](../04_reports/reading_notes.md).
+The ten sources for Phase 2, with questions and notes, are in [`04_reports/reading_notes.md`](../04_reports/reading_notes.md).

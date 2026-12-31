@@ -9,7 +9,7 @@
 - Choose two or three adults who have not seen the dashboard. They do not need to know about data.
 - Ask them if they agree to take part. They can stop at any time.
 - Do not write their names. Write "Person 1", "Person 2" and "Person 3".
-- Start the dashboard on the first page: `uv run streamlit run 03_dashboard/app.py`
+- Open the [online dashboard](https://edinburgh-collision-hotspots.streamlit.app) on the first page. Use a laptop for at least one person, and a phone or a tablet for another one.
 
 ## Say this
 
@@ -27,7 +27,7 @@ Read one task at a time. Do not help and do not point at the screen. Stop a task
 
 At the end, ask: "What was the most confusing thing?"
 
-Do not explain the switch between "Simple average" and "Machine learning". Write down if the person used it, and if they understood it.
+Do not explain the switch between "Simple average" and "Machine learning". Write down if the person used it, and if they understood it. Also write down how the person found the place: with the map, the search box or the list.
 
 ## Results
 
