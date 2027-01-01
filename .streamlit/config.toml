@@ -2,6 +2,7 @@
 
 [server]
 showEmailPrompt = false
+enableWebsocketCompression = true  # Smaller messages, so the map arrives faster
 
 [browser]
 gatherUsageStats = false

@@ -343,7 +343,7 @@ The results changed the design in five ways:
 
 Before the user test, we looked at the pages in the window sizes of a phone, a tablet and two laptops, and tried them with only a keyboard. We fixed five problems. The biggest one was that a place opened only with a click on a square of about 12 pixels, so we added the search box, which also works with only a keyboard. We also made the first page shorter, stopped numbers from being cut on a tablet, made weak text and borders darker, and added descriptions for screen readers.
 
-A standard accessibility tool found two kinds of problems on each page before these changes, and none after them. The only motion is a black border that moves to the chosen square in 0.7 seconds, so that people can find it. The [design notes](../03_dashboard/DESIGN.md) have the full list.
+A standard accessibility tool found two kinds of problems on each page before these changes, and none after them. The only motion is a black border that moves to the chosen square in 0.2 seconds, so that people can find it. The [design notes](../03_dashboard/DESIGN.md) have the full list.
 
 ### User test
 

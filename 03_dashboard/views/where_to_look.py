@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+from pydeck.bindings.json_tools import serialize
 from pyproj import Transformer
 
 PROJECT_FOLDER = Path(__file__).resolve().parents[2]
@@ -62,11 +63,19 @@ REASONS = {
 TO_DEGREES = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
 
 
+class SmallMap(pdk.Deck):
+    """A map without empty spaces in its text, so it loads faster after each click."""
+
+    def to_json(self):
+        return serialize(self, compact=True)
+
+
 def find_corners(square_id, size=500):
     """Return the corners of a square in degrees, because the map needs them."""
     x, y = map(int, square_id.split("_"))
     corners = [(x, y), (x + size, y), (x + size, y + size), (x, y + size)]
-    return [list(TO_DEGREES.transform(*corner)) for corner in corners]
+    # Five decimals are exact to about 1 m, and make the map smaller
+    return [[round(n, 5) for n in TO_DEGREES.transform(*c)] for c in corners]
 
 
 @st.cache_data
@@ -105,8 +114,9 @@ def draw_map(squares, place_name):
         get_line_color=[255, 255, 255],
         line_width_min_pixels=1,
         pickable=True,
-        # The colours change slowly, so the map does not flash after a click
-        transitions={"getFillColor": 1000},
+        # After a click, Streamlit slowly makes the other squares pale. In 5 seconds
+        # this is so slow that the new map arrives before anybody can see it
+        transitions={"getFillColor": 5000},
     )
     # The white line below the orange one makes it easy to see on every blue
     on_list = [
@@ -120,7 +130,7 @@ def draw_map(squares, place_name):
         )
         for colour, width in [("#ffffff", 5), (ORANGE, 3)]
     ]
-    # A black border moves to the chosen place in 0.7 seconds, and the map stays still.
+    # A black border moves to the chosen place in 0.2 seconds, and the map stays still.
     # Before a choice, this border is around the whole city, and nobody can see it
     city = find_corners("308000_656000", size=28000)
     place = pdk.Layer(
@@ -131,10 +141,12 @@ def draw_map(squares, place_name):
         filled=False,
         get_line_color=[0, 0, 0, 255 if place_name else 0],
         line_width_min_pixels=4,
-        transitions={"getPolygon": 700, "getLineColor": 700},
+        transitions={"getPolygon": 200, "getLineColor": 200},
     )
-    return pdk.Deck(
+    return SmallMap(
         layers=[all_squares, *on_list, place],
+        # Without a double click for zoom, the map reacts to one click at once
+        views=[pdk.View("MapView", {"doubleClickZoom": False})],
         initial_view_state=pdk.ViewState(latitude=55.92, longitude=-3.225, zoom=10.1),
         map_style="light",
         tooltip={
