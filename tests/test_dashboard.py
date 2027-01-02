@@ -54,6 +54,7 @@ def test_a_street_name_shows_the_details_and_the_reasons():
     names = app.selectbox[0].options
     assert len(names) == len(set(names)) == 975
     assert app.header[-1].value == "The 46 places to look at first"
+    assert len(app.table[-1].value) == 46
 
     app.selectbox[0].set_value("Princes Street, South Bridge")
     app.radio[0].set_value("Machine learning").run()

@@ -245,17 +245,34 @@ def show_list(squares, number):
     """Show the chosen places, with the highest number at the top."""
     first = squares[squares["chosen"]].sort_values(number, ascending=False)
     both = first["look_first"] & first["model_first"]
-    st.dataframe(
+    table = pd.DataFrame(
         {
             "Place": first["streets"],
             "Crashes in 5 years": first["crashes"],
             "Fatal or serious": first["fatal_or_serious"],
-            "Likely crashes in 2026": first["likely_next_year"],
             "Vehicles per day": first["vehicles_per_day"].map(traffic_text),
+            "Likely crashes in 2026": first["likely_next_year"],
             "On both lists": both.map({True: "yes", False: "no"}),
-        },
-        hide_index=True,
-        alt="The places on this list, with their crashes and their traffic",
+        }
+    )
+    with st.container(key="places"):
+        # This table puts long names on two lines, so nobody has to swipe sideways
+        st.table(
+            table,
+            height=450,
+            hide_index=True,
+            border="horizontal",
+            alt="The places on this list, with their crashes and their traffic",
+        )
+    # A phone has space for four columns. The details of a place show the other two
+    st.html(
+        """
+        <style>
+        @media (max-width: 640px) {
+            .st-key-places :is(th, td):nth-child(n + 5) {display: none;}
+        }
+        </style>
+        """
     )
 
 
