@@ -49,11 +49,10 @@ We looked at the pages in the window sizes of a phone, a tablet and two laptops,
 
 We also checked the pages with [axe](https://github.com/dequelabs/axe-core), a standard tool for accessibility. Before the changes, it found two kinds of problems on each page: weak contrast and a missing heading level. After the changes, it found none. No tool can find every problem, so the test with people is still needed.
 
-When the dashboard was online, tests on a real phone and a tablet found three more problems:
+When the dashboard was online, a test on a real phone found two more problems:
 
 - A click on the "+" or "-" button of the map also chose the square behind the button. A short script now stops the click before it reaches the map.
 - After a click, the map became pale for a moment, and the black border moved slowly to the new place. The map now loads less data, does not wait for a second click, and moves the border in 0.2 seconds. In a test with a slow phone and a slow connection, this takes about 1 second and not 2.
-- On a phone and a tablet, people had to swipe sideways to read the list of places. The list now puts long street names on two lines. A phone shows four of the six columns, and the details of each place show the other two.
 
 **One limit:** the search box knows only the one or two street names that each square has. For other streets, people must use the map.
 
